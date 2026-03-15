@@ -64,7 +64,7 @@ export interface WikiRefsOptions {
   resolveHtmlText: (fname: string) => string | undefined;
   resolveDocType?: (fname: string) => string | undefined;
   // embed-only -- micromark returns html string; mdast + remark returns a string or mdast node
-  resolveEmbedContent?: (env: any, fname: string) => string | any | undefined;
+  resolveEmbedContent?: (env: any, fname: string, header?: string) => string | any | undefined;
   baseUrl: string;
   cssNames: Partial<OptCssNames>;
   // wiki kind options
@@ -98,8 +98,7 @@ export interface WikiAttrData extends AttrDataItem {
 export type WikiLinkData = {
   doctype: string;
   filename: string;
-  // header: string;
-  // block: string;
+  header: string | undefined;
   linktype: string;
   label: string | undefined;
   htmlHref: string;
@@ -109,6 +108,7 @@ export type WikiLinkData = {
 export type WikiEmbedData = {
   doctype: string;
   filename: string;
+  header: string | undefined;
   media: string;
   htmlHref: string;
 }

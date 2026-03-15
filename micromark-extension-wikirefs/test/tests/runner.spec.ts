@@ -29,7 +29,7 @@ function run(contextMsg: string, tests: WikiRefTestCase[]): void {
             extensions: [gfm(), syntaxWikiRefs()],
             htmlExtensions: [gfmHtml(), htmlWikiRefs({
               ...mockOpts,
-              resolveEmbedContent: (filename: string): (string | undefined) => {
+              resolveEmbedContent: (_env: unknown, filename: string, header?: string): string | undefined => {
                 // markdown-only
                 if (wikirefs.isMedia(filename)) { return; }
                 // cycle detection
@@ -52,7 +52,10 @@ function run(contextMsg: string, tests: WikiRefTestCase[]): void {
                 } else if (content.length === 0) {
                   renderedContent = '';
                 } else {
-                  renderedContent = micromarkWrapper(content);
+                  const toRender = (header !== undefined && header.length > 0)
+                    ? wikirefs.getHeaderSection(content, header)
+                    : content;
+                  renderedContent = toRender !== undefined ? micromarkWrapper(toRender) : undefined;
                 }
                 // reset stack before leaving
                 cycleStack = [];

@@ -34,10 +34,12 @@ describe('token cross-module', () => {
         // wikilink
         WikiRefToken.wikiLinkTypeTxt,
         WikiRefToken.wikiLinkFileNameTxt,
+        WikiRefToken.wikiLinkHeaderTxt,
         WikiRefToken.wikiLinkLabelTxt,
         WikiRefToken.wikiLink,
         // wikiembed
         WikiRefToken.wikiEmbedFileNameTxt,
+        WikiRefToken.wikiEmbedHeaderTxt,
         WikiRefToken.wikiEmbed,
       ]);
     });

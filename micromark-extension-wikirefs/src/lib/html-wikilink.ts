@@ -20,6 +20,7 @@ export function htmlWikiLinks(opts: Partial<WikiRefsOptions>): HtmlExtension {
     exit: {
       wikiLinkTypeTxt: exitLinkTypeTxt,
       wikiLinkFileNameTxt: exitFileNameTxt,
+      wikiLinkHeaderTxt: exitHeaderTxt,
       wikiLinkLabelTxt: exitLabelTxt,
       wikiLink: exitWikiLink,
     }
@@ -45,6 +46,13 @@ export function htmlWikiLinks(opts: Partial<WikiRefsOptions>): HtmlExtension {
     current.filename = filename;
   }
 
+  function exitHeaderTxt (this: CompileContext, token: Token): void {
+    const header: string = this.sliceSerialize(token);
+    const stack: WikiLinkData[] = this.getData('WikiLinkStack') as unknown as WikiLinkData[];
+    const current: WikiLinkData = top(stack);
+    current.header = header.length > 0 ? header : undefined;
+  }
+
   function exitLabelTxt (this: CompileContext, token: Token): void {
     const label: string = this.sliceSerialize(token);
     const stack: WikiLinkData[] = this.getData('WikiLinkStack') as unknown as WikiLinkData[];
@@ -67,10 +75,14 @@ export function htmlWikiLinks(opts: Partial<WikiRefsOptions>): HtmlExtension {
     assert((wikiLink !== undefined), 'in exitWikiLink(): problem with \'WikiLinkData\'');
     // init vars
     const filename: string             = wikiLink.filename;
+    const header: string | undefined    = wikiLink.header;
     const label: string | undefined    = wikiLink.label;
     const linktype: string | undefined = wikiLink.linktype;
     // resolvers
-    const htmlHref: string | undefined = fullOpts.resolveHtmlHref(filename);
+    let htmlHref: string | undefined = fullOpts.resolveHtmlHref(filename);
+    if (htmlHref !== undefined && header !== undefined && header.length > 0) {
+      htmlHref = htmlHref + '#' + wikirefs.slugify(header);
+    }
     let   htmlText: string             = (fullOpts.resolveHtmlText(filename) !== undefined) ? fullOpts.resolveHtmlText(filename) : filename;
     const doctype : string             = (fullOpts.resolveDocType && (fullOpts.resolveDocType(filename) !== undefined))          ? fullOpts.resolveDocType(filename)  : '';
     // finish populating data
@@ -122,6 +134,10 @@ export function htmlWikiLinks(opts: Partial<WikiRefsOptions>): HtmlExtension {
         htmlText = wikirefs.CONST.MARKER.PREFIX + linktype + wikirefs.CONST.MARKER.TYPE;
       }
       htmlText += wikirefs.CONST.MARKER.OPEN + filename;
+      // header
+      if (header !== undefined) {
+        htmlText += wikirefs.CONST.MARKER.HEADER + header;
+      }
       // labelled
       if (label) {
         htmlText += wikirefs.CONST.MARKER.LABEL + label;

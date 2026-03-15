@@ -21,8 +21,8 @@ export function resolveHtmlHref(fname: string) {
   return '/' + fname.trim().toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '') + extname;
 }
 
-export function resolveEmbedContent(fname: string) {
-  return fname + ' embed content';
+export function resolveEmbedContent(_env?: unknown, fname?: string, _header?: string) {
+  return (fname ?? '') + ' embed content';
 }
 
 // default option types and objects
@@ -159,7 +159,7 @@ export function defaultsWikiLinks(): DefaultsWikiLinks {
 }
 
 export interface DefaultsWikiEmbeds {
-  resolveEmbedContent: (fname: string) => string;
+  resolveEmbedContent: (env?: unknown, fname?: string, header?: string) => string | undefined;
   cssNames: {
     // kinds
     embed: string;

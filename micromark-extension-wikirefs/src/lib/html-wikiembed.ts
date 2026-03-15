@@ -20,6 +20,7 @@ export function htmlWikiEmbeds(opts: Partial<WikiRefsOptions>): HtmlExtension {
     },
     exit: {
       wikiEmbedFileNameTxt: exitFileNameTxt,
+      wikiEmbedHeaderTxt: exitHeaderTxt,
       wikiEmbed: exitWikiEmbed,
     }
   };
@@ -35,6 +36,13 @@ export function htmlWikiEmbeds(opts: Partial<WikiRefsOptions>): HtmlExtension {
     const stack: WikiEmbedData[] = this.getData('WikiEmbedStack') as unknown as WikiEmbedData[];
     const current: WikiEmbedData = top(stack);
     current.filename = filename;
+  }
+
+  function exitHeaderTxt (this: CompileContext, token: Token): void {
+    const header: string = this.sliceSerialize(token);
+    const stack: WikiEmbedData[] = this.getData('WikiEmbedStack') as unknown as WikiEmbedData[];
+    const current: WikiEmbedData = top(stack);
+    current.header = header.length > 0 ? header : undefined;
   }
 
   // an element like this should be built:
@@ -91,11 +99,15 @@ export function htmlWikiEmbeds(opts: Partial<WikiRefsOptions>): HtmlExtension {
     // init vars
     const filename: string | null = wikiEmbed.filename;
     assert((filename !== null), 'in exitWikiEmbed(): \'filename\' was null');
+    const header: string | undefined = wikiEmbed.header;
     const filenameSlug: string = filename.trim().toLowerCase().replace(/ /g, '-');//.replace(/[^\w-]+/g, '');
     const mediaExt: string = path.extname(filename).toLowerCase();
     const mime: string = path.extname(filename).replace('.', '').toLowerCase();
     // resolvers
-    const htmlHref: string | undefined = fullOpts.resolveHtmlHref(filename);
+    let htmlHref: string | undefined = fullOpts.resolveHtmlHref(filename);
+    if (htmlHref !== undefined && header !== undefined && header.length > 0) {
+      htmlHref = htmlHref + '#' + wikirefs.slugify(header);
+    }
     const htmlText: string             = (fullOpts.resolveHtmlText(filename) !== undefined) ? fullOpts.resolveHtmlText(filename) : filename;
     const doctype : string             = (fullOpts.resolveDocType && (fullOpts.resolveDocType(filename) !== undefined))          ? fullOpts.resolveDocType(filename)  : '';
     // finish populating data
@@ -192,7 +204,7 @@ export function htmlWikiEmbeds(opts: Partial<WikiRefsOptions>): HtmlExtension {
       // open : embed content
       this.tag(`<div class="${fullOpts.cssNames.embedContent}">`);
       // inner : embed content
-      const htmlContent: string | undefined = fullOpts.resolveEmbedContent(filename);
+      const htmlContent: string | undefined = fullOpts.resolveEmbedContent?.(undefined, filename, header);
       if (!htmlContent) {
         this.raw(fullOpts.embeds.errorContent + '\'' + filename + '\'');
       } else {

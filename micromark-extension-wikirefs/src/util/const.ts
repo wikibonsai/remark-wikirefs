@@ -138,8 +138,10 @@ export const enum WikiRefToken {
   // data
   wikiLinkTypeTxt          = 'wikiLinkTypeTxt',
   wikiLinkFileNameTxt      = 'wikiLinkFileNameTxt',
+  wikiLinkHeaderTxt        = 'wikiLinkHeaderTxt',
   wikiLinkLabelTxt         = 'wikiLinkLabelTxt', // (untyped only)
   // markers
+  wikiLinkHeaderMarker     = 'wikiLinkHeaderMarker',
   wikiLinkLabelMarker      = 'wikiLinkLabelMarker',
 
   //          markers for wikiembed construct            //
@@ -147,6 +149,8 @@ export const enum WikiRefToken {
   wikiEmbed                = 'wikiEmbed',
   // data
   wikiEmbedFileNameTxt     = 'wikiEmbedFileNameTxt',
+  wikiEmbedHeaderTxt       = 'wikiEmbedHeaderTxt',
   // markers
+  wikiEmbedHeaderMarker    = 'wikiEmbedHeaderMarker',
   wikiEmbedMarker         = 'wikiEmbedMarker',
 }

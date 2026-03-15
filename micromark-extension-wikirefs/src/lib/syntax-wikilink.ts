@@ -221,6 +221,12 @@ export function syntaxWikiLinks(opts?: Partial<WikiRefsOptions>): Extension {
 
     function consumeFileName (code: Code): State | void {
       // end
+      if (code === wikirefs.CONST.MARKER.HEADER.charCodeAt(0)) {
+        if (!hasFileName) return nok(code);
+        effects.exit(WikiRefToken.wikiLinkFileNameTxt);
+        effects.enter(WikiRefToken.wikiLinkHeaderMarker);
+        return consumeHeaderMarker(code);
+      }
       if (code === wikirefs.CONST.MARKER.LABEL.charCodeAt(cursorLabel)) {
         if (!hasFileName) return nok(code);
         effects.exit(WikiRefToken.wikiLinkFileNameTxt);
@@ -246,6 +252,50 @@ export function syntaxWikiLinks(opts?: Partial<WikiRefsOptions>): Extension {
       }
       effects.consume(code);
       return consumeFileName;
+    }
+
+    function consumeHeaderMarker (code: Code): State | void {
+      // end: consume the single #
+      if (code !== wikirefs.CONST.MARKER.HEADER.charCodeAt(0)) {
+        return nok(code);
+      }
+      effects.consume(code);
+      effects.exit(WikiRefToken.wikiLinkHeaderMarker);
+      effects.enter(WikiRefToken.wikiLinkHeaderTxt);
+      return consumeHeaderTxt;
+    }
+
+    function consumeHeaderTxt (code: Code): State | void {
+      // end: label
+      if (code === wikirefs.CONST.MARKER.LABEL.charCodeAt(0)) {
+        effects.exit(WikiRefToken.wikiLinkHeaderTxt);
+        effects.enter(WikiRefToken.wikiLinkLabelMarker);
+        return consumeLabelMarker(code);
+      }
+      // end: close ]] (lookahead)
+      if (code === wikirefs.CONST.MARKER.CLOSE.charCodeAt(0)) {
+        return effects.check(
+          { partial: true, tokenize: rightMarkerLookahead } as any,
+          endHeaderAndRight,
+          nok,
+        )(code);
+      }
+      // invalid
+      if (markdownLineEnding(code) || code === codes.eof) {
+        return nok(code);
+      }
+      if (!wikirefs.RGX.VALID_CHARS.HEADER.test(String.fromCharCode(code))) {
+        return nok(code);
+      }
+      // continue
+      effects.consume(code);
+      return consumeHeaderTxt;
+    }
+
+    function endHeaderAndRight (code: Code): State | void {
+      effects.exit(WikiRefToken.wikiLinkHeaderTxt);
+      effects.enter(WikiRefToken.wikiRightMarker);
+      return consumeRightMarker(code);
     }
 
     function consumeLabelMarker (code: Code): State | void {

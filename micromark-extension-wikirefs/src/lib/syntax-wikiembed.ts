@@ -93,7 +93,13 @@ export function syntaxWikiEmbeds(opts?: Partial<WikiRefsOptions>): Extension {
     }
 
     function consumeFileName (code: Code): State | void {
-      // end
+      // end: optional header fragment
+      if (code === wikirefs.CONST.MARKER.HEADER.charCodeAt(0)) {
+        if (!hasFileName) return nok(code);
+        effects.exit(WikiRefToken.wikiEmbedFileNameTxt);
+        effects.enter(WikiRefToken.wikiEmbedHeaderMarker);
+        return consumeHeaderMarker(code);
+      }
       if (code === wikirefs.CONST.MARKER.CLOSE.charCodeAt(cursorRightMarker)) {
         if (!hasFileName) return nok(code);
         effects.exit(WikiRefToken.wikiEmbedFileNameTxt);
@@ -113,6 +119,54 @@ export function syntaxWikiEmbeds(opts?: Partial<WikiRefsOptions>): Extension {
       }
       effects.consume(code);
       return consumeFileName;
+    }
+
+    function consumeHeaderMarker (code: Code): State | void {
+      if (code !== wikirefs.CONST.MARKER.HEADER.charCodeAt(0)) {
+        return nok(code);
+      }
+      effects.consume(code);
+      effects.exit(WikiRefToken.wikiEmbedHeaderMarker);
+      effects.enter(WikiRefToken.wikiEmbedHeaderTxt);
+      return consumeHeaderTxt;
+    }
+
+    function consumeHeaderTxt (code: Code): State | void {
+      if (code === wikirefs.CONST.MARKER.CLOSE.charCodeAt(0)) {
+        return effects.check(
+          { partial: true, tokenize: embedRightMarkerLookahead } as any,
+          endHeaderAndRight,
+          nok,
+        )(code);
+      }
+      if (markdownLineEnding(code) || code === codes.eof) {
+        return nok(code);
+      }
+      if (!wikirefs.RGX.VALID_CHARS.HEADER.test(String.fromCharCode(<number> code))) {
+        return nok(code);
+      }
+      effects.consume(code);
+      return consumeHeaderTxt;
+    }
+
+    function endHeaderAndRight (code: Code): State | void {
+      effects.exit(WikiRefToken.wikiEmbedHeaderTxt);
+      effects.enter(WikiRefToken.wikiRightMarker);
+      return consumeRightMarker(code);
+    }
+
+    function embedRightMarkerLookahead (effects: Effects, ok: State, nok: State): State {
+      return start;
+      function start (code: Code) {
+        if (code !== codes.rightSquareBracket) { return nok(code); }
+        effects.consume(code);
+        return lookaheadAt;
+      }
+      function lookaheadAt (code: Code) {
+        if (code !== codes.rightSquareBracket) { return nok(code); }
+        effects.consume(code);
+        return ok(code);
+      }
     }
 
     // fin(ish)
