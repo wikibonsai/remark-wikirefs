@@ -1,7 +1,7 @@
 import type {
   AttrBoxNode,
   AttrBoxListNode,
-} from '../../src/util/types';
+} from '../../src/util/types.js';
 
 
 export const attrboxNodeSingle: AttrBoxNode = {

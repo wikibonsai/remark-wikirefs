@@ -1,4 +1,4 @@
-import type { WikiEmbedNode } from '../../src/util/types';
+import type { WikiEmbedNode } from '../../src/util/types.js';
 
 
 // mkdn
@@ -10,6 +10,7 @@ export const embedMarkDownNodeSingle: WikiEmbedNode = {
       doctype: '',
       filename: 'embed-doc',
       media: 'markdown',
+      header: undefined,
       htmlHref: '/tests/fixtures/embed-doc',
     },
     hName: 'p',
@@ -118,6 +119,7 @@ export const embedInvalidMarkDownNodeSingle: WikiEmbedNode = {
       doctype: '',
       filename: 'invalid.abc',
       media: 'markdown', // markdown is the catch-all
+      header: undefined,
       htmlHref: '/tests/fixtures/invalid.abc',
     },
     hName: 'p',
@@ -210,6 +212,7 @@ export const embedMediaAudioNodeSingle: WikiEmbedNode = {
       doctype: '',
       filename: 'audio.mp3',
       media: 'audio',
+      header: undefined,
       htmlHref: '/tests/fixtures/audio.mp3',
     },
     hName: 'p',
@@ -246,6 +249,7 @@ export const embedMediaImageNodeSingle: WikiEmbedNode = {
       doctype: '',
       filename: 'image.png',
       media: 'image',
+      header: undefined,
       htmlHref: '/tests/fixtures/image.png',
     },
     hName: 'p',
@@ -280,6 +284,7 @@ export const embedMediaVideoNodeSingle: WikiEmbedNode = {
       doctype: '',
       filename: 'video.mp4',
       media: 'video',
+      header: undefined,
       htmlHref: '/tests/fixtures/video.mp4',
     },
     hName: 'p',

@@ -4,7 +4,7 @@ import type {
   WikiAttrNode,
   WikiLinkNode,
   WikiEmbedNode,
-} from '../src/util/types';
+} from '../src/util/types.js';
 
 
 // test cases that describe converting markdown to ast nodes

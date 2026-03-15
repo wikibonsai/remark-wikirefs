@@ -5,7 +5,7 @@
 // https://github.com/syntax-tree/unist-util-visit
 // https://github.com/syntax-tree/unist-util-visit-parents
 
-import * as Uni from 'unist';
+import type * as Uni from 'unist';
 
 
 export type Visitor<V extends Uni.Node = Uni.Node> = (node:V) => VisitorAction | void;

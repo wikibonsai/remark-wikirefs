@@ -1,6 +1,6 @@
-import { embedNode } from './astNode-wikiembed';
+import { embedNode } from './astNode-wikiembed.js';
 
-import { TestCaseMdast } from '../types';
+import { TestCaseMdast } from '../types.js';
 
 
 export const mdastWikiEmbedCases: TestCaseMdast[] = [

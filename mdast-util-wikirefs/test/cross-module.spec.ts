@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 
-import { WikiRefToken } from '../../micromark-extension-wikirefs/src/util/const';
-import { fromMarkdownWikiRefs, toMarkdownWikiRefs } from '../src';
+import { WikiRefToken } from 'micromark-extension-wikirefs';
+import { fromMarkdownWikiRefs, toMarkdownWikiRefs } from '../dist/index.js';
 
 describe('cross-module', () => {
 

@@ -7,25 +7,25 @@ import type {
   EmbedMediaSpanNode,
   WikiLinkNode,
   WikiEmbedNode,
-} from '../src/util/types';
-import type { TestCaseMdast, TestCaseMdastBuilder } from './types';
+} from '../src/util/types.js';
+import type { TestCaseMdast, TestCaseMdastBuilder } from './types.js';
 
 import assert from 'node:assert/strict';
 import { merge } from 'lodash-es';
 import * as wikirefs from 'wikirefs';
 import { fileDataMap } from 'wikirefs-spec';
-import * as Uni from 'unist';
+import type * as Uni from 'unist';
 import { toMarkdown } from 'mdast-util-to-markdown';
 import { fromMarkdown } from 'mdast-util-from-markdown';
 import { syntaxWikiRefs } from 'micromark-extension-wikirefs';
-import { makeMockOptsForRenderOnly } from '../../micromark-extension-wikirefs/test/config';
-import { visitNodeType } from './util/visit';
+import { makeMockOptsForRenderOnly } from './config.js';
+import { visitNodeType } from './util/visit.js';
 import {
   initWikiAttrBox,
   fromMarkdownWikiRefs,
   toMarkdownWikiRefs,
-} from '../src';
-import { mdastCases, mdastBuilderCases } from './cases';
+} from '../dist/index.js';
+import { mdastCases, mdastBuilderCases } from './cases/index.js';
 
 
 // setup

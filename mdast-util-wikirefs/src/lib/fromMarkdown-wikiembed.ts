@@ -38,6 +38,7 @@ export function fromMarkdownWikiEmbeds(opts?: Partial<WikiRefsOptions>): FromMar
         item: {
           doctype: '',
           filename: '',
+          header: undefined,
         } as WikiEmbedData,
         hName: 'p',
       }

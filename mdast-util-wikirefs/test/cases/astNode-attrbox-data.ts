@@ -1,4 +1,4 @@
-import type { AttrBoxDataNode } from '../../src/util/types';
+import type { AttrBoxDataNode } from '../../src/util/types.js';
 
 
 export const attrboxDataNodeSingle: AttrBoxDataNode = {

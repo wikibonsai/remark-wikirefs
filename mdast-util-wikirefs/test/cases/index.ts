@@ -1,14 +1,14 @@
 // import
 
-import type { TestCaseMdast, TestCaseMdastBuilder } from '../types';
+import type { TestCaseMdast, TestCaseMdastBuilder } from '../types.js';
 
-import { mdastWikiAttrUnprefixedCases } from './mdast-wikiattr-unprefixed';
-import { mdastWikiAttrPrefixedCases } from './mdast-wikiattr-prefixed';
-import { mdastWikiLinkTypedCases } from './mdast-wikilink-typed';
-import { mdastWikiLinkUntypedCases } from './mdast-wikilink-untyped';
-import { mdastWikiEmbedCases } from './mdast-wikiembed';
+import { mdastWikiAttrUnprefixedCases } from './mdast-wikiattr-unprefixed.js';
+import { mdastWikiAttrPrefixedCases } from './mdast-wikiattr-prefixed.js';
+import { mdastWikiLinkTypedCases } from './mdast-wikilink-typed.js';
+import { mdastWikiLinkUntypedCases } from './mdast-wikilink-untyped.js';
+import { mdastWikiEmbedCases } from './mdast-wikiembed.js';
 
-import { mdastAttrBoxCases } from './mdast-attrbox-builder';
+import { mdastAttrBoxCases } from './mdast-attrbox-builder.js';
 
 
 /* eslint-disable indent */
@@ -24,10 +24,10 @@ const mdastBuilderCases  : TestCaseMdastBuilder[] = ([] as TestCaseMdastBuilder[
 
 // export
 
-export { mdastWikiAttrUnprefixedCases } from './mdast-wikiattr-unprefixed';
-export { mdastWikiAttrPrefixedCases } from './mdast-wikiattr-prefixed';
-export { mdastWikiLinkTypedCases } from './mdast-wikilink-typed';
-export { mdastWikiLinkUntypedCases } from './mdast-wikilink-untyped';
+export { mdastWikiAttrUnprefixedCases } from './mdast-wikiattr-unprefixed.js';
+export { mdastWikiAttrPrefixedCases } from './mdast-wikiattr-prefixed.js';
+export { mdastWikiLinkTypedCases } from './mdast-wikilink-typed.js';
+export { mdastWikiLinkUntypedCases } from './mdast-wikilink-untyped.js';
 
 export {
   // render cases

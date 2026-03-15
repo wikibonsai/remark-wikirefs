@@ -15,6 +15,7 @@ export { htmlWikiRefs } from './lib/html-wikiref';
 // option defaults
 
 export * from './util/defaults';
+export { WikiRefToken } from './util/const';
 
 /**********************************************/
 /*** !!! types need to be exported last !!! ***/

@@ -41,6 +41,7 @@ export function fromMarkdownWikiLinks(opts?: Partial<WikiRefsOptions>): FromMark
           filename: '',
           label: '',
           linktype: '',
+          header: undefined,
           htmlHref: '',
           htmlText: '',
         } as WikiLinkData,

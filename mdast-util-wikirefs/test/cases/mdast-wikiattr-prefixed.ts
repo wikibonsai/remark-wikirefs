@@ -1,6 +1,6 @@
-import { attrboxDataNode } from './astNode-attrbox-data';
+import { attrboxDataNode } from './astNode-attrbox-data.js';
 
-import { TestCaseMdast } from '../types';
+import { TestCaseMdast } from '../types.js';
 
 
 export const mdastWikiAttrPrefixedCases: TestCaseMdast[] = [

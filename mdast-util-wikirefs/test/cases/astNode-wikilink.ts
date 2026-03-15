@@ -1,4 +1,4 @@
-import type { WikiLinkNode } from '../../src/util/types';
+import type { WikiLinkNode } from '../../src/util/types.js';
 
 
 export function validNode(linktype: string = ''): WikiLinkNode {
@@ -14,6 +14,7 @@ export function validNode(linktype: string = ''): WikiLinkNode {
         doctype: '',
         label: '',
         linktype: linktype,
+        header: undefined,
         htmlHref: '/tests/fixtures/fname-a',
         htmlText: 'title a',
       },
@@ -42,6 +43,7 @@ export function invalidNode(linktype: string = ''): WikiLinkNode {
         doctype: '',
         label: '',
         linktype: linktype,
+        header: undefined,
         htmlHref: '',
         htmlText: (linktype === '') ? '[[no-html-href]]' : ':linktype::[[no-html-href]]',
       },
@@ -67,6 +69,7 @@ export function labelNode(linktype: string = ''): WikiLinkNode {
         doctype: '',
         label: 'a label',
         linktype: linktype,
+        header: undefined,
         htmlHref: '/tests/fixtures/fname-a',
         htmlText: 'a label',
       },

@@ -1,7 +1,7 @@
-import { attrboxDataNode } from './astNode-attrbox-data';
-import { attrboxNode } from './astNode-attrbox';
+import { attrboxDataNode } from './astNode-attrbox-data.js';
+import { attrboxNode } from './astNode-attrbox.js';
 
-import { TestCaseMdastBuilder } from '../types';
+import { TestCaseMdastBuilder } from '../types.js';
 
 
 export const mdastAttrBoxCases: TestCaseMdastBuilder[] = [

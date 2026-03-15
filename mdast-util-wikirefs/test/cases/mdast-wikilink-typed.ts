@@ -1,5 +1,5 @@
-import { linkTypedNode } from './astNode-wikilink';
-import { TestCaseMdast } from '../types';
+import { linkTypedNode } from './astNode-wikilink.js';
+import { TestCaseMdast } from '../types.js';
 
 
 export const mdastWikiLinkTypedCases: TestCaseMdast[] = [

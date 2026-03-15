@@ -1,10 +1,10 @@
-import * as Uni from 'unist';
+import type * as Uni from 'unist';
 
 import {
   visit,
   Visitor,
   VisitorAction,
-} from './patch-visit-util';
+} from './patch-visit-util.js';
 
 
 /**
