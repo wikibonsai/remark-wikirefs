@@ -487,6 +487,7 @@ It is strongly recommended to provide the following options for best linking res
 
 For [`wikiembeds`](#wikiembeds) -- note:
 - [`path.extname(filename)`](https://nodejs.org/api/path.html#pathextnamepath) is used to identify the file extension which determines how the embed should be formatted.
+- `resolveHtmlHref(fname)` should return only the base URL; the plugin appends the `#slug` when a header is present (e.g. `[[file#My Section]]`). The fragment is derived from the raw header text via `wikirefs.slugify()` so the `href` matches typical HTML heading id generation.
 - `resolveEmbedContent(env, fname, hText?: string | undefined)` — third argument `hText` is the optional header/section text when the embed targets a section (e.g. `![[file#section]]`); use it with `wikirefs.getHeaderSection(content, hText)` to return only that section’s content.
 - Check for self-references and cycles when defining [`opts.resolveEmbedContent()`](https://github.com/wikibonsai/remark-wikirefs/blob/main/remark-wikirefs/test/runner.spec.ts).
 
@@ -558,16 +559,13 @@ A function which takes in the `fname` extracted from a wikilink `[[fname]]`. It 
 
 A function which takes in the `fname` extracted from a wikilink `[[fname]]`. It should return the url of the wikilink-ed file or `undefined` if no such file exists. If no such file exists, the wikilink will render as a disabled and marked invalid.
 
-It is recommended to supply this function, but there is a default returns:
+It is recommended to supply this function, but there is a default which returns:
 
 ```js
-// micromark
-resolveEmbedContent: (fname: string) => {
-  return {
-    const extname: string = wikirefs.isMedia(fname) ? path.extname(fname) : '';
-    fname = fname.replace(extname, '');
-    return '/' + fname.trim().toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '') + extname;
-  };
+resolveHtmlHref: (fname: string) => {
+  const extname: string = wikirefs.isMedia(fname) ? path.extname(fname) : '';
+  fname = fname.replace(extname, '');
+  return '/' + fname.trim().toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '') + extname;
 },
 ```
 

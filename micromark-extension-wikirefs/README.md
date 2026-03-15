@@ -171,6 +171,7 @@ It is strongly recommended to provide the following options for best linking res
 
 For [`wikiembeds`](#wikiembeds) -- note:
 - [`path.extname(filename)`](https://nodejs.org/api/path.html#pathextnamepath) is used to identify the file extension which determines how the embed should be formatted.
+- `resolveHtmlHref(fname)` should return only the base URL; the plugin appends the `#slug` when a header is present (e.g. `[[file#My Section]]`). The fragment is derived from the raw header text via `wikirefs.slugify()` so the `href` matches typical HTML heading id generation.
 - `resolveEmbedContent(env, fname, hText?: string | undefined)` — third argument `hText` is the optional header/section text when the embed targets a section (e.g. `![[file#section]]`); use it with `wikirefs.getHeaderSection(content, hText)` to return only that section’s content.
 - Check for self-references and cycles when defining [`opts.resolveEmbedContent()`](https://github.com/wikibonsai/remark-wikirefs/blob/main/micromark-extension-wikirefs/test/tests/runner.spec.ts).
 
