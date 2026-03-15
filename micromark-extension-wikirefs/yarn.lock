@@ -3813,9 +3813,8 @@ which@^2.0.1:
   dependencies:
     isexe "^2.0.0"
 
-"wikirefs-spec@link:../../../base/wikirefs/spec":
-  version "0.0.0"
-  uid ""
+"wikirefs-spec@file:../../../base/wikirefs/spec":
+  version "0.0.4-spec"
 
 "wikirefs@file:../../../base/wikirefs":
   version "0.0.8"

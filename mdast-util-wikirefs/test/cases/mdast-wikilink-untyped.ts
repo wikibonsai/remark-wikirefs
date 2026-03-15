@@ -18,4 +18,9 @@ export const mdastWikiLinkUntypedCases: TestCaseMdast[] = [
     mkdn: '[[fname-a|a label]].',
     node: linkUntypedNode['label'],
   },
+  {
+    descr: 'wikilink; untyped; header',
+    mkdn: '[[fname-a#header]].',
+    node: linkUntypedNode['header'],
+  },
 ];

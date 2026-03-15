@@ -429,7 +429,7 @@ let remarkOpts = {
     },
     resolveHtmlText: (fname: string) => fname.replace(/-/g, ' '),
     // requires mdast version -- resolves to node, not a string
-    resolveEmbedContent: (fname: string) => {
+    resolveEmbedContent: (_env: unknown, fname: string, hText?: string | undefined) => {
       return {
         type: 'text',
         value: fname + ' embed content',
@@ -487,6 +487,7 @@ It is strongly recommended to provide the following options for best linking res
 
 For [`wikiembeds`](#wikiembeds) -- note:
 - [`path.extname(filename)`](https://nodejs.org/api/path.html#pathextnamepath) is used to identify the file extension which determines how the embed should be formatted.
+- `resolveEmbedContent(env, fname, hText?: string | undefined)` — third argument `hText` is the optional header/section text when the embed targets a section (e.g. `![[file#section]]`); use it with `wikirefs.getHeaderSection(content, hText)` to return only that section’s content.
 - Check for self-references and cycles when defining [`opts.resolveEmbedContent()`](https://github.com/wikibonsai/remark-wikirefs/blob/main/remark-wikirefs/test/runner.spec.ts).
 
 #### `attrs`
@@ -580,18 +581,18 @@ It is recommended to supply this function, but there is a default which returns:
 resolveHtmlText: (fname: string) => fname.replace('-', ' '),
 ```
 
-#### `resolveEmbedContent: (fname: string) => string | undefined`
+#### `resolveEmbedContent: (env, fname, hText?: string | undefined) => string | any | undefined`
 
-A function which takes in the `fname` extracted from a wikiembed `![[fname]]`. It should return a string representing the markdown content in the file `fname.md`.
+A function which receives the `fname` extracted from a wikiembed `![[fname]]` or `![[fname#section]]`. The optional third argument `hText` is the header/section text when the embed targets a section; use `wikirefs.getHeaderSection(content, hText)` to return only that section’s content. The function should return a string (micromark) or string/mdast node (mdast/remark) representing the content to embed, or `undefined`.
 
-It is recommended to supply this function, but there is a default returns:
+It is recommended to supply this function, but there is a default which returns:
 
 ```js
 // micromark
-resolveEmbedContent: (fname) => fname + ' embed content',
+resolveEmbedContent: (_env, fname, hText) => fname + ' embed content',
 
-// mdast-util
-resolveEmbedContent: (fname: string) => {
+// mdast-util / remark
+resolveEmbedContent: (_env, fname, hText) => {
   return {
     type: 'text',
     value: fname + ' embed content',

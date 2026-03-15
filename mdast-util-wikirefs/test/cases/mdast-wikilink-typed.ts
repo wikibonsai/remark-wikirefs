@@ -18,4 +18,9 @@ export const mdastWikiLinkTypedCases: TestCaseMdast[] = [
     mkdn: ':linktype::[[fname-a|a label]].',
     node: linkTypedNode['label'],
   },
+  {
+    descr: 'wikilink; typed; header',
+    mkdn: ':linktype::[[fname-a#header]].',
+    node: linkTypedNode['header'],
+  },
 ];

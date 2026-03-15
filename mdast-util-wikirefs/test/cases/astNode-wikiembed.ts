@@ -9,8 +9,8 @@ export const embedMarkDownNodeSingle: WikiEmbedNode = {
     item: {
       doctype: '',
       filename: 'embed-doc',
-      media: 'markdown',
       header: undefined,
+      media: 'markdown',
       htmlHref: '/tests/fixtures/embed-doc',
     },
     hName: 'p',
@@ -118,8 +118,8 @@ export const embedInvalidMarkDownNodeSingle: WikiEmbedNode = {
     item: {
       doctype: '',
       filename: 'invalid.abc',
-      media: 'markdown', // markdown is the catch-all
       header: undefined,
+      media: 'markdown', // markdown is the catch-all
       htmlHref: '/tests/fixtures/invalid.abc',
     },
     hName: 'p',
@@ -211,8 +211,8 @@ export const embedMediaAudioNodeSingle: WikiEmbedNode = {
     item: {
       doctype: '',
       filename: 'audio.mp3',
-      media: 'audio',
       header: undefined,
+      media: 'audio',
       htmlHref: '/tests/fixtures/audio.mp3',
     },
     hName: 'p',
@@ -248,8 +248,8 @@ export const embedMediaImageNodeSingle: WikiEmbedNode = {
     item: {
       doctype: '',
       filename: 'image.png',
-      media: 'image',
       header: undefined,
+      media: 'image',
       htmlHref: '/tests/fixtures/image.png',
     },
     hName: 'p',
@@ -283,8 +283,8 @@ export const embedMediaVideoNodeSingle: WikiEmbedNode = {
     item: {
       doctype: '',
       filename: 'video.mp4',
-      media: 'video',
       header: undefined,
+      media: 'video',
       htmlHref: '/tests/fixtures/video.mp4',
     },
     hName: 'p',
@@ -314,8 +314,119 @@ export const embedMediaVideoNodeSingle: WikiEmbedNode = {
   }],
 };
 
+// markdown; single; with header (section-only content)
+export const embedMarkDownNodeSingleWithHeader: WikiEmbedNode = {
+  type: 'wikiembed',
+  data: {
+    item: {
+      doctype: '',
+      filename: 'embed-doc-w-header',
+      header: 'header-text',
+      media: 'markdown',
+      htmlHref: '/tests/fixtures/embed-doc-w-header#header-text',
+    },
+    hName: 'p',
+  },
+  children: [{
+    type: 'embed-mkdn-wrapper',
+    data: {
+      hName: 'div',
+      hProperties: {
+        className: ['embed-wrapper']
+      }
+    },
+    children: [
+      {
+        type: 'embed-mkdn-title',
+        data: {
+          hName: 'div',
+          hProperties: {
+            className: ['embed-title']
+          }
+        },
+        children: [{
+          type: 'a',
+          data: {
+            hName: 'a',
+            hProperties: {
+              className: ['wiki', 'embed'],
+              dataHref: '/tests/fixtures/embed-doc-w-header#header-text',
+              href: '/tests/fixtures/embed-doc-w-header#header-text',
+            }
+          },
+          children: [{
+            type: 'text',
+            value: 'embedded document with header text',
+          }]
+        }],
+      },
+      {
+        type: 'embed-mkdn-link',
+        data: {
+          hName: 'div',
+          hProperties: {
+            className: ['embed-link']
+          }
+        },
+        children: [{
+          type: 'a',
+          data: {
+            hName: 'a',
+            hProperties: {
+              className: ['embed-link-icon'],
+              dataHref: '/tests/fixtures/embed-doc-w-header#header-text',
+              href: '/tests/fixtures/embed-doc-w-header#header-text',
+            }
+          },
+          children: [{
+            type: 'i',
+            data: {
+              hName: 'i',
+              hProperties: {
+                className: ['link-icon'],
+              }
+            }
+          }],
+        }],
+      },
+      {
+        type: 'embed-mkdn-content',
+        data: {
+          hName: 'div',
+          hProperties: {
+            className: ['embed-content']
+          }
+        },
+        children: [{
+          type: 'root',
+          position: {
+            start: { column: 1, line: 1, offset: 0 },
+            end: { column: 16, line: 1, offset: 15 },
+          },
+          children: [{
+            type: 'paragraph',
+            position: {
+              start: { column: 1, line: 1, offset: 0 },
+              end: { column: 16, line: 1, offset: 15 },
+            },
+            children: [{
+              type: 'text',
+              value: 'Header content.',
+              position: {
+                start: { column: 1, line: 1, offset: 0 },
+                end: { column: 16, line: 1, offset: 15 },
+              },
+            }]
+          }],
+        }],
+      },
+    ],
+  }],
+};
+
 export const embedNode = {
   mkdn: embedMarkDownNodeSingle,
+  mkdnHeader: embedMarkDownNodeSingleWithHeader,
   invalid: embedInvalidMarkDownNodeSingle,
   audio: embedMediaAudioNodeSingle,
   image: embedMediaImageNodeSingle,

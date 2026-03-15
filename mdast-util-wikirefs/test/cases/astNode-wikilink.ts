@@ -10,11 +10,11 @@ export function validNode(linktype: string = ''): WikiLinkNode {
     }],
     data: {
       item: {
-        filename: 'fname-a',
         doctype: '',
-        label: '',
-        linktype: linktype,
+        filename: 'fname-a',
         header: undefined,
+        linktype: linktype,
+        label: '',
         htmlHref: '/tests/fixtures/fname-a',
         htmlText: 'title a',
       },
@@ -39,11 +39,11 @@ export function invalidNode(linktype: string = ''): WikiLinkNode {
     }],
     data: {
       item: {
-        filename: 'no-html-href',
         doctype: '',
-        label: '',
-        linktype: linktype,
+        filename: 'no-html-href',
         header: undefined,
+        linktype: linktype,
+        label: '',
         htmlHref: '',
         htmlText: (linktype === '') ? '[[no-html-href]]' : ':linktype::[[no-html-href]]',
       },
@@ -65,11 +65,11 @@ export function labelNode(linktype: string = ''): WikiLinkNode {
     }],
     data: {
       item: {
-        filename: 'fname-a',
         doctype: '',
-        label: 'a label',
-        linktype: linktype,
+        filename: 'fname-a',
         header: undefined,
+        linktype: linktype,
+        label: 'a label',
         htmlHref: '/tests/fixtures/fname-a',
         htmlText: 'a label',
       },
@@ -85,14 +85,47 @@ export function labelNode(linktype: string = ''): WikiLinkNode {
   };
 }
 
+export function headerNode(linktype: string = '', headerVal: string = 'header'): WikiLinkNode {
+  const slug = 'header'; // slugify(headerVal) for 'header' -> 'header'
+  const href = '/tests/fixtures/fname-a#' + slug;
+  return {
+    type: 'wikilink',
+    children: [{
+      type: 'text',
+      value: 'title a',
+    }],
+    data: {
+      item: {
+        doctype: '',
+        filename: 'fname-a',
+        header: headerVal,
+        linktype: linktype,
+        label: '',
+        htmlHref: href,
+        htmlText: 'title a',
+      },
+      hName: 'a',
+      hProperties: {
+        className: (linktype === '')
+          ? ['wiki', 'link']
+          : ['wiki', 'link', 'type', 'reftype__' + linktype.trim().toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '')],
+        dataHref: href,
+        href,
+      },
+    }
+  };
+}
+
 export const linkUntypedNode = {
   valid: validNode(),
   invalid: invalidNode(),
   label: labelNode(),
+  header: headerNode(),
 };
 
 export const linkTypedNode = {
   valid: validNode('linktype'),
   invalid: invalidNode('linktype'),
   label: labelNode('linktype'),
+  header: headerNode('linktype'),
 };

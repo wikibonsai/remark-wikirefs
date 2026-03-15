@@ -114,8 +114,8 @@ export function fromMarkdownWikiEmbeds(opts?: Partial<WikiRefsOptions>): FromMar
 
   function exitWikiEmbed (this: CompileContext, token: Token): void {
     const wikiEmbed: WikiEmbedNode = this.exit(token)  as Node as unknown as WikiEmbedNode;
-    // init vars
-    const filename: string | null = wikiEmbed.data.item.filename;
+    // init vars (guard: filename can be unset if token stream omits it)
+    const filename: string = wikiEmbed.data.item.filename ?? '';
     const header: string | undefined = wikiEmbed.data.item.header;
     const filenameSlug: string = filename.trim().toLowerCase().replace(/ /g, '-');//.replace(/[^\w-]+/g, '');
     const mediaExt: string = path.extname(filename).toLowerCase();
@@ -314,8 +314,8 @@ export function fromMarkdownWikiEmbeds(opts?: Partial<WikiRefsOptions>): FromMar
       });
       // embed content
       if (fullOpts.resolveEmbedContent) {
-        const header: string | undefined = wikiEmbed.data.item.header;
-        const htmlContent: string | any | undefined = fullOpts.resolveEmbedContent(undefined, filename, header);
+        const hText: string | undefined = wikiEmbed.data.item.header;
+        const htmlContent: string | any | undefined = fullOpts.resolveEmbedContent(undefined, filename, hText);
         // todo: 'fullOpts.embeds.format' option
         // if (fullOpts.embeds.format === 'string') {
         //   // for raw string

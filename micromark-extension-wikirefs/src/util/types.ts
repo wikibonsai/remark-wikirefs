@@ -64,7 +64,7 @@ export interface WikiRefsOptions {
   resolveHtmlText: (fname: string) => string | undefined;
   resolveDocType?: (fname: string) => string | undefined;
   // embed-only -- micromark returns html string; mdast + remark returns a string or mdast node
-  resolveEmbedContent?: (env: any, fname: string, header?: string) => string | any | undefined;
+  resolveEmbedContent?: (env: any, fname: string, hText?: string | undefined) => string | any | undefined;
   baseUrl: string;
   cssNames: Partial<OptCssNames>;
   // wiki kind options

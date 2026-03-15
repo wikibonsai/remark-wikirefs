@@ -49,7 +49,7 @@ function runMkdnToHtml(contextMsg: string, tests: APITest[]): void {
                                               .use(remarkGfm)
                                               .use(plugin, merge({
                                                 ...mockOpts,
-                                                resolveEmbedContent: (_env: unknown, filename: string, header?: string): (string | any | undefined) => {
+                                                resolveEmbedContent: (_env: unknown, filename: string, hText?: string | undefined): (string | any | undefined) => {
                                                   // markdown-only
                                                   if (wikirefs.isMedia(filename)) { return; }
                                                   // cycle detection
@@ -65,8 +65,8 @@ function runMkdnToHtml(contextMsg: string, tests: APITest[]): void {
                                                   // get content
                                                   const fakeFile: TestFileData | undefined = fileDataMap.find((fileData: TestFileData) => fileData.filename === filename);
                                                   const content: string | undefined = fakeFile ? fakeFile.content : undefined;
-                                                  const toUse: string | undefined = (header != null && header !== '')
-                                                    ? (content !== undefined ? wikirefs.getHeaderSection(content, header) : undefined)
+                                                  const toUse: string | undefined = (hText != null && hText !== '')
+                                                    ? (content !== undefined ? wikirefs.getHeaderSection(content, hText) : undefined)
                                                     : content;
                                                   let mdastContent: any;
                                                   cycleStack.push(filename);

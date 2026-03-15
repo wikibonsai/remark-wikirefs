@@ -145,8 +145,8 @@ import { syntaxWikiEmbeds, htmlWikiEmbeds } from 'micromark-extension-wikirefs';
 
 function wrapMicromark(content) {
   const opts = {
-    resolveEmbedContent: (filename: string) => {
-      // see [test runner](https://github.com/wikibonsai/remark-wikirefs/blob/main/micromark-extension-wikirefs/test/tests/runner.ts) for full example
+    resolveEmbedContent: (_env: unknown, filename: string, hText?: string | undefined) => {
+      // see [test runner](https://github.com/wikibonsai/remark-wikirefs/blob/main/micromark-extension-wikirefs/test/tests/runner.spec.ts) for full example
       return filename + ' embed content';
     }
   };
@@ -171,6 +171,7 @@ It is strongly recommended to provide the following options for best linking res
 
 For [`wikiembeds`](#wikiembeds) -- note:
 - [`path.extname(filename)`](https://nodejs.org/api/path.html#pathextnamepath) is used to identify the file extension which determines how the embed should be formatted.
+- `resolveEmbedContent(env, fname, hText?: string | undefined)` — third argument `hText` is the optional header/section text when the embed targets a section (e.g. `![[file#section]]`); use it with `wikirefs.getHeaderSection(content, hText)` to return only that section’s content.
 - Check for self-references and cycles when defining [`opts.resolveEmbedContent()`](https://github.com/wikibonsai/remark-wikirefs/blob/main/micromark-extension-wikirefs/test/tests/runner.spec.ts).
 
 ### Syntax Options
@@ -205,7 +206,7 @@ let htmlOpts = {
       return '/' + fname.trim().toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '') + extname;
     },
     resolveHtmlText: (fname: string) => fname.replace(/-/g, ' '),
-    resolveEmbedContent: (fname: string) => fname + ' embed content',
+    resolveEmbedContent: (_env: unknown, fname: string, hText?: string | undefined) => fname + ' embed content',
     baseUrl: '',
     cssNames: {
       // wiki

@@ -18,6 +18,12 @@ export const mdastWikiEmbedCases: TestCaseMdast[] = [
     node: embedNode['invalid'],
     opts: {},
   },
+  {
+    descr: 'wikiembed; markdown; single; header',
+    mkdn: '![[embed-doc-w-header#header-text]]',
+    node: embedNode['mkdnHeader'],
+    opts: {},
+  },
   // media
   // audio
   {

@@ -52,8 +52,20 @@ export function toMarkdownWikiEmbeds (opts?: Partial<WikiRefsOptions>): ToMarkdo
                                         node.data.item.filename,
                                         { before: '[', after: ']' } as SafeOptions,
                                      );
+    const nodeHeader: string | undefined = (node.data.item.header != null && node.data.item.header !== '')
+                                            ? safe(
+                                                    context,
+                                                    node.data.item.header,
+                                                    { before: '#', after: ']' } as SafeOptions,
+                                                   )
+                                            : undefined;
     /* eslint-enable indent */
+    let value: string = wikirefs.CONST.MARKER.EMBED + wikirefs.CONST.MARKER.OPEN + nodeFileName;
+    if (nodeHeader) {
+      value += '#' + nodeHeader;
+    }
+    value += wikirefs.CONST.MARKER.CLOSE;
     exit();
-    return wikirefs.CONST.MARKER.EMBED + wikirefs.CONST.MARKER.OPEN + nodeFileName + wikirefs.CONST.MARKER.CLOSE;
+    return value;
   }
 }

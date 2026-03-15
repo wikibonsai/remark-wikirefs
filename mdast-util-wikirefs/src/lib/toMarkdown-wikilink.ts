@@ -64,6 +64,13 @@ export function toMarkdownWikiLinks (opts?: Partial<WikiRefsOptions>): ToMarkdow
                                                     { before: '|', after: ']' } as SafeOptions,
                                                    )
                                             : undefined;
+    const nodeHeader: string | undefined = (node.data.item.header != null && node.data.item.header !== '')
+                                            ? safe(
+                                                    context,
+                                                    node.data.item.header,
+                                                    { before: '#', after: ']' } as SafeOptions,
+                                                   )
+                                            : undefined;
     /* eslint-enable indent */
     // build string value
     let value: string = '';
@@ -71,6 +78,9 @@ export function toMarkdownWikiLinks (opts?: Partial<WikiRefsOptions>): ToMarkdow
       value += (wikirefs.CONST.MARKER.PREFIX + nodeLinkType + wikirefs.CONST.MARKER.TYPE);
     }
     value += (wikirefs.CONST.MARKER.OPEN + nodeFileName);
+    if (nodeHeader) {
+      value += '#' + nodeHeader;
+    }
     if (nodeLabel) {
       value += wikirefs.CONST.MARKER.LABEL + nodeLabel;
     }

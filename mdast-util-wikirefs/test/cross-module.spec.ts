@@ -46,11 +46,13 @@ describe('cross-module', () => {
       assert.deepStrictEqual(Object.keys(wikilinks.exit), [
         WikiRefToken.wikiLinkTypeTxt,
         WikiRefToken.wikiLinkFileNameTxt,
+        WikiRefToken.wikiLinkHeaderTxt,
         WikiRefToken.wikiLinkLabelTxt,
         WikiRefToken.wikiLink,
       ]);
       assert.deepStrictEqual(Object.keys(wikiembeds.exit), [
         WikiRefToken.wikiEmbedFileNameTxt,
+        WikiRefToken.wikiEmbedHeaderTxt,
         WikiRefToken.wikiEmbed,
       ]);
     });

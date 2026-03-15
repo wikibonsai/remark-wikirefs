@@ -48,29 +48,33 @@ function runFromMarkdown(contextMsg: string, tests: TestCaseMdast[]): void {
           // merge suite options with case options
           const opts: Partial<WikiRefsOptions> = merge({
             ...mockOpts,
-            resolveEmbedContent: (filename: string): (string | undefined) => {
+            resolveEmbedContent: (_env: unknown, filename: string, hText?: string | undefined): (string | undefined) => {
+              const fname: string = filename ?? '';
               // cycle detection
               if (!cycleStack) {
                 cycleStack = [];
               } else {
-                if (cycleStack.includes(filename)) {
+                if (cycleStack.includes(fname)) {
                   // reset stack before leaving
                   cycleStack = [];
                   return 'cycle detected';
                 }
               }
-              const fakeFile: TestFileData | undefined = fileDataMap.find((fileData: TestFileData) => fileData.filename === filename);
+              const fakeFile: TestFileData | undefined = fileDataMap.find((fileData: TestFileData) => fileData.filename === fname);
               const content: string | undefined = fakeFile ? fakeFile.content : undefined;
+              const toUse: string | undefined = (hText != null && hText !== '')
+                ? (content !== undefined ? wikirefs.getHeaderSection(content, hText) : undefined)
+                : content;
               // markdown-only
-              if (!wikirefs.isMedia(filename)) {
+              if (!wikirefs.isMedia(fname)) {
                 let mdastContent: string | undefined;
-                cycleStack.push(filename);
-                if (content === undefined) {
+                cycleStack.push(fname);
+                if (toUse === undefined) {
                   mdastContent = undefined;
-                } else if (content.length === 0) {
+                } else if (toUse.length === 0) {
                   mdastContent = '';
                 } else {
-                  mdastContent = fromMarkdownWrapper(content);
+                  mdastContent = fromMarkdownWrapper(toUse);
                 }
                 // reset stack before leaving
                 cycleStack = [];
