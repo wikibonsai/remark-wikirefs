@@ -26,10 +26,17 @@ export function fromMarkdownWikiLinks(opts?: Partial<WikiRefsOptions>): FromMark
     exit: {
       wikiLinkTypeTxt: exitLinkTypeTxt,
       wikiLinkFileNameTxt: exitFileNameTxt,
+      wikiLinkHeaderTxt: exitHeaderTxt,
       wikiLinkLabelTxt: exitLabelTxt,
       wikiLink: exitWikiLink,
     }
   } as FromMarkdownExtension;
+
+  function exitHeaderTxt (this: CompileContext, token: Token): void {
+    const header: string = this.sliceSerialize(token);
+    const current: WikiLinkNode = top(this.stack as Node[] as unknown as WikiLinkNode[]);
+    current.data.item.header = header;
+  }
 
   function enterWikiLink (this: CompileContext, token: Token): void {
     const startWikiLinkNode: WikiLinkNode = {
@@ -89,8 +96,12 @@ export function fromMarkdownWikiLinks(opts?: Partial<WikiRefsOptions>): FromMark
     // html-text
     const labelText: string | undefined = wikiLink.data.item.label;
     const filename: string = wikiLink.data.item.filename;
+    const header: string | undefined = wikiLink.data.item.header;
     // resolvers
-    const htmlHref: string = fullOpts.resolveHtmlHref(wikiLink.data.item.filename) ? fullOpts.resolveHtmlHref(wikiLink.data.item.filename) : '';
+    const baseHref: string = fullOpts.resolveHtmlHref(wikiLink.data.item.filename) ? fullOpts.resolveHtmlHref(wikiLink.data.item.filename) : '';
+    const htmlHref: string = (baseHref && header != null && header !== '')
+      ? baseHref + '#' + wikirefs.slugify(header)
+      : baseHref;
     let htmlText: string | undefined = fullOpts.resolveHtmlText(wikiLink.data.item.filename) ? fullOpts.resolveHtmlText(wikiLink.data.item.filename) : wikiLink.data.item.filename;
     // invalid
     if (htmlHref.length === 0) {

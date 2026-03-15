@@ -16,7 +16,7 @@ import * as wikirefs from 'wikirefs';
 import type { TestFileData, WikiRefTestCase } from 'wikirefs-spec';
 import { fileDataMap } from 'wikirefs-spec';
 
-import { remarkWikiRefs } from '../src';
+import { remarkWikiRefs } from '../dist/index.js';
 
 
 // setup
@@ -39,7 +39,7 @@ function runMkdnToHtml(contextMsg: string, tests: WikiRefTestCase[]): void {
                                               .use(remarkGfm)
                                               .use(remarkWikiRefs, merge({
                                                 ...mockOpts,
-                                                resolveEmbedContent: (filename: string): (string | any | undefined) => {
+                                                resolveEmbedContent: (_env: unknown, filename: string, header?: string): (string | any | undefined) => {
                                                   // markdown-only
                                                   if (wikirefs.isMedia(filename)) { return; }
                                                   // cycle detection
@@ -55,15 +55,17 @@ function runMkdnToHtml(contextMsg: string, tests: WikiRefTestCase[]): void {
                                                   // get content
                                                   const fakeFile: TestFileData | undefined = fileDataMap.find((fileData: TestFileData) => fileData.filename === filename);
                                                   const content: string | undefined = fakeFile ? fakeFile.content : undefined;
-                                                  // let mdastContent: string | undefined;
+                                                  const toUse: string | undefined = (header != null && header !== '')
+                                                    ? (content !== undefined ? wikirefs.getHeaderSection(content, header) : undefined)
+                                                    : content;
                                                   let mdastContent: any;
                                                   cycleStack.push(filename);
-                                                  if (content === undefined) {
+                                                  if (toUse === undefined) {
                                                     mdastContent = undefined;
-                                                  } else if (content.length === 0) {
+                                                  } else if (toUse.length === 0) {
                                                     mdastContent = '';
                                                   } else {
-                                                    mdastContent = processor.parse(content);
+                                                    mdastContent = processor.parse(toUse);
                                                   }
                                                   // reset stack before leaving
                                                   cycleStack = [];

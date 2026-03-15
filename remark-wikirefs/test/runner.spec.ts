@@ -1,13 +1,13 @@
 import type { TestFileData, WikiRefTestCase } from 'wikirefs-spec';
 import type { WikiRefsOptions } from 'micromark-extension-wikirefs';
 import type { AttrBoxNode, WikiLinkNode } from 'mdast-util-wikirefs';
-import type { TestCaseMdast } from '../../mdast-util-wikirefs/test/types';
+import type { TestCaseMdast } from '../../mdast-util-wikirefs/test/types.js';
 
 import assert from 'node:assert/strict';
 import { merge } from 'lodash-es';
 import * as wikirefs from 'wikirefs';
 import { wikiRefCases, fileDataMap } from 'wikirefs-spec';
-import * as Uni from 'unist';
+import type * as Uni from 'unist';
 import { Processor, unified } from 'unified';
 import remarkParse from 'remark-parse';
 import remarkStringify from 'remark-stringify';
@@ -18,12 +18,9 @@ import rehypeStringify from 'rehype-stringify';
 import remarkGfm from 'remark-gfm';
 import { VFile } from 'vfile';
 import { visitNodeType } from 'mdast-util-wikirefs';
-// note: if you import config setup from micromark plugin,
-//       know you're now depending on two separate
-//       installation instances of 'wikirefs-spec'...
-import { makeMockOptsForRenderOnly } from '../../micromark-extension-wikirefs/test/config';
-import { mdastCases } from '../../mdast-util-wikirefs/test/cases';
-import { remarkWikiRefs } from '../src';
+import { makeMockOptsForRenderOnly } from './config.js';
+import { mdastCases } from '../../mdast-util-wikirefs/test/cases/index.js';
+import { remarkWikiRefs } from '../dist/index.js';
 
 
 // setup
@@ -45,7 +42,7 @@ function runMkdnToMdast(contextMsg: string, tests: TestCaseMdast[]): void {
         const processor: Processor = unified().use(remarkParse)
                                               .use(remarkWikiRefs, merge({
                                                 ...mockOpts,
-                                                resolveEmbedContent: (filename: string): (string | undefined) => {
+                                                resolveEmbedContent: (_env: unknown, filename: string, header?: string): (string | undefined) => {
                                                   // markdown-only
                                                   if (wikirefs.isMedia(filename)) { return; }
                                                   // cycle detection
@@ -62,14 +59,16 @@ function runMkdnToMdast(contextMsg: string, tests: TestCaseMdast[]): void {
                                                   // get content
                                                   const fakeFile: TestFileData | undefined = fileDataMap.find((fileData: TestFileData) => fileData.filename === filename);
                                                   const content: string | undefined = fakeFile ? fakeFile.content : undefined;
-                                                  // let mdastContent: string | undefined;
+                                                  const toUse: string | undefined = (header != null && header !== '')
+                                                    ? (content !== undefined ? wikirefs.getHeaderSection(content, header) : undefined)
+                                                    : content;
                                                   let mdastContent: any;
-                                                  if (content === undefined) {
+                                                  if (toUse === undefined) {
                                                     mdastContent = undefined;
-                                                  } else if (content.length === 0) {
+                                                  } else if (toUse.length === 0) {
                                                     mdastContent = '';
                                                   } else {
-                                                    mdastContent = processor.parse(content);
+                                                    mdastContent = processor.parse(toUse);
                                                   }
                                                   // reset stack before leaving
                                                   cycleStack = [];
@@ -108,7 +107,7 @@ function runMkdnToHtml(contextMsg: string, tests: WikiRefTestCase[]): void {
                                               .use(remarkGfm)
                                               .use(remarkWikiRefs, merge({
                                                 ...mockOpts,
-                                                resolveEmbedContent: (filename: string): (string | any | undefined) => {
+                                                resolveEmbedContent: (_env: unknown, filename: string, header?: string): (string | any | undefined) => {
                                                   // markdown-only
                                                   if (wikirefs.isMedia(filename)) { return; }
                                                   // cycle detection
@@ -125,14 +124,16 @@ function runMkdnToHtml(contextMsg: string, tests: WikiRefTestCase[]): void {
                                                   // get content
                                                   const fakeFile: TestFileData | undefined = fileDataMap.find((fileData: TestFileData) => fileData.filename === filename);
                                                   const content: string | undefined = fakeFile ? fakeFile.content : undefined;
-                                                  // let mdastContent: string | undefined;
+                                                  const toUse: string | undefined = (header != null && header !== '')
+                                                    ? (content !== undefined ? wikirefs.getHeaderSection(content, header) : undefined)
+                                                    : content;
                                                   let mdastContent: any;
-                                                  if (content === undefined) {
+                                                  if (toUse === undefined) {
                                                     mdastContent = undefined;
-                                                  } else if (content.length === 0) {
+                                                  } else if (toUse.length === 0) {
                                                     mdastContent = '';
                                                   } else {
-                                                    mdastContent = processor.parse(content);
+                                                    mdastContent = processor.parse(toUse);
                                                   }
                                                   // reset stack before leaving
                                                   cycleStack = [];
@@ -246,7 +247,7 @@ function runMkdnToHtmlVFile(contextMsg: string, tests: WikiRefTestCase[]): void 
                                               .use(remarkGfm)
                                               .use(remarkWikiRefs,  merge({
                                                 ...mockOpts,
-                                                resolveEmbedContent: (filename: string): (string | any | undefined) => {
+                                                resolveEmbedContent: (_env: unknown, filename: string, header?: string): (string | any | undefined) => {
                                                   // markdown-only
                                                   if (wikirefs.isMedia(filename)) { return; }
                                                   // cycle detection
@@ -263,14 +264,16 @@ function runMkdnToHtmlVFile(contextMsg: string, tests: WikiRefTestCase[]): void 
                                                   // get content
                                                   const fakeFile: TestFileData | undefined = fileDataMap.find((fileData: TestFileData) => fileData.filename === filename);
                                                   const content: string | undefined = fakeFile ? fakeFile.content : undefined;
-                                                  // let mdastContent: string | undefined;
+                                                  const toUse: string | undefined = (header != null && header !== '')
+                                                    ? (content !== undefined ? wikirefs.getHeaderSection(content, header) : undefined)
+                                                    : content;
                                                   let mdastContent: any;
-                                                  if (content === undefined) {
+                                                  if (toUse === undefined) {
                                                     mdastContent = undefined;
-                                                  } else if (content.length === 0) {
+                                                  } else if (toUse.length === 0) {
                                                     mdastContent = '';
                                                   } else {
-                                                    mdastContent = processor.parse(content);
+                                                    mdastContent = processor.parse(toUse);
                                                   }
                                                   // reset stack before leaving
                                                   cycleStack = [];

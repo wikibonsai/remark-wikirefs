@@ -26,9 +26,16 @@ export function fromMarkdownWikiEmbeds(opts?: Partial<WikiRefsOptions>): FromMar
     },
     exit: {
       wikiEmbedFileNameTxt: exitFileNameTxt,
+      wikiEmbedHeaderTxt: exitHeaderTxt,
       wikiEmbed: exitWikiEmbed,
     }
   } as FromMarkdownExtension;
+
+  function exitHeaderTxt (this: CompileContext, token: Token): void {
+    const header: string = this.sliceSerialize(token);
+    const current: WikiEmbedNode = top(this.stack as Node[] as unknown as WikiEmbedNode[]);
+    current.data.item.header = header;
+  }
 
   function enterWikiEmbed (this: CompileContext, token: Token): void {
     const startWikiEmbedNode: WikiEmbedNode = {
@@ -109,11 +116,15 @@ export function fromMarkdownWikiEmbeds(opts?: Partial<WikiRefsOptions>): FromMar
     const wikiEmbed: WikiEmbedNode = this.exit(token)  as Node as unknown as WikiEmbedNode;
     // init vars
     const filename: string | null = wikiEmbed.data.item.filename;
+    const header: string | undefined = wikiEmbed.data.item.header;
     const filenameSlug: string = filename.trim().toLowerCase().replace(/ /g, '-');//.replace(/[^\w-]+/g, '');
     const mediaExt: string = path.extname(filename).toLowerCase();
     const mime: string = path.extname(filename).replace('.', '').toLowerCase();
     // resolvers
-    const htmlHref: string | undefined = fullOpts.resolveHtmlHref(filename);
+    const baseHref: string | undefined = fullOpts.resolveHtmlHref(filename);
+    const htmlHref: string | undefined = (baseHref && header != null && header !== '')
+      ? baseHref + '#' + wikirefs.slugify(header)
+      : baseHref;
     const htmlText: string | undefined = fullOpts.resolveHtmlText(filename) ? fullOpts.resolveHtmlText(filename) : filename;
     const doctype : string | undefined = fullOpts.resolveDocType            ? fullOpts.resolveDocType(filename)  : '';
     // finish populating data
@@ -303,7 +314,8 @@ export function fromMarkdownWikiEmbeds(opts?: Partial<WikiRefsOptions>): FromMar
       });
       // embed content
       if (fullOpts.resolveEmbedContent) {
-        const htmlContent: string | any | undefined = fullOpts.resolveEmbedContent(filename);
+        const header: string | undefined = wikiEmbed.data.item.header;
+        const htmlContent: string | any | undefined = fullOpts.resolveEmbedContent(undefined, filename, header);
         // todo: 'fullOpts.embeds.format' option
         // if (fullOpts.embeds.format === 'string') {
         //   // for raw string

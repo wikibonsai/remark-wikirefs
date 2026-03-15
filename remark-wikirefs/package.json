@@ -25,14 +25,16 @@
     "build": "rollup -c",
     "clean": "npx del dist",
     "rebuild": "yarn clean && yarn build",
+    "rebuild:spec": "yarn workspace wikirefs-spec build 2>/dev/null || (cd ../../../base/wikirefs/spec && yarn build)",
     "lint": "eslint ./src ./test --ext .ts",
-    "pretest": "yarn rebuild",
+    "pretest": "yarn rebuild:spec && yarn rebuild",
     "test": "mocha",
     "dev:fix-links": "yarn link micromark-extension-wikirefs mdast-util-wikirefs"
   },
   "dependencies": {
-    "mdast-util-wikirefs": "^0.0.6-md",
-    "micromark-extension-wikirefs": "^0.0.6-mm"
+    "mdast-util-wikirefs": "link:../mdast-util-wikirefs",
+    "micromark-extension-wikirefs": "link:../micromark-extension-wikirefs",
+    "wikirefs": "file:../../../base/wikirefs"
   },
   "devDependencies": {
     "@babel/core": "^7.19.3",
@@ -64,7 +66,7 @@
     "ts-node": "^10.9.1",
     "typescript": "4.7.4",
     "unified": "^10.1.2",
-    "wikirefs-spec": "^0.0.4-spec"
+    "wikirefs-spec": "link:../../../base/wikirefs/spec"
   },
   "keywords": [
     "bidirectional link",

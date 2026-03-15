@@ -2846,18 +2846,9 @@ mdast-util-to-string@^3.0.0, mdast-util-to-string@^3.1.0:
   dependencies:
     "@types/mdast" "^3.0.0"
 
-mdast-util-wikirefs@^0.0.6-md:
-  version "0.0.6-md"
-  resolved "https://registry.yarnpkg.com/mdast-util-wikirefs/-/mdast-util-wikirefs-0.0.6-md.tgz#30bfae4fce7e688c7c2ea59c497a8c300aaafcdf"
-  integrity sha512-UB/NW4i7CqHFfQmat5yqq27OKo+pQAoUNzXRnyJtqrSm6+FIEfKUSZS68AHLEruiR0cjq1MuRZtkRP+OLQVt7w==
-  dependencies:
-    lodash-es "^4.17.21"
-    mdast-util-from-markdown "^1.3.0"
-    mdast-util-to-markdown "^1.5.0"
-    micromark-extension-wikirefs "^0.0.6-mm"
-    micromark-util-types "^1.0.2"
-    unist-util-select "^5.0.0"
-    wikirefs "^0.0.4"
+"mdast-util-wikirefs@link:../mdast-util-wikirefs":
+  version "0.0.0"
+  uid ""
 
 meow@^6.1.1:
   version "6.1.1"
@@ -2983,20 +2974,9 @@ micromark-extension-gfm@^2.0.0:
     micromark-util-combine-extensions "^1.0.0"
     micromark-util-types "^1.0.0"
 
-micromark-extension-wikirefs@^0.0.6-mm:
-  version "0.0.6-mm"
-  resolved "https://registry.yarnpkg.com/micromark-extension-wikirefs/-/micromark-extension-wikirefs-0.0.6-mm.tgz#d3536528bf8893620560132a0bf5a970ad305a38"
-  integrity sha512-TsCulPyCEwgiPhEAisFFlZcpmiOYB0rsHNcP2Txquhlx8tFjbntN/Tx+/Wo4uyzHYmt9RY86UxxqUrPHfFZeQw==
-  dependencies:
-    lodash-es "^4.17.21"
-    micromark-factory-space "^1.0.0"
-    micromark-util-character "^1.1.0"
-    micromark-util-chunked "^1.0.0"
-    micromark-util-combine-extensions "^1.0.0"
-    micromark-util-symbol "^1.0.1"
-    micromark-util-types "^1.0.2"
-    uvu "^0.5.6"
-    wikirefs "^0.0.4"
+"micromark-extension-wikirefs@link:../micromark-extension-wikirefs":
+  version "0.0.0"
+  uid ""
 
 micromark-factory-destination@^1.0.0:
   version "1.0.0"
@@ -4136,15 +4116,12 @@ which@^2.0.1:
   dependencies:
     isexe "^2.0.0"
 
-wikirefs-spec@^0.0.4-spec:
-  version "0.0.4-spec"
-  resolved "https://registry.yarnpkg.com/wikirefs-spec/-/wikirefs-spec-0.0.4-spec.tgz#0114e9c9ba7eacff10356aa9b89cfb8ec271417e"
-  integrity sha512-ZNGCfCZjd2b/DGlEPHM9wSTVxcSHdDVotiIE0QXqP5/AWqZlE43W7s/vdYQFxCyYnMO0VWS8H/GGsIoIVB3jUg==
+"wikirefs-spec@link:../../../base/wikirefs/spec":
+  version "0.0.0"
+  uid ""
 
-wikirefs@^0.0.4:
-  version "0.0.4"
-  resolved "https://registry.yarnpkg.com/wikirefs/-/wikirefs-0.0.4.tgz#edf0163c15e72e644fc6e36339b7fa4d362cd811"
-  integrity sha512-R4rKxGToR5ejpNKVfTOzhcKHvWR+4F3WaAy+ACWvDiDIrspWjabXdepWSYrbnrBlzorjMVUT98KVw9nJi8UAMQ==
+"wikirefs@file:../../../base/wikirefs":
+  version "0.0.8"
   dependencies:
     escape-mkdn "^0.0.3"
 
