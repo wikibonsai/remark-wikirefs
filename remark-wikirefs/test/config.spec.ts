@@ -101,29 +101,25 @@ describe('configs', () => {
         descr: 'wikiattr; unprefixed',
         opts: mockOpts,
         mkdn: 'attrtype::[[fname-a]]\n',
-        html:
-`<aside class="attrbox">
-<span class="attrbox-title">Attributes</span>
-<dl>
-<dt>attrtype</dt>
-<dd><a class="attr wiki reftype__attrtype doctype__doctype" href="/fname-a" data-href="/fname-a">fname a</a></dd>
-</dl>
-</aside>
-`,
+        html: '<aside class="attrbox">\n'
+            + '<span class="attrbox-title">Attributes</span>\n'
+            + '<dl>\n'
+            + '<dt>attrtype</dt>\n'
+            + '<dd><a class="attr wiki reftype__attrtype doctype__doctype" href="/fname-a" data-href="/fname-a">fname a</a></dd>\n'
+            + '</dl>\n'
+            + '</aside>\n',
       },
       {
         descr: 'wikiattr; prefixed',
         opts: mockOpts,
         mkdn: ':attrtype::[[fname-a]]\n',
-        html: 
-`<aside class="attrbox">
-<span class="attrbox-title">Attributes</span>
-<dl>
-<dt>attrtype</dt>
-<dd><a class="attr wiki reftype__attrtype doctype__doctype" href="/fname-a" data-href="/fname-a">fname a</a></dd>
-</dl>
-</aside>
-`,
+        html: '<aside class="attrbox">\n'
+            + '<span class="attrbox-title">Attributes</span>\n'
+            + '<dl>\n'
+            + '<dt>attrtype</dt>\n'
+            + '<dd><a class="attr wiki reftype__attrtype doctype__doctype" href="/fname-a" data-href="/fname-a">fname a</a></dd>\n'
+            + '</dl>\n'
+            + '</aside>\n',
       },
       {
         descr: 'wikilink; typed',

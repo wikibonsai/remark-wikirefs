@@ -109,15 +109,13 @@ describe('wiki construct plugin api', () => {
       plugin: remarkWikiAttrs as unknown as Plugin,
       opts: mockOpts,
       mkdn: ':attrtype::[[fname-a]]\n',
-      html:
-`<aside class="attrbox">
-<span class="attrbox-title">Attributes</span>
-<dl>
-<dt>attrtype</dt>
-<dd><a class="attr wiki reftype__attrtype" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a></dd>
-</dl>
-</aside>
-`,
+      html: '<aside class="attrbox">\n'
+          + '<span class="attrbox-title">Attributes</span>\n'
+          + '<dl>\n'
+          + '<dt>attrtype</dt>\n'
+          + '<dd><a class="attr wiki reftype__attrtype" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a></dd>\n'
+          + '</dl>\n'
+          + '</aside>\n',
     },
     {
       descr: 'wikilink; typed',
