@@ -2706,9 +2706,20 @@ micromark-core-commonmark@^1.0.1:
     micromark-util-types "^1.0.1"
     uvu "^0.5.0"
 
-"micromark-extension-wikirefs@link:../micromark-extension-wikirefs":
-  version "0.0.0"
-  uid ""
+micromark-extension-wikirefs@^0.0.7-mm:
+  version "0.0.7-mm"
+  resolved "https://registry.yarnpkg.com/micromark-extension-wikirefs/-/micromark-extension-wikirefs-0.0.7-mm.tgz#e713145280d400f195f9fbc3c9139a4b978124ec"
+  integrity sha512-5K0dCIA1IQYqI6D4nvKfD+eAMc26tEe8qsjFQMs0KX4A7NDIe6QhYbk3ZSgkJLG328yvuXQ3YKHpJRXDPh5DZA==
+  dependencies:
+    lodash-es "^4.17.21"
+    micromark-factory-space "^1.0.0"
+    micromark-util-character "^1.1.0"
+    micromark-util-chunked "^1.0.0"
+    micromark-util-combine-extensions "^1.0.0"
+    micromark-util-symbol "^1.0.1"
+    micromark-util-types "^1.0.2"
+    uvu "^0.5.6"
+    wikirefs "^0.0.8"
 
 micromark-factory-destination@^1.0.0:
   version "1.0.0"
