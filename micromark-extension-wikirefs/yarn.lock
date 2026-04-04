@@ -3813,11 +3813,15 @@ which@^2.0.1:
   dependencies:
     isexe "^2.0.0"
 
-"wikirefs-spec@file:../../../base/wikirefs/spec":
-  version "0.0.4-spec"
+wikirefs-spec@^0.0.5-spec:
+  version "0.0.5-spec"
+  resolved "https://registry.yarnpkg.com/wikirefs-spec/-/wikirefs-spec-0.0.5-spec.tgz#6d291c9746440f88cc360d4771fa511c3270828e"
+  integrity sha512-POaCb18YFRfXEYLM5OkPogv1/T0/r/doGZHpVxyorWME11HBFxosXH/yUIT4Jm9Npdvubw+du1j7St46pWFDEA==
 
-"wikirefs@file:../../../base/wikirefs":
+wikirefs@^0.0.8:
   version "0.0.8"
+  resolved "https://registry.yarnpkg.com/wikirefs/-/wikirefs-0.0.8.tgz#1b8738d13334390d346badbe0f0c6c938d29e93e"
+  integrity sha512-vGqW+klNCWBbrXa4oKXdJKvRf40VpBr6u49FVpHCO/KFfpCBfua9j/mn0PyuPT0KYbqrBKJzMCOqT2+eeq2v6A==
   dependencies:
     escape-mkdn "^0.0.3"
 
