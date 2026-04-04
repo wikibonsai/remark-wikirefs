@@ -32,8 +32,8 @@
     "dev:fix-links": "yarn link micromark-extension-wikirefs mdast-util-wikirefs"
   },
   "dependencies": {
-    "mdast-util-wikirefs": "link:../mdast-util-wikirefs",
-    "micromark-extension-wikirefs": "link:../micromark-extension-wikirefs",
+    "mdast-util-wikirefs": "^0.0.7-md",
+    "micromark-extension-wikirefs": "^0.0.7-mm",
     "wikirefs": "^0.0.8"
   },
   "devDependencies": {
