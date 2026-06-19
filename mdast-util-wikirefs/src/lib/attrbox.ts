@@ -28,8 +28,82 @@ export function initWikiAttrBox(tree: Uni.Node, opts?: Partial<WikiRefsOptions>)
   // todo: should i be making node assertions...?
   //       https://github.com/syntax-tree/unist-util-is#isnode-test-index-parent-context
   // test for primitive caml attrs
-  const hasAttrbox: boolean = ((selectAll('attrbox', tree) as AttrBoxDataNode[]).length !== 0);
-  if (!hasAttrbox) {
+  const existingAttrboxes: any[] = selectAll('attrbox', tree) as any[];
+  const hasAttrbox: boolean = existingAttrboxes.length !== 0;
+  if (hasAttrbox) {
+    // enrich existing attrbox's wiki value nodes in place
+    for (const attrbox of existingAttrboxes) {
+      // walk attr-val nodes and swap unresolved wiki spans for resolved wiki links
+      const attrVals: any[] = selectAll('attr-val', attrbox) as any[];
+      for (const valNode of attrVals) {
+        if (!valNode.children || valNode.children.length === 0) { continue; }
+        const child: any = valNode.children[0];
+        if (child.type !== 'wiki') { continue; }
+        // extract filename from the text content (strip [[ ]])
+        const textNode: any = child.children?.[0];
+        const rawText: string = textNode?.value || '';
+        const fname: string = rawText.replace(/^\[\[/, '').replace(/\]\]$/, '');
+        if (!fname) { continue; }
+        // resolve href/text using wikirefs options
+        const htmlHref: string | undefined = fullOpts.resolveHtmlHref
+          ? fullOpts.resolveHtmlHref(fname)
+          : undefined;
+        const htmlText: string | undefined = fullOpts.resolveHtmlText
+          ? fullOpts.resolveHtmlText(fname)
+          : undefined;
+        const doctype: string | undefined = fullOpts.resolveDocType
+          ? fullOpts.resolveDocType(fname)
+          : '';
+        // find the attrtype from the nearest preceding attr-key sibling
+        const parent: any = valNode;
+        const groupNode: any = attrVals.length > 0 ? parent : undefined;
+        // get attrtype from css class (key slug is the last class)
+        const classes: string[] = child.data?.hProperties?.className || [];
+        const keySlug: string = classes[classes.length - 1] || '';
+        // swap the span node for a wikiattr link node
+        const wikiNode: any = {
+          type: 'wikiattr',
+          children: [{
+            type: 'text',
+            value: htmlText || fname,
+          }],
+          data: {
+            hName: 'a',
+            hProperties: htmlHref
+              ? {
+                className: (doctype && doctype.length > 0)
+                  ? [
+                    fullOpts.cssNames.attr,
+                    fullOpts.cssNames.wiki,
+                    fullOpts.cssNames.reftype + keySlug,
+                    fullOpts.cssNames.doctype + doctype.trim().toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, ''),
+                  ]
+                  : [
+                    fullOpts.cssNames.attr,
+                    fullOpts.cssNames.wiki,
+                    fullOpts.cssNames.reftype + keySlug,
+                  ],
+                href: (fullOpts.baseUrl || '') + htmlHref,
+                dataHref: (fullOpts.baseUrl || '') + htmlHref,
+              }
+              : {
+                className: [
+                  fullOpts.cssNames.attr,
+                  fullOpts.cssNames.wiki,
+                  fullOpts.cssNames.invalid,
+                ],
+              },
+          },
+        };
+        // if invalid, wrap filename in [[ ]]
+        if (!htmlHref) {
+          wikiNode.children[0].value = wikirefs.CONST.MARKER.OPEN + fname + wikirefs.CONST.MARKER.CLOSE;
+        }
+        valNode.children[0] = wikiNode;
+      }
+    }
+    return undefined;
+  } else {
     // extract attr data nodes
     const attrDataNodes: AttrBoxDataNode[] = selectAll('attrbox-data', tree) as AttrBoxDataNode[];
     // extract attr data
