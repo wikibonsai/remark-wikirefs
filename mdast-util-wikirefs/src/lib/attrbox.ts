@@ -83,26 +83,12 @@ export function buildWikiAttrBox(
       },
     },
   };
-  const attrboxTitle: AttrBoxTitleNode = {
-    type: 'attrbox-title',
-    children: [{
-      type: 'text',
-      value: fullOpts.attrs.title,
-    }],
-    data: {
-      hName: 'span',
-      hProperties: {
-        className: [ fullOpts.cssNames.attrboxTitle ]
-      },
-    }
-  };
   const attrBoxListNode: AttrBoxListNode = {
     type: 'attrbox-list',
     children: [] as (AttrKeyNode | AttrValNode)[],
     data: { hName: 'dl' },
   };
   // construct
-  attrbox.children.push(attrboxTitle);
   attrbox.children.push(attrBoxListNode);
   // if we have attr items, process them
   if (Object.keys(attrData).length > 0) {
@@ -110,9 +96,16 @@ export function buildWikiAttrBox(
     attrbox.data.items = { ...attrData };
     // build item hProperties from item data
     for (const [attrtype, items] of Object.entries(attrData)) {
-      addWikiAttrKey(attrbox, attrtype, fullOpts);
+      // create a group node (<div>) to wrap each key + its values
+      const groupNode: any = {
+        type: 'attr-group',
+        children: [] as (AttrKeyNode | AttrValNode)[],
+        data: { hName: 'div', hProperties: { className: ['attr-item'] } },
+      };
+      attrBoxListNode.children.push(groupNode);
+      addWikiAttrKey(groupNode, attrtype, fullOpts);
       for (const item of items as unknown as any) {
-        addWikiAttrVal(attrbox, attrtype, item, fullOpts);
+        addWikiAttrVal(groupNode, attrtype, item, fullOpts);
       }
     }
   }
@@ -121,7 +114,7 @@ export function buildWikiAttrBox(
 }
 
 export function addWikiAttrKey(
-  attrbox: AttrBoxNode,
+  parent: AttrBoxNode | any,
   attrtype: string | undefined,
   fullOpts: DefaultsWikiRefs & DefaultsWikiAttrs,
 ): void {
@@ -134,12 +127,12 @@ export function addWikiAttrKey(
     }],
     data: { hName: 'dt', },
   };
-  // add to attrbox-list
-  attrbox.children[1].children.push(keyNode);
+  // add to parent (attr-group div or attrbox-list)
+  parent.children.push(keyNode);
 }
 
 export function addWikiAttrVal(
-  attrbox: AttrBoxNode,
+  parent: AttrBoxNode | any,
   attrtype: string | undefined,
   wikiVal: WikiAttrData,
   fullOpts: DefaultsWikiRefs & DefaultsWikiAttrs,
@@ -206,6 +199,6 @@ export function addWikiAttrVal(
   }
   // add wikiattr to attr-val
   valNode.children.push(wikiNode);
-  // add to attrbox-list
-  attrbox.children[1].children.push(valNode);
+  // add to parent (attr-group div or attrbox-list)
+  parent.children.push(valNode);
 }

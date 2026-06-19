@@ -54,9 +54,20 @@ export interface AttrBoxTitleNode extends Uni.Parent {
   };
 }
 
+export interface AttrGroupNode extends Uni.Parent {
+  type: 'attr-group';
+  children: (AttrKeyNode | AttrValNode)[];
+  data: {
+    hName: 'div';
+    hProperties?: {
+      className?: string[];
+    };
+  };
+}
+
 export interface AttrBoxListNode extends Uni.Parent {
   type: 'attrbox-list';
-  children: (AttrKeyNode | AttrValNode)[];
+  children: (AttrKeyNode | AttrValNode | AttrGroupNode)[];
   data: {
     hName: 'dl';
   };

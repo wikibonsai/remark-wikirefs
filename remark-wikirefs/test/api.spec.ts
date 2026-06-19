@@ -89,7 +89,7 @@ function runMkdnToHtml(contextMsg: string, tests: APITest[]): void {
         const actlHtml: string = String(processor.processSync(mkdn));
         // assert
         assert.strictEqual(
-          actlHtml.replace(/\n/g, '').replace(/<div>\s*<\/div>/g, ''),
+          actlHtml.replace(/\n/g, '').replace(/<div[^>]*>\s*<\/div>/g, ''),
           expdHtml.replace(/\n/g, ''),
         );
       });
@@ -110,10 +110,11 @@ describe('wiki construct plugin api', () => {
       opts: mockOpts,
       mkdn: ':attrtype::[[fname-a]]\n',
       html: '<aside class="attrbox">\n'
-          + '<span class="attrbox-title">Attributes</span>\n'
           + '<dl>\n'
+          + '<div class="attr-item">\n'
           + '<dt>attrtype</dt>\n'
           + '<dd><a class="attr wiki reftype__attrtype" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a></dd>\n'
+          + '</div>\n'
           + '</dl>\n'
           + '</aside>\n',
     },
