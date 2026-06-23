@@ -37,7 +37,7 @@
     "micromark-extension-wikirefs": "^0.0.8-mm",
     "micromark-util-types": "^1.0.2",
     "unist-util-select": "^5.0.0",
-    "wikirefs": "^0.0.9"
+    "wikirefs": "^0.0.11"
   },
   "devDependencies": {
     "@babel/core": "^7.19.3",
