@@ -85,7 +85,6 @@ export interface DefaultsWikiAttrs {
     // attr
     attrbox: string;
     attrItem: string;
-    attrboxTitle: string;
   };
   attrs: {
     enable: boolean;
@@ -109,7 +108,6 @@ export function defaultsWikiAttrs(): DefaultsWikiAttrs {
       // attr
       attrbox: 'attrbox',
       attrItem: 'attr-item',
-      attrboxTitle: 'attrbox-title',
     },
     attrs: {
       enable: true,
@@ -133,7 +131,6 @@ export interface DefaultsWikiLinks {
     reftype: string;
     // attr
     attrbox: string;
-    attrboxTitle: string;
   };
   links: {
     enable: boolean;
@@ -151,7 +148,6 @@ export function defaultsWikiLinks(): DefaultsWikiLinks {
       reftype: 'reftype__',
       // attr
       attrbox: 'attrbox',
-      attrboxTitle: 'attrbox-title',
     },
     links: {
       enable: true,
@@ -174,7 +170,6 @@ export interface DefaultsWikiEmbeds {
     linkIcon: string;
     embedMedia: string;
     embedAudio: string;
-    embedDoc: string;
     embedImage: string;
     embedVideo: string;
   };
@@ -200,7 +195,6 @@ export function defaultsWikiEmbeds(): DefaultsWikiEmbeds {
       linkIcon: 'link-icon',
       embedMedia: 'embed-media',
       embedAudio: 'embed-audio',
-      embedDoc: 'embed-doc',
       embedImage: 'embed-image',
       embedVideo: 'embed-video',
     },

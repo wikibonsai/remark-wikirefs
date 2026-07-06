@@ -15,7 +15,6 @@ export interface OptCssNames {
   // attr
   attrbox: string;
   attrItem: string;
-  attrboxTitle: string;
   // embed
   embedWrapper: string;
   embedTitle: string;
@@ -26,7 +25,6 @@ export interface OptCssNames {
   // media kind
   embedMedia: string;
   embedAudio: string;
-  embedDoc: string;
   embedImage: string;
   embedVideo: string;
 }
