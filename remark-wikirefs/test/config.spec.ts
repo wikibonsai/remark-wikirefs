@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 
-import { merge } from 'lodash-es';
+import { defu } from 'defu';
 
 import { Processor, unified } from 'unified';
 import remarkParse from 'remark-parse';
@@ -37,7 +37,7 @@ function runMkdnToHtml(contextMsg: string, tests: WikiRefTestCase[]): void {
         /* eslint-disable indent */
         const processor: Processor = unified().use(remarkParse)
                                               .use(remarkGfm)
-                                              .use(remarkWikiRefs, merge({
+                                              .use(remarkWikiRefs, defu(test.opts, {
                                                 ...mockOpts,
                                                 resolveEmbedContent: (_env: unknown, filename: string, hText?: string | undefined): (string | any | undefined) => {
                                                   // markdown-only
@@ -71,7 +71,7 @@ function runMkdnToHtml(contextMsg: string, tests: WikiRefTestCase[]): void {
                                                   cycleStack = [];
                                                   return mdastContent;
                                                 },
-                                              }, test.opts))
+                                              }))
                                               .use(remarkRehype)
                                               .use(rehypeStringify);
         /* eslint-enable indent */

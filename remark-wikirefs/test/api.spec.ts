@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 
-import { merge } from 'lodash-es';
+import { defu } from 'defu';
 
 import { Plugin, Processor, unified } from 'unified';
 import remarkParse from 'remark-parse';
@@ -46,7 +46,7 @@ function runMkdnToHtml(contextMsg: string, tests: APITest[]): void {
         /* eslint-disable indent */
         const processor: Processor = unified().use(remarkParse)
                                               .use(remarkGfm)
-                                              .use(plugin, merge({
+                                              .use(plugin, defu(test.opts, {
                                                 ...mockOpts,
                                                 resolveEmbedContent: (_env: unknown, filename: string, hText?: string | undefined): (string | any | undefined) => {
                                                   // markdown-only
@@ -80,7 +80,7 @@ function runMkdnToHtml(contextMsg: string, tests: APITest[]): void {
                                                   cycleStack = [];
                                                   return mdastContent;
                                                 },
-                                              }, test.opts))
+                                              }))
                                               .use(remarkRehype)
                                               .use(rehypeStringify);
         /* eslint-enable indent */
@@ -164,7 +164,7 @@ describe('wiki construct plugin api', () => {
     {
       descr: 'wikiembed; mkdn',
       plugin: remarkWikiLinks,
-      opts: merge(mockOpts, { links: { overrideEmbeds: true } }),
+      opts: defu({ links: { overrideEmbeds: true } }, mockOpts),
       mkdn: '![[fname-a]].',
       html: '<p><a class="wiki link" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>.</p>',
       // todo:

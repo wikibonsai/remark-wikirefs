@@ -4,7 +4,7 @@ import type { AttrBoxNode, WikiLinkNode } from 'mdast-util-wikirefs';
 import type { TestCaseMdast } from './types.js';
 
 import assert from 'node:assert/strict';
-import { merge } from 'lodash-es';
+import { defu } from 'defu';
 import * as wikirefs from 'wikirefs';
 import { wikiRefCases, fileDataMap, makeMockOptsForRenderOnly } from 'wikirefs-spec';
 import type * as Uni from 'unist';
@@ -39,7 +39,7 @@ function runMkdnToMdast(contextMsg: string, tests: TestCaseMdast[]): void {
         // setup
         /* eslint-disable indent */
         const processor: Processor = unified().use(remarkParse)
-                                              .use(remarkWikiRefs, merge({
+                                              .use(remarkWikiRefs, defu(test.opts, {
                                                 ...mockOpts,
                                                 resolveEmbedContent: (_env: unknown, filename: string, hText?: string | undefined): (string | undefined) => {
                                                   // markdown-only
@@ -73,7 +73,7 @@ function runMkdnToMdast(contextMsg: string, tests: TestCaseMdast[]): void {
                                                   cycleStack = [];
                                                   return mdastContent;
                                                 },
-                                              }, test.opts));
+                                              }));
         /* eslint-enable indent */
         // go
         const actlAst: Uni.Parent = processor.parse(mkdn) as Uni.Parent;
@@ -104,7 +104,7 @@ function runMkdnToHtml(contextMsg: string, tests: WikiRefTestCase[]): void {
         /* eslint-disable indent */
         const processor: Processor = unified().use(remarkParse)
                                               .use(remarkGfm)
-                                              .use(remarkWikiRefs, merge({
+                                              .use(remarkWikiRefs, defu(test.opts, {
                                                 ...mockOpts,
                                                 resolveEmbedContent: (_env: unknown, filename: string, hText?: string | undefined): (string | any | undefined) => {
                                                   // markdown-only
@@ -138,7 +138,7 @@ function runMkdnToHtml(contextMsg: string, tests: WikiRefTestCase[]): void {
                                                   cycleStack = [];
                                                   return mdastContent;
                                                 },
-                                              }, test.opts))
+                                              }))
                                               .use(remarkRehype)
                                               .use(rehypeStringify);
         /* eslint-enable indent */
@@ -161,7 +161,7 @@ function runMdastToMkdn(contextMsg: string, tests: TestCaseMdast[]): void {
       it(desc, () => {
         // test vars
         // merge suite options with case options
-        const opts: WikiRefsOptions = merge(mockOpts, test.opts);
+        const opts: WikiRefsOptions = defu(test.opts, mockOpts) as WikiRefsOptions;
         const node: AttrBoxNode | WikiLinkNode = test.node as (AttrBoxNode | WikiLinkNode);
         const expdMkdn: string = test.mkdn;
         // setup
@@ -208,7 +208,7 @@ function runMdastToMkdn(contextMsg: string, tests: TestCaseMdast[]): void {
 //       it(desc, () => {
 //         // test vars
 //         // merge suite options with case options
-//         const opts: Partial<WikiRefsOptions> = merge(mockOpts, test.opts);
+//         const opts: Partial<WikiRefsOptions> = defu(test.opts, mockOpts);
 //         const html: string = test.html;
 //         const expdMkdn: string = test.mkdn;
 //         // setup
@@ -244,7 +244,7 @@ function runMkdnToHtmlVFile(contextMsg: string, tests: WikiRefTestCase[]): void 
         /* eslint-disable indent */
         const processor: Processor = unified().use(remarkParse)
                                               .use(remarkGfm)
-                                              .use(remarkWikiRefs,  merge({
+                                              .use(remarkWikiRefs,  defu(test.opts, {
                                                 ...mockOpts,
                                                 resolveEmbedContent: (_env: unknown, filename: string, hText?: string | undefined): (string | any | undefined) => {
                                                   // markdown-only
@@ -278,7 +278,7 @@ function runMkdnToHtmlVFile(contextMsg: string, tests: WikiRefTestCase[]): void 
                                                   cycleStack = [];
                                                   return mdastContent;
                                                 },
-                                              }, test.opts))
+                                              }))
                                               .use(remarkRehype)
                                               .use(rehypeStringify);
         /* eslint-enable indent */

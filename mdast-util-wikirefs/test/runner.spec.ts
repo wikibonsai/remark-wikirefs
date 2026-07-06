@@ -11,7 +11,7 @@ import type {
 import type { TestCaseMdast, TestCaseMdastBuilder } from './types.js';
 
 import assert from 'node:assert/strict';
-import { merge } from 'lodash-es';
+import { defu } from 'defu';
 import * as wikirefs from 'wikirefs';
 import { fileDataMap, makeMockOptsForRenderOnly } from 'wikirefs-spec';
 import type * as Uni from 'unist';
@@ -45,7 +45,7 @@ function runFromMarkdown(contextMsg: string, tests: TestCaseMdast[]): void {
         // note: wrap fromMarkdown context for markdown wikiembeds to work
         function fromMarkdownWrapper(content: string): any {
           // merge suite options with case options
-          const opts: Partial<WikiRefsOptions> = merge({
+          const opts: Partial<WikiRefsOptions> = defu(test.opts, {
             ...mockOpts,
             resolveEmbedContent: (_env: unknown, filename: string, hText?: string | undefined): (string | undefined) => {
               const fname: string = filename ?? '';
@@ -80,7 +80,7 @@ function runFromMarkdown(contextMsg: string, tests: TestCaseMdast[]): void {
                 return mdastContent;
               }
             }
-          }, test.opts);
+          });
           return fromMarkdown(content, {
             extensions: [syntaxWikiRefs()],
             mdastExtensions: [
@@ -110,7 +110,7 @@ function runToMarkdown(contextMsg: string, tests: TestCaseMdast[]): void {
       it(desc, () => {
         // test vars
         // merge suite options with case options
-        const opts: WikiRefsOptions = merge(mockOpts, test.opts);
+        const opts: WikiRefsOptions = defu(test.opts, mockOpts) as WikiRefsOptions;
         const node: AttrBoxDataNode | WikiLinkNode | WikiEmbedNode = test.node as (AttrBoxDataNode | WikiLinkNode | WikiEmbedNode);
         const expdMkdn: string = test.mkdn;
         // setup
@@ -157,7 +157,7 @@ function runInitWikiAttrBox(contextMsg: string, tests: TestCaseMdastBuilder[]): 
       it(desc, () => {
         // test vars
         // merge suite options with case options
-        const opts: WikiRefsOptions = merge(mockOpts, test.opts);
+        const opts: WikiRefsOptions = defu(test.opts, mockOpts) as WikiRefsOptions;
         const inNodes: AttrBoxDataNode[] = test.inNodes as AttrBoxDataNode[];
         const expdOutNode: AttrBoxNode = test.outNode as AttrBoxNode;
         // setup
