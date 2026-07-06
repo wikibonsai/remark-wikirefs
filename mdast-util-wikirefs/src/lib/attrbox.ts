@@ -54,52 +54,19 @@ export function initWikiAttrBox(tree: Uni.Node, opts?: Partial<WikiRefsOptions>)
         const doctype: string | undefined = fullOpts.resolveDocType
           ? fullOpts.resolveDocType(fname)
           : '';
-        // find the attrtype from the nearest preceding attr-key sibling
-        const parent: any = valNode;
-        const groupNode: any = attrVals.length > 0 ? parent : undefined;
-        // get attrtype from css class (key slug is the last class)
+        // attrtype: the key slug is the last css class on the existing wiki span
         const classes: string[] = child.data?.hProperties?.className || [];
         const keySlug: string = classes[classes.length - 1] || '';
-        // swap the span node for a wikiattr link node
-        const wikiNode: any = {
-          type: 'wikiattr',
-          children: [{
-            type: 'text',
-            value: htmlText || fname,
-          }],
-          data: {
-            hName: 'a',
-            hProperties: htmlHref
-              ? {
-                className: (doctype && doctype.length > 0)
-                  ? [
-                    fullOpts.cssNames.attr,
-                    fullOpts.cssNames.wiki,
-                    fullOpts.cssNames.reftype + keySlug,
-                    fullOpts.cssNames.doctype + doctype.trim().toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, ''),
-                  ]
-                  : [
-                    fullOpts.cssNames.attr,
-                    fullOpts.cssNames.wiki,
-                    fullOpts.cssNames.reftype + keySlug,
-                  ],
-                href: (fullOpts.baseUrl || '') + htmlHref,
-                dataHref: (fullOpts.baseUrl || '') + htmlHref,
-              }
-              : {
-                className: [
-                  fullOpts.cssNames.attr,
-                  fullOpts.cssNames.wiki,
-                  fullOpts.cssNames.invalid,
-                ],
-              },
-          },
-        };
-        // if invalid, wrap filename in [[ ]]
-        if (!htmlHref) {
-          wikiNode.children[0].value = wikirefs.CONST.MARKER.OPEN + fname + wikirefs.CONST.MARKER.CLOSE;
-        }
-        valNode.children[0] = wikiNode;
+        // swap the span node for a resolved wikiattr link node
+        valNode.children[0] = buildWikiAttrNode(
+          fname,
+          keySlug,
+          htmlHref,
+          htmlText,
+          doctype,
+          (fullOpts.baseUrl || ''),
+          fullOpts.cssNames,
+        );
       }
     }
     return undefined;
@@ -174,7 +141,7 @@ export function buildWikiAttrBox(
       const groupNode: any = {
         type: 'attr-group',
         children: [] as (AttrKeyNode | AttrValNode)[],
-        data: { hName: 'div', hProperties: { className: ['attr-item'] } },
+        data: { hName: 'div', hProperties: { className: [ fullOpts.cssNames.attrItem ] } },
       };
       attrBoxListNode.children.push(groupNode);
       addWikiAttrKey(groupNode, attrtype, fullOpts);
@@ -205,74 +172,83 @@ export function addWikiAttrKey(
   parent.children.push(keyNode);
 }
 
+// Canonical wikiattr `<a>` mdast node builder — shared by wikirefs' own attrbox
+// building, wikirefs' in-place enrichment of caml attrboxes (initWikiAttrBox),
+// and (imported) by mdast-util-caml when the wikirefs plugin is installed. Given
+// the resolved href/text/doctype, returns the `wikiattr` node (hName 'a'), or an
+// invalid node (no href, brackets kept) when htmlHref is undefined.
+export function buildWikiAttrNode(
+  filename: string,
+  attrtype: string | undefined,
+  htmlHref: string | undefined,
+  htmlText: string | undefined,
+  doctype: string | undefined,
+  baseUrl: string,
+  cssNames: { attr: string; wiki: string; invalid: string; reftype: string; doctype: string },
+): WikiAttrNode {
+  const slug = (s: string): string => s.trim().toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '');
+  // invalid — no href, keep the [[brackets]]
+  if (!htmlHref) {
+    return {
+      type: 'wikiattr',
+      children: [{
+        type: 'text',
+        value: wikirefs.CONST.MARKER.OPEN + filename + wikirefs.CONST.MARKER.CLOSE,
+      }],
+      data: {
+        hName: 'a',
+        hProperties: {
+          className: [cssNames.attr, cssNames.wiki, cssNames.invalid],
+        },
+      },
+    } as WikiAttrNode;
+  }
+  // valid
+  const className: string[] = [
+    cssNames.attr,
+    cssNames.wiki,
+    attrtype ? cssNames.reftype + slug(attrtype) : cssNames.reftype + 'attrtype-error',
+  ];
+  if (doctype && doctype.length > 0) {
+    className.push(cssNames.doctype + slug(doctype));
+  }
+  return {
+    type: 'wikiattr',
+    children: [{
+      type: 'text',
+      value: htmlText ? htmlText : filename,
+    }],
+    data: {
+      hName: 'a',
+      hProperties: {
+        className,
+        href: baseUrl + htmlHref,
+        dataHref: baseUrl + htmlHref,
+      },
+    },
+  } as WikiAttrNode;
+}
+
 export function addWikiAttrVal(
   parent: AttrBoxNode | any,
   attrtype: string | undefined,
   wikiVal: WikiAttrData,
   fullOpts: DefaultsWikiRefs & DefaultsWikiAttrs,
 ): void {
-  let wikiNode: WikiAttrNode;
+  const wikiNode: WikiAttrNode = buildWikiAttrNode(
+    wikiVal.filename,
+    attrtype,
+    wikiVal.htmlHref,
+    wikiVal.htmlText,
+    wikiVal.doctype,
+    wikiVal.baseUrl,
+    fullOpts.cssNames,
+  );
   const valNode: AttrValNode = {
     type: 'attr-val',
-    children: [],
+    children: [wikiNode],
     data: { hName: 'dd' },
   };
-  // invalid
-  if (!wikiVal.htmlHref) {
-    wikiNode = {
-      type: 'wikiattr',
-      children: [{
-        type: 'text',
-        value: wikirefs.CONST.MARKER.OPEN + wikiVal.filename + wikirefs.CONST.MARKER.CLOSE,
-      }],
-      data: {
-        hName: 'a',
-        hProperties: {
-          className: [
-            fullOpts.cssNames.attr,
-            fullOpts.cssNames.wiki,
-            fullOpts.cssNames.invalid,
-          ],
-        },
-      },
-    };
-  // valid
-  } else {
-    wikiNode = {
-      type: 'wikiattr',
-      children: [{
-        type: 'text',
-        value: wikiVal.htmlText ? wikiVal.htmlText : wikiVal.filename,
-      }],
-      data: {
-        hName: 'a',
-        hProperties: {
-          className: (wikiVal.doctype.length > 0)
-          // with doctype
-            ? [
-              fullOpts.cssNames.attr,
-              fullOpts.cssNames.wiki,
-              attrtype
-                ? fullOpts.cssNames.reftype + attrtype.trim().toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '')
-                : fullOpts.cssNames.reftype + 'attrtype-error',
-              fullOpts.cssNames.doctype + wikiVal.doctype.trim().toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, ''),
-            ]
-            // without doctype
-            : [
-              fullOpts.cssNames.attr,
-              fullOpts.cssNames.wiki,
-              attrtype
-                ? fullOpts.cssNames.reftype + attrtype.trim().toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '')
-                : fullOpts.cssNames.reftype + 'attrtype-error',
-            ],
-          href: wikiVal.baseUrl + wikiVal.htmlHref,
-          dataHref: wikiVal.baseUrl + wikiVal.htmlHref,
-        },
-      },
-    };
-  }
-  // add wikiattr to attr-val
-  valNode.children.push(wikiNode);
   // add to parent (attr-group div or attrbox-list)
   parent.children.push(valNode);
 }

@@ -84,6 +84,7 @@ export interface DefaultsWikiAttrs {
     reftype: string;
     // attr
     attrbox: string;
+    attrItem: string;
     attrboxTitle: string;
   };
   attrs: {
@@ -107,6 +108,7 @@ export function defaultsWikiAttrs(): DefaultsWikiAttrs {
       reftype: 'reftype__',
       // attr
       attrbox: 'attrbox',
+      attrItem: 'attr-item',
       attrboxTitle: 'attrbox-title',
     },
     attrs: {

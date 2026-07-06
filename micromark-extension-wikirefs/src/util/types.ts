@@ -14,6 +14,7 @@ export interface OptCssNames {
   doctype: 'doctype__',
   // attr
   attrbox: string;
+  attrItem: string;
   attrboxTitle: string;
   // embed
   embedWrapper: string;

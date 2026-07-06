@@ -6,7 +6,8 @@
 // buildMarkdown
 
 export {
-  // addWikiAttrVal, // mainly for use in caml plugin
+  addWikiAttrVal,     // for use in the caml plugin
+  buildWikiAttrNode,  // shared wikiattr <a> node builder — consumed by mdast-util-caml
   initWikiAttrBox,
 } from './lib/attrbox';
 
