@@ -113,12 +113,12 @@ export function htmlWikiLinks(opts: Partial<WikiRefsOptions>): HtmlExtension {
             cssClassArray.push(typeCssClass);
           }
           // linktype
-          const linkTypeSlug: string = linktype.trim().toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '');
+          const linkTypeSlug: string = wikirefs.slugify(linktype);
           cssClassArray.push(fullOpts.cssNames.reftype + linkTypeSlug);
         }
         // doctype
         if (doctype.length > 0) {
-          const docTypeSlug: string | undefined = doctype.trim().toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '');
+          const docTypeSlug: string | undefined = wikirefs.slugify(doctype);
           cssClassArray.push(fullOpts.cssNames.doctype + docTypeSlug);
         }
       }

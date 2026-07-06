@@ -149,13 +149,13 @@ export function fromMarkdownWikiLinks(opts?: Partial<WikiRefsOptions>): FromMark
       /* eslint-enable indent */
       if (linktype !== undefined && linktype.length !== 0) {
         const type: string = fullOpts.cssNames.type;
-        const linkTypeSlug: string = linktype.trim().toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '');
+        const linkTypeSlug: string = wikirefs.slugify(linktype);
         cssClassArray.push(type);
         cssClassArray.push(fullOpts.cssNames.reftype + linkTypeSlug);
       }
       // doctype
       if (doctype.length > 0) {
-        const docTypeSlug: string = doctype.trim().toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '');
+        const docTypeSlug: string = wikirefs.slugify(doctype);
         cssClassArray.push(fullOpts.cssNames.doctype + docTypeSlug);
       }
     }

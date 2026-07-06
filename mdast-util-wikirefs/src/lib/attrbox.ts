@@ -186,7 +186,7 @@ export function buildWikiAttrNode(
   baseUrl: string,
   cssNames: { attr: string; wiki: string; invalid: string; reftype: string; doctype: string },
 ): WikiAttrNode {
-  const slug = (s: string): string => s.trim().toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '');
+  const slug = (s: string): string => wikirefs.slugify(s);
   // invalid — no href, keep the [[brackets]]
   if (!htmlHref) {
     return {

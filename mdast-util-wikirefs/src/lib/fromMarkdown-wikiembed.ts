@@ -258,7 +258,7 @@ export function fromMarkdownWikiEmbeds(opts?: Partial<WikiRefsOptions>): FromMar
       } else {
         // '<doctype>'
         if ((doctype !== null) && (doctype !== undefined) && (doctype.length !== 0)) {
-          const docTypeSlug: string = doctype.trim().toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '');
+          const docTypeSlug: string = wikirefs.slugify(doctype);
           cssClassArray.push(fullOpts.cssNames.doctype + docTypeSlug);
         }
         // handle href if it exists

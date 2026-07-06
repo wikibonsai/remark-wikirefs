@@ -18,7 +18,7 @@ export function resolveHtmlText(fname: string) {
 export function resolveHtmlHref(fname: string) {
   const extname: string = wikirefs.isMedia(fname) ? path.extname(fname) : '';
   fname = fname.replace(extname, '');
-  return '/' + fname.trim().toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '') + extname;
+  return '/' + wikirefs.slugify(fname) + extname;
 }
 
 export function resolveEmbedContent(_env?: unknown, fname?: string, _hText?: string | undefined) {

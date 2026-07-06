@@ -176,7 +176,7 @@ export function htmlWikiEmbeds(opts: Partial<WikiRefsOptions>): HtmlExtension {
         cssClassArray.push(fullOpts.cssNames.embed);
         // '<doctype>'
         if (doctype.length > 0) {
-          const docTypeSlug: string = doctype.trim().toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '');
+          const docTypeSlug: string = wikirefs.slugify(doctype);
           cssClassArray.push(fullOpts.cssNames.doctype + docTypeSlug);
         }
         const css: string = cssClassArray.join(' ');
