@@ -6,7 +6,7 @@ import type { TestCaseMdast } from './types.js';
 import assert from 'node:assert/strict';
 import { merge } from 'lodash-es';
 import * as wikirefs from 'wikirefs';
-import { wikiRefCases, fileDataMap } from 'wikirefs-spec';
+import { wikiRefCases, fileDataMap, makeMockOptsForRenderOnly } from 'wikirefs-spec';
 import type * as Uni from 'unist';
 import { Processor, unified } from 'unified';
 import remarkParse from 'remark-parse';
@@ -18,7 +18,6 @@ import rehypeStringify from 'rehype-stringify';
 import remarkGfm from 'remark-gfm';
 import { VFile } from 'vfile';
 import { visitNodeType } from 'mdast-util-wikirefs';
-import { makeMockOptsForRenderOnly } from './config.js';
 import { mdastCases } from '../../mdast-util-wikirefs/test/cases/index.js';
 import { remarkWikiRefs } from '../dist/index.js';
 

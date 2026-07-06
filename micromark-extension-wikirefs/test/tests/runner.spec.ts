@@ -3,11 +3,10 @@ import type { WikiRefsOptions } from '../../src/util/types';
 
 import assert from 'node:assert/strict';
 import * as wikirefs from 'wikirefs';
-import { fileDataMap, wikiLinkCases, wikiEmbedCases } from 'wikirefs-spec';
+import { fileDataMap, wikiLinkCases, wikiEmbedCases, makeMockOptsForRenderOnly } from 'wikirefs-spec';
 import { micromark } from 'micromark';
 import { gfm, gfmHtml } from 'micromark-extension-gfm';
 import { syntaxWikiRefs, htmlWikiRefs } from '../../src';
-import { makeMockOptsForRenderOnly } from '../config.js';
 
 
 // setup

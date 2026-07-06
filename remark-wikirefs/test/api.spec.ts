@@ -14,9 +14,8 @@ import type { WikiRefsOptions } from 'micromark-extension-wikirefs';
 
 import * as wikirefs from 'wikirefs';
 import type { TestFileData, WikiRefTestCase } from 'wikirefs-spec';
-import { fileDataMap } from 'wikirefs-spec';
+import { fileDataMap, makeMockOptsForRenderOnly } from 'wikirefs-spec';
 
-import { makeMockOptsForRenderOnly } from './config.js';
 import {
   remarkWikiAttrs,
   remarkWikiLinks,

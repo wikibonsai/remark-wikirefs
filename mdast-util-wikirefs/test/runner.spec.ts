@@ -13,12 +13,11 @@ import type { TestCaseMdast, TestCaseMdastBuilder } from './types.js';
 import assert from 'node:assert/strict';
 import { merge } from 'lodash-es';
 import * as wikirefs from 'wikirefs';
-import { fileDataMap } from 'wikirefs-spec';
+import { fileDataMap, makeMockOptsForRenderOnly } from 'wikirefs-spec';
 import type * as Uni from 'unist';
 import { toMarkdown } from 'mdast-util-to-markdown';
 import { fromMarkdown } from 'mdast-util-from-markdown';
 import { syntaxWikiRefs } from 'micromark-extension-wikirefs';
-import { makeMockOptsForRenderOnly } from './config.js';
 import { visitNodeType } from './util/visit.js';
 import {
   initWikiAttrBox,
