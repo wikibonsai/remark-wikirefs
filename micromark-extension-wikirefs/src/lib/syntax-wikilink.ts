@@ -1,4 +1,4 @@
-import { merge } from 'lodash-es';
+import { defu } from 'defu';
 import type { ConstructRecord, Effects, State } from 'micromark/dev/lib/create-tokenizer';
 import type { Tokenizer } from 'micromark/dev/lib/initialize/document';
 import type { Code, Extension } from 'micromark-util-types';
@@ -23,7 +23,7 @@ export function syntaxWikiLinks(opts?: Partial<WikiRefsOptions>): Extension {
       overrideEmbeds: false,
     } as Partial<OptLink>,
   };
-  const fullOpts = merge(defaults, opts);
+  const fullOpts = defu(opts, defaults);
 
   // hooks
   // default

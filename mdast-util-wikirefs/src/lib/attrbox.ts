@@ -15,7 +15,7 @@ import type {
   WikiAttrNode,
 } from '../util/types';
 
-import { merge } from 'lodash-es';
+import { defu } from 'defu';
 import * as wikirefs from 'wikirefs';
 import * as Uni from 'unist';
 import { selectAll } from 'unist-util-select';
@@ -24,7 +24,7 @@ import { defaultsWikiRefs, defaultsWikiAttrs } from 'micromark-extension-wikiref
 
 export function initWikiAttrBox(tree: Uni.Node, opts?: Partial<WikiRefsOptions>): AttrBoxNode | undefined {
   // options
-  const fullOpts: DefaultsWikiRefs & DefaultsWikiAttrs = merge(defaultsWikiRefs(), defaultsWikiAttrs(), opts);
+  const fullOpts: DefaultsWikiRefs & DefaultsWikiAttrs = defu(opts, defaultsWikiAttrs(), defaultsWikiRefs()) as DefaultsWikiRefs & DefaultsWikiAttrs;
   // todo: should i be making node assertions...?
   //       https://github.com/syntax-tree/unist-util-is#isnode-test-index-parent-context
   // test for primitive caml attrs

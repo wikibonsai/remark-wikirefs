@@ -1,4 +1,4 @@
-import { merge } from 'lodash-es';
+import { defu } from 'defu';
 import type { Extension } from 'micromark-util-types';
 import { combineExtensions } from 'micromark-util-combine-extensions';
 
@@ -22,7 +22,7 @@ export interface ReqSyntaxOpts {
 }
 
 export function syntaxWikiRefs(opts?: Partial<WikiRefsOptions>): Extension {
-  const fullOpts: DefaultsWikiRefs = merge(defaultsWikiRefs(), opts);
+  const fullOpts: DefaultsWikiRefs = defu(opts, defaultsWikiRefs()) as DefaultsWikiRefs;
 
   const wikiRefsPlugins: Extension[] = [] as Extension[];
   if (fullOpts.attrs && fullOpts.attrs.enable) {

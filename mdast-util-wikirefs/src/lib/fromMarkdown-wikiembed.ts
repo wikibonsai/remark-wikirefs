@@ -1,5 +1,5 @@
 import path from 'path';
-import { merge } from 'lodash-es';
+import { defu } from 'defu';
 import * as wikirefs from 'wikirefs';
 import type { CompileContext, Extension as FromMarkdownExtension } from 'mdast-util-from-markdown';
 import { Node } from 'mdast-util-from-markdown/lib';
@@ -17,7 +17,7 @@ import type { WikiEmbedNode } from '../util/types';
 
 
 export function fromMarkdownWikiEmbeds(opts?: Partial<WikiRefsOptions>): FromMarkdownExtension {
-  const fullOpts: DefaultsWikiRefs & DefaultsWikiEmbeds = merge(defaultsWikiRefs(), defaultsWikiEmbeds(), opts);
+  const fullOpts: DefaultsWikiRefs & DefaultsWikiEmbeds = defu(opts, defaultsWikiEmbeds(), defaultsWikiRefs()) as DefaultsWikiRefs & DefaultsWikiEmbeds;
 
   // note: enter/exit keys should match a token name
   return {

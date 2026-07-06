@@ -10,12 +10,12 @@ import type {
 } from 'micromark-extension-wikirefs';
 import type { AttrBoxDataNode } from '../util/types';
 
-import { merge } from 'lodash-es';
+import { defu } from 'defu';
 import { defaultsWikiRefs, defaultsWikiAttrs } from 'micromark-extension-wikirefs';
 
 
 export function fromMarkdownWikiAttrs(opts?: Partial<WikiRefsOptions>): FromMarkdownExtension {
-  const fullOpts: DefaultsWikiRefs & DefaultsWikiAttrs = merge(defaultsWikiRefs(), defaultsWikiAttrs(), opts);
+  const fullOpts: DefaultsWikiRefs & DefaultsWikiAttrs = defu(opts, defaultsWikiAttrs(), defaultsWikiRefs()) as DefaultsWikiRefs & DefaultsWikiAttrs;
 
   // note: enter/exit keys should match a token name
   return {

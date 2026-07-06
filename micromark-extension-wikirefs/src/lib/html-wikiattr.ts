@@ -4,13 +4,13 @@ import type { AttrData, WikiAttrData, WikiRefsOptions } from '../util/types';
 import type { DefaultsWikiRefs, DefaultsWikiAttrs }  from '../util/defaults';
 
 import { ok as assert } from 'uvu/assert';
-import { merge } from 'lodash-es';
+import { defu } from 'defu';
 import { Token } from 'micromark/lib/create-tokenizer';
 import { defaultsWikiRefs, defaultsWikiAttrs } from '../util/defaults';
 
 
 export function htmlWikiAttrs(opts?: Partial<WikiRefsOptions>): HtmlExtension {
-  const fullOpts: DefaultsWikiRefs & DefaultsWikiAttrs = merge(defaultsWikiRefs(), defaultsWikiAttrs(), opts);
+  const fullOpts: DefaultsWikiRefs & DefaultsWikiAttrs = defu(opts, defaultsWikiAttrs(), defaultsWikiRefs()) as DefaultsWikiRefs & DefaultsWikiAttrs;
 
   // note: enter/exit keys should match a token name (see 'cross-module.spec.ts')
   return {

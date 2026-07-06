@@ -1,4 +1,4 @@
-import { merge } from 'lodash-es';
+import { defu } from 'defu';
 import { combineHtmlExtensions } from 'micromark-util-combine-extensions';
 import type { HtmlExtension } from 'micromark-util-types';
 
@@ -11,7 +11,7 @@ import { htmlWikiEmbeds } from './html-wikiembed';
 
 
 export function htmlWikiRefs(opts: Partial<WikiRefsOptions> = {}): HtmlExtension {
-  const fullOpts: DefaultsWikiRefs = merge(defaultsWikiRefs(), opts);
+  const fullOpts: DefaultsWikiRefs = defu(opts, defaultsWikiRefs()) as DefaultsWikiRefs;
 
   const wikiRefsPlugins: HtmlExtension[] = [] as HtmlExtension[];
   if (fullOpts.attrs && fullOpts.attrs.enable) {

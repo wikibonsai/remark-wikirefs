@@ -11,7 +11,7 @@ import type {
 } from 'micromark-extension-wikirefs';
 import type { AttrBoxDataNode, AttrBoxNode } from '../util/types';
 
-import { merge } from 'lodash-es';
+import { defu } from 'defu';
 import * as wikirefs from 'wikirefs';
 import * as Uni from 'unist';
 import { safe } from 'mdast-util-to-markdown/lib/util/safe.js';
@@ -19,7 +19,7 @@ import { defaultsWikiRefs, defaultsWikiAttrs } from 'micromark-extension-wikiref
 
 
 export function toMarkdownWikiAttrs(opts: Partial<WikiRefsOptions> = {}): ToMarkdownExtension {
-  const fullOpts: DefaultsWikiRefs & DefaultsWikiAttrs = merge(defaultsWikiRefs(), defaultsWikiAttrs(), opts);
+  const fullOpts: DefaultsWikiRefs & DefaultsWikiAttrs = defu(opts, defaultsWikiAttrs(), defaultsWikiRefs()) as DefaultsWikiRefs & DefaultsWikiAttrs;
   // 'defaults' ensure 'fullOpts.attrs' will be populated above
   const format: string = fullOpts.attrs.toMarkdown.format;
   const listKind: string = fullOpts.attrs.toMarkdown.listKind;

@@ -1,4 +1,4 @@
-import { merge } from 'lodash-es';
+import { defu } from 'defu';
 import * as wikirefs from 'wikirefs';
 import type { CompileContext, Extension as FromMarkdownExtension } from 'mdast-util-from-markdown';
 import type { Token } from 'micromark-util-types';
@@ -16,7 +16,7 @@ import type { WikiLinkNode } from '../util/types';
 
 
 export function fromMarkdownWikiLinks(opts?: Partial<WikiRefsOptions>): FromMarkdownExtension {
-  const fullOpts: DefaultsWikiRefs & DefaultsWikiLinks = merge(defaultsWikiRefs(), defaultsWikiLinks(), opts);
+  const fullOpts: DefaultsWikiRefs & DefaultsWikiLinks = defu(opts, defaultsWikiLinks(), defaultsWikiRefs()) as DefaultsWikiRefs & DefaultsWikiLinks;
 
   // note: enter/exit keys should match a token name
   return {

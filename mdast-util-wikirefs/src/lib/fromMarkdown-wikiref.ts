@@ -1,4 +1,4 @@
-import { merge } from 'lodash-es';
+import { defu } from 'defu';
 import type { Extension as FromMarkdownExtension } from 'mdast-util-from-markdown';
 import type { DefaultsWikiRefs, WikiRefsOptions } from 'micromark-extension-wikirefs';
 import { defaultsWikiRefs } from 'micromark-extension-wikirefs';
@@ -9,7 +9,7 @@ import { fromMarkdownWikiEmbeds } from './fromMarkdown-wikiembed';
 
 
 export function fromMarkdownWikiRefs(opts?: Partial<WikiRefsOptions>): FromMarkdownExtension[] {
-  const fullOpts: DefaultsWikiRefs = merge(defaultsWikiRefs(), opts);
+  const fullOpts: DefaultsWikiRefs = defu(opts, defaultsWikiRefs()) as DefaultsWikiRefs;
 
   const wikiRefsPlugins: FromMarkdownExtension[] = [] as FromMarkdownExtension[];
   if (fullOpts.attrs && fullOpts.attrs.enable) {

@@ -1,4 +1,4 @@
-import { merge } from 'lodash-es';
+import { defu } from 'defu';
 import { ok as assert } from 'uvu/assert';
 import * as wikirefs from 'wikirefs';
 import type { CompileContext, HtmlExtension } from 'micromark-util-types';
@@ -10,7 +10,7 @@ import { defaultsWikiRefs, defaultsWikiLinks } from '../util/defaults';
 
 
 export function htmlWikiLinks(opts: Partial<WikiRefsOptions>): HtmlExtension {
-  const fullOpts: DefaultsWikiRefs & DefaultsWikiLinks = merge(defaultsWikiRefs(), defaultsWikiLinks(), opts);
+  const fullOpts: DefaultsWikiRefs & DefaultsWikiLinks = defu(opts, defaultsWikiLinks(), defaultsWikiRefs()) as DefaultsWikiRefs & DefaultsWikiLinks;
 
   // note: enter/exit keys should match a token name
   return {
