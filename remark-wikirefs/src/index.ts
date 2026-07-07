@@ -24,8 +24,8 @@ import {
 import { remarkV13Warning } from './warn';
 
 
-// enrich seam (caml-wikiref-enrich-seam): remark-caml owns the attrbox and emits
-// INERT wiki nodes carrying a `data-wikiref` hProperty (rendered as
+// enrich hand-off (caml-wikiref-handoff): remark-caml owns the attrbox and emits
+// unresolved wiki nodes carrying a `data-wikiref` hProperty (rendered as
 // <a class="attr wiki reftype__<key>" data-wikiref="<target>">[[target]]</a>).
 // remark-wikirefs resolves them here — valid -> <a href> (caml's attr classes kept),
 // zombie -> invalid + [[brackets]]. Resolution lives on wikirefs ONLY.
@@ -33,7 +33,7 @@ function slugify(s: string): string {
   return s.trim().toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '');
 }
 
-function resolveInertWikiAttrs(tree: Uni.Parent, opts?: Partial<WikiRefsOptions>): void {
+function resolveWikiAttrMarkers(tree: Uni.Parent, opts?: Partial<WikiRefsOptions>): void {
   const cssNames: any = (opts as any)?.cssNames || {};
   const baseUrl: string = (opts as any)?.baseUrl || '';
   visit(tree as any, (node: any) => {
@@ -64,15 +64,26 @@ function hasAttrBox(tree: Uni.Parent): boolean {
 
 
 export function remarkWikiRefs(this: Processor, opts?: Partial<WikiRefsOptions>): Transformer<Uni.Parent, Uni.Node> {
-  const doRenderAttrBox: boolean = opts?.attrs?.render ?? true;
   const data: any = this.data();
+
+  // enrich hand-off auto-detect (caml-wikiref-handoff): if a co-registered plugin
+  // (remark-caml) has claimed the attrbox, stand down our own attr-BLOCK parsing —
+  // skip syntaxWikiAttrs so we emit no competing attrbox-data. We STILL resolve the
+  // wiki VALUES via resolveWikiAttrMarkers below, and still handle links/embeds.
+  const camlOwnsAttrbox: boolean = data.attrBox === true;
+  // opts passed down to the extension factories (they defu with defaults internally);
+  // when caml owns the attrbox we override attrs.enable off so we skip attr parsing.
+  const fullOpts: Partial<WikiRefsOptions> | undefined = camlOwnsAttrbox
+    ? { ...opts, attrs: { ...(opts?.attrs || {}), enable: false } } as Partial<WikiRefsOptions>
+    : opts;
+  const doRenderAttrBox: boolean = (fullOpts?.attrs?.render ?? true) && !camlOwnsAttrbox;
 
   // warn for earlier versions
   remarkV13Warning(this);
 
-  add('micromarkExtensions', syntaxWikiRefs(opts));
-  add('fromMarkdownExtensions', fromMarkdownWikiRefs(opts));
-  add('toMarkdownExtensions', toMarkdownWikiRefs(opts));
+  add('micromarkExtensions', syntaxWikiRefs(fullOpts));
+  add('fromMarkdownExtensions', fromMarkdownWikiRefs(fullOpts));
+  add('toMarkdownExtensions', toMarkdownWikiRefs(fullOpts));
 
   function add(field: string, value: any) {
     if (data[field]) { data[field].push(value); }
@@ -82,9 +93,10 @@ export function remarkWikiRefs(this: Processor, opts?: Partial<WikiRefsOptions>)
   // (for wikiattrs)
   // ref: https://github.com/remarkjs/remark-toc/blob/main/lib/index.js#L36
   return function (tree: Uni.Parent): void {
-    // enrich seam: resolve any inert wiki markers left by a co-registered remark-caml
-    resolveInertWikiAttrs(tree, opts);
-    // build our own attrbox only if caml hasn't already placed one (stand-down)
+    // enrich hand-off: resolve any unresolved wiki markers left by a co-registered remark-caml
+    // (use the original opts — resolvers live there regardless of attrs.enable)
+    resolveWikiAttrMarkers(tree, opts);
+    // build our own attrbox only if caml hasn't claimed/placed one (stand-down)
     if (doRenderAttrBox && !hasAttrBox(tree)) {
       const attrbox: AttrBoxNode | undefined = initWikiAttrBox(tree, opts);
       // place attrbox at the beginning of the tree content
