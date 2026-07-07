@@ -1,5 +1,6 @@
 import type * as Uni from 'unist';
 import type { Processor, Transformer } from 'unified';
+import { visit } from 'unist-util-visit';
 import type { AttrBoxNode } from 'mdast-util-wikirefs';
 import {
   syntaxWikiRefs,
@@ -23,6 +24,45 @@ import {
 import { remarkV13Warning } from './warn';
 
 
+// enrich seam (caml-wikiref-enrich-seam): remark-caml owns the attrbox and emits
+// INERT wiki nodes carrying a `data-wikiref` hProperty (rendered as
+// <a class="attr wiki reftype__<key>" data-wikiref="<target>">[[target]]</a>).
+// remark-wikirefs resolves them here — valid -> <a href> (caml's attr classes kept),
+// zombie -> invalid + [[brackets]]. Resolution lives on wikirefs ONLY.
+function slugify(s: string): string {
+  return s.trim().toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '');
+}
+
+function resolveInertWikiAttrs(tree: Uni.Parent, opts?: Partial<WikiRefsOptions>): void {
+  const cssNames: any = (opts as any)?.cssNames || {};
+  const baseUrl: string = (opts as any)?.baseUrl || '';
+  visit(tree as any, (node: any) => {
+    const hp: any = node?.data?.hProperties;
+    if (!hp || hp.dataWikiref === undefined) { return; }
+    const target: string = hp.dataWikiref;
+    delete hp.dataWikiref;
+    const href: string | undefined = (opts as any)?.resolveHtmlHref ? (opts as any).resolveHtmlHref(target) : undefined;
+    if (href === undefined) {
+      // zombie -> invalid, keep the [[brackets]] children
+      hp.className = [ ...(hp.className || []), (cssNames.invalid || 'invalid') ];
+      return;
+    }
+    const text: string = ((opts as any)?.resolveHtmlText && (opts as any).resolveHtmlText(target)) || target;
+    const doctype: string = (opts as any)?.resolveDocType ? ((opts as any).resolveDocType(target) || '') : '';
+    hp.href = baseUrl + href;
+    hp.dataHref = baseUrl + href;
+    if (doctype) { hp.className = [ ...(hp.className || []), (cssNames.doctype || 'doctype__') + slugify(doctype) ]; }
+    node.children = [{ type: 'text', value: text }];
+  });
+}
+
+function hasAttrBox(tree: Uni.Parent): boolean {
+  let found = false;
+  visit(tree as any, (node: any) => { if (node?.type === 'attrbox') { found = true; } });
+  return found;
+}
+
+
 export function remarkWikiRefs(this: Processor, opts?: Partial<WikiRefsOptions>): Transformer<Uni.Parent, Uni.Node> {
   const doRenderAttrBox: boolean = opts?.attrs?.render ?? true;
   const data: any = this.data();
@@ -42,12 +82,14 @@ export function remarkWikiRefs(this: Processor, opts?: Partial<WikiRefsOptions>)
   // (for wikiattrs)
   // ref: https://github.com/remarkjs/remark-toc/blob/main/lib/index.js#L36
   return function (tree: Uni.Parent): void {
-    if (doRenderAttrBox) {
+    // enrich seam: resolve any inert wiki markers left by a co-registered remark-caml
+    resolveInertWikiAttrs(tree, opts);
+    // build our own attrbox only if caml hasn't already placed one (stand-down)
+    if (doRenderAttrBox && !hasAttrBox(tree)) {
       const attrbox: AttrBoxNode | undefined = initWikiAttrBox(tree, opts);
       // place attrbox at the beginning of the tree content
       // @ts-expect-error: placing AttrBoxNode where Node type expected
       if (attrbox !== undefined) { tree.children.unshift(attrbox); }
-      // todo: test to ensure no existence of caml tokens either...?
     }
   };
 }
