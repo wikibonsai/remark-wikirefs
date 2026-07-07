@@ -25,10 +25,11 @@ import { remarkV13Warning } from './warn';
 
 
 // enrich hand-off (caml-wikiref-handoff): remark-caml renders wiki attr values as plain
-// string spans — <span class="attr wiki <keyslug>">[[target]]</span> (className
-// [attr, wiki, keyslug], text [[target]]). remark-wikirefs owns resolution, so upgrade
-// each to an <a>: valid -> href + reftype (derived from keyslug), zombie -> invalid +
-// [[brackets]]. Resolution lives on wikirefs ONLY.
+// string spans — <span class="attr string <keyslug>">[[target]]</span> (className
+// [attr, string, keyslug], text [[target]]; the literal [[...]] is the only wiki signal,
+// since caml-mkdn resolves any bare [[x]] as wiki, never string). remark-wikirefs owns
+// resolution, so upgrade each to an <a>: valid -> href + reftype (from keyslug), zombie
+// -> invalid + [[brackets]]. Resolution lives on wikirefs ONLY.
 function slugify(s: string): string {
   return s.trim().toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '');
 }
@@ -42,13 +43,13 @@ function resolveWikiAttrMarkers(tree: Uni.Parent, opts?: Partial<WikiRefsOptions
   visit(tree as any, (node: any) => {
     const hp: any = node?.data?.hProperties;
     if (!hp || !Array.isArray(hp.className)) { return; }
-    if (!(hp.className.includes(attr) && hp.className.includes(wiki))) { return; }
+    if (!(hp.className.includes(attr) && hp.className.includes('string'))) { return; }
     const textNode: any = node.children && node.children[0];
     const m: RegExpExecArray | null = (textNode && typeof textNode.value === 'string')
       ? /^\[\[(.+)\]\]$/.exec(textNode.value) : null;
     if (!m) { return; }
     const target: string = m[1];
-    const keyslug: string = hp.className.find((c: string) => c !== attr && c !== wiki) || 'attrtype-error';
+    const keyslug: string = hp.className.find((c: string) => c !== attr && c !== 'string') || 'attrtype-error';
     node.data.hName = 'a';
     const href: string | undefined = (opts as any)?.resolveHtmlHref ? (opts as any).resolveHtmlHref(target) : undefined;
     if (href === undefined) {
