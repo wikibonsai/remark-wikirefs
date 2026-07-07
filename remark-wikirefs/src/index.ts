@@ -24,34 +24,45 @@ import {
 import { remarkV13Warning } from './warn';
 
 
-// enrich hand-off (caml-wikiref-handoff): remark-caml owns the attrbox and emits
-// unresolved wiki nodes carrying a `data-wikiref` hProperty (rendered as
-// <a class="attr wiki reftype__<key>" data-wikiref="<target>">[[target]]</a>).
-// remark-wikirefs resolves them here — valid -> <a href> (caml's attr classes kept),
-// zombie -> invalid + [[brackets]]. Resolution lives on wikirefs ONLY.
+// enrich hand-off (caml-wikiref-handoff): remark-caml renders wiki attr values as plain
+// string spans — <span class="attr wiki <keyslug>">[[target]]</span> (className
+// [attr, wiki, keyslug], text [[target]]). remark-wikirefs owns resolution, so upgrade
+// each to an <a>: valid -> href + reftype (derived from keyslug), zombie -> invalid +
+// [[brackets]]. Resolution lives on wikirefs ONLY.
 function slugify(s: string): string {
   return s.trim().toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '');
 }
 
 function resolveWikiAttrMarkers(tree: Uni.Parent, opts?: Partial<WikiRefsOptions>): void {
   const cssNames: any = (opts as any)?.cssNames || {};
+  const attr: string = cssNames.attr || 'attr';
+  const wiki: string = cssNames.wiki || 'wiki';
+  const reftype: string = cssNames.reftype || 'reftype__';
   const baseUrl: string = (opts as any)?.baseUrl || '';
   visit(tree as any, (node: any) => {
     const hp: any = node?.data?.hProperties;
-    if (!hp || hp.dataWikiref === undefined) { return; }
-    const target: string = hp.dataWikiref;
-    delete hp.dataWikiref;
+    if (!hp || !Array.isArray(hp.className)) { return; }
+    if (!(hp.className.includes(attr) && hp.className.includes(wiki))) { return; }
+    const textNode: any = node.children && node.children[0];
+    const m: RegExpExecArray | null = (textNode && typeof textNode.value === 'string')
+      ? /^\[\[(.+)\]\]$/.exec(textNode.value) : null;
+    if (!m) { return; }
+    const target: string = m[1];
+    const keyslug: string = hp.className.find((c: string) => c !== attr && c !== wiki) || 'attrtype-error';
+    node.data.hName = 'a';
     const href: string | undefined = (opts as any)?.resolveHtmlHref ? (opts as any).resolveHtmlHref(target) : undefined;
     if (href === undefined) {
       // zombie -> invalid, keep the [[brackets]] children
-      hp.className = [ ...(hp.className || []), (cssNames.invalid || 'invalid') ];
+      hp.className = [ attr, wiki, (cssNames.invalid || 'invalid') ];
       return;
     }
     const text: string = ((opts as any)?.resolveHtmlText && (opts as any).resolveHtmlText(target)) || target;
     const doctype: string = (opts as any)?.resolveDocType ? ((opts as any).resolveDocType(target) || '') : '';
+    const className: string[] = [ attr, wiki, reftype + keyslug ];
+    if (doctype) { className.push((cssNames.doctype || 'doctype__') + slugify(doctype)); }
+    hp.className = className;
     hp.href = baseUrl + href;
     hp.dataHref = baseUrl + href;
-    if (doctype) { hp.className = [ ...(hp.className || []), (cssNames.doctype || 'doctype__') + slugify(doctype) ]; }
     node.children = [{ type: 'text', value: text }];
   });
 }
