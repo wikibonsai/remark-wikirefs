@@ -317,6 +317,12 @@ export function syntaxWikiAttrs(opts?: Partial<WikiRefsOptions>): Extension {
       if (!markdownBullet(code) && !markdownSpace(code)) {
         return nok(code);
       }
+      // a bullet must be followed by a space: a second non-space after the bullet (e.g.
+      // the 2nd '-' of a '---' thematic break) is NOT a list item. nok instead of falling
+      // through to the no-op return below, which consumes nothing and loops forever (hang).
+      if (cursorListBulletMarker === 1 && !markdownSpace(code)) {
+        return nok(code);
+      }
       // continue
       // bullet: -*+
       if (markdownBullet(code) && cursorListBulletMarker === 0) {
