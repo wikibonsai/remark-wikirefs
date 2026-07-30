@@ -1,6 +1,12 @@
 import type { WikiEmbedNode } from '../../src/util/types.js';
 
 
+// the wikiembed node IS the block element now:
+//   note (markdown) embed  -> <article class="embed-wrapper"> (children = title/link/content divs)
+//   media embed            -> <figure class="embed-media" src alt> (child = media element)
+// `midText: false` = standalone (whole-line) embed; a mid-text embed carries
+// `midText: true` and is hoisted to a block sibling by the remark tree-transformer.
+
 // mkdn
 
 export const embedMarkDownNodeSingle: WikiEmbedNode = {
@@ -13,103 +19,98 @@ export const embedMarkDownNodeSingle: WikiEmbedNode = {
       media: 'markdown',
       htmlHref: '/tests/fixtures/embed-doc',
     },
-    hName: 'p',
-  },
-  children: [{
-    type: 'embed-mkdn-wrapper',
-    data: {
-      hName: 'div',
-      hProperties: {
-        className: ['embed-wrapper']
-      }
+    midText: false,
+    hName: 'article',
+    hProperties: {
+      className: ['embed-wrapper'],
     },
-    children: [
-      {
-        type: 'embed-mkdn-title',
-        data: {
-          hName: 'div',
-          hProperties: {
-            className: ['embed-title']
-          }
-        },
-        children: [{
-          type: 'a',
-          data: {
-            hName: 'a',
-            hProperties: {
-              className: ['wiki', 'embed'],
-              dataHref: '/tests/fixtures/embed-doc',
-              href: '/tests/fixtures/embed-doc',
-            }
-          },
-          children: [{
-            type: 'text',
-            value: 'embedded document',
-          }]
-        }],
+  },
+  children: [
+    {
+      type: 'embed-mkdn-title',
+      data: {
+        hName: 'div',
+        hProperties: {
+          className: ['embed-title']
+        }
       },
-      {
-        type: 'embed-mkdn-link',
+      children: [{
+        type: 'a',
         data: {
-          hName: 'div',
+          hName: 'a',
           hProperties: {
-            className: ['embed-link']
+            className: ['wiki', 'embed'],
+            href: '/tests/fixtures/embed-doc',
+            dataHref: '/tests/fixtures/embed-doc',
           }
         },
         children: [{
-          type: 'a',
-          data: {
-            hName: 'a',
-            hProperties: {
-              className: ['embed-link-icon'],
-              dataHref: '/tests/fixtures/embed-doc',
-              href: '/tests/fixtures/embed-doc',
-            }
-          },
-          children: [{
-            type: 'i',
-            data: {
-              hName: 'i',
-              hProperties: {
-                className: ['link-icon'],
-              }
-            }
-          }],
-        }],
+          type: 'text',
+          value: 'embedded document',
+        }]
+      }],
+    },
+    {
+      type: 'embed-mkdn-link',
+      data: {
+        hName: 'div',
+        hProperties: {
+          className: ['embed-link']
+        }
       },
-      {
-        type: 'embed-mkdn-content',
+      children: [{
+        type: 'a',
         data: {
-          hName: 'div',
+          hName: 'a',
           hProperties: {
-            className: ['embed-content']
+            className: ['embed-link-icon'],
+            href: '/tests/fixtures/embed-doc',
+            dataHref: '/tests/fixtures/embed-doc',
           }
         },
         children: [{
-          type: 'root',
+          type: 'i',
+          data: {
+            hName: 'i',
+            hProperties: {
+              className: ['link-icon'],
+            }
+          }
+        }],
+      }],
+    },
+    {
+      type: 'embed-mkdn-content',
+      data: {
+        hName: 'div',
+        hProperties: {
+          className: ['embed-content']
+        }
+      },
+      children: [{
+        type: 'root',
+        position: {
+          start: { column: 1, line: 1, offset: 0 },
+          end: { column: 22, line: 1, offset: 21 },
+        },
+        children: [{
+          type: 'paragraph',
           position: {
             start: { column: 1, line: 1, offset: 0 },
             end: { column: 22, line: 1, offset: 21 },
           },
           children: [{
-            type: 'paragraph',
+            type: 'text',
+            value: 'Here is some content.',
             position: {
               start: { column: 1, line: 1, offset: 0 },
               end: { column: 22, line: 1, offset: 21 },
             },
-            children: [{
-              type: 'text',
-              value: 'Here is some content.',
-              position: {
-                start: { column: 1, line: 1, offset: 0 },
-                end: { column: 22, line: 1, offset: 21 },
-              },
-            }]
-          }],
+          }]
         }],
-      },
-    ],
-  }],
+      }],
+    },
+  ],
 };
 
 export const embedInvalidMarkDownNodeSingle: WikiEmbedNode = {
@@ -122,85 +123,80 @@ export const embedInvalidMarkDownNodeSingle: WikiEmbedNode = {
       media: 'markdown', // markdown is the catch-all
       htmlHref: '/tests/fixtures/invalid.abc',
     },
-    hName: 'p',
-  },
-  children: [{
-    type: 'embed-mkdn-wrapper',
-    data: {
-      hName: 'div',
-      hProperties: {
-        className: ['embed-wrapper']
-      }
+    midText: false,
+    hName: 'article',
+    hProperties: {
+      className: ['embed-wrapper'],
     },
-    children: [
-      {
-        type: 'embed-mkdn-title',
-        data: {
-          hName: 'div',
-          hProperties: {
-            className: ['embed-title']
-          }
-        },
-        children: [{
-          type: 'a',
-          data: {
-            hName: 'a',
-            hProperties: {
-              className: ['wiki', 'embed'],
-              dataHref: '/tests/fixtures/invalid.abc',
-              href: '/tests/fixtures/invalid.abc',
-            }
-          },
-          children: [{
-            type: 'text',
-            value: 'invalid.abc',
-          }]
-        }],
+  },
+  children: [
+    {
+      type: 'embed-mkdn-title',
+      data: {
+        hName: 'div',
+        hProperties: {
+          className: ['embed-title']
+        }
       },
-      {
-        type: 'embed-mkdn-link',
+      children: [{
+        type: 'a',
         data: {
-          hName: 'div',
+          hName: 'a',
           hProperties: {
-            className: ['embed-link']
-          }
-        },
-        children: [{
-          type: 'a',
-          data: {
-            hName: 'a',
-            hProperties: {
-              className: ['embed-link-icon'],
-              dataHref: '/tests/fixtures/invalid.abc',
-              href: '/tests/fixtures/invalid.abc',
-            }
-          },
-          children: [{
-            type: 'i',
-            data: {
-              hName: 'i',
-              hProperties: {
-                className: ['link-icon'],
-              }
-            },
-          }],
-        }],
-      },
-      {
-        type: 'embed-mkdn-content',
-        data: {
-          hName: 'div',
-          hProperties: {
-            className: ['embed-content']
+            className: ['wiki', 'embed'],
+            href: '/tests/fixtures/invalid.abc',
+            dataHref: '/tests/fixtures/invalid.abc',
           }
         },
         children: [{
           type: 'text',
-          value: 'Error: Content not found for \'invalid.abc\'',
-        }],
+          value: 'invalid.abc',
+        }]
+      }],
+    },
+    {
+      type: 'embed-mkdn-link',
+      data: {
+        hName: 'div',
+        hProperties: {
+          className: ['embed-link']
+        }
       },
-    ],
-  }],
+      children: [{
+        type: 'a',
+        data: {
+          hName: 'a',
+          hProperties: {
+            className: ['embed-link-icon'],
+            href: '/tests/fixtures/invalid.abc',
+            dataHref: '/tests/fixtures/invalid.abc',
+          }
+        },
+        children: [{
+          type: 'i',
+          data: {
+            hName: 'i',
+            hProperties: {
+              className: ['link-icon'],
+            }
+          },
+        }],
+      }],
+    },
+    {
+      type: 'embed-mkdn-content',
+      data: {
+        hName: 'div',
+        hProperties: {
+          className: ['embed-content']
+        }
+      },
+      children: [{
+        type: 'text',
+        value: 'Error: Content not found for \'invalid.abc\'',
+      }],
+    },
+  ],
 };
 
 // media
@@ -215,30 +211,25 @@ export const embedMediaAudioNodeSingle: WikiEmbedNode = {
       media: 'audio',
       htmlHref: '/tests/fixtures/audio.mp3',
     },
-    hName: 'p',
+    midText: false,
+    hName: 'figure',
+    hProperties: {
+      className: ['embed-media'],
+      src: 'audio.mp3',
+      alt: 'audio.mp3',
+    },
   },
   children: [{
-    type: 'embed-media-span',
+    type: 'embed-media-audio',
     data: {
-      hName: 'span',
+      hName: 'audio',
       hProperties: {
-        className: ['embed-media'],
-        src: 'audio.mp3',
-        alt: 'audio.mp3',
+        className: ['embed-audio'],
+        controls: true,
+        type: 'audio/mp3',
+        src: '/tests/fixtures/audio.mp3',
       }
-    },
-    children: [{
-      type: 'embed-media-audio',
-      data: {
-        hName: 'audio',
-        hProperties: {
-          controls: true,
-          className: ['embed-audio'],
-          src: '/tests/fixtures/audio.mp3',
-          type: 'audio/mp3',
-        }
-      }
-    }],
+    }
   }],
 };
 
@@ -252,28 +243,24 @@ export const embedMediaImageNodeSingle: WikiEmbedNode = {
       media: 'image',
       htmlHref: '/tests/fixtures/image.png',
     },
-    hName: 'p',
+    midText: false,
+    hName: 'figure',
+    hProperties: {
+      className: ['embed-media'],
+      src: 'image.png',
+      alt: 'image.png',
+    },
   },
   children: [{
-    type: 'embed-media-span',
+    type: 'embed-media-image',
     data: {
-      hName: 'span',
+      hName: 'img',
       hProperties: {
-        className: ['embed-media'],
-        src: 'image.png',
+        className: ['embed-image'],
         alt: 'image.png',
+        src: '/tests/fixtures/image.png',
       }
-    },
-    children: [{
-      type: 'embed-media-image',
-      data: {
-        hName: 'img',
-        hProperties: {
-          className: ['embed-image'],
-          src: '/tests/fixtures/image.png',
-        }
-      }
-    }]
+    }
   }],
 };
 
@@ -287,30 +274,25 @@ export const embedMediaVideoNodeSingle: WikiEmbedNode = {
       media: 'video',
       htmlHref: '/tests/fixtures/video.mp4',
     },
-    hName: 'p',
+    midText: false,
+    hName: 'figure',
+    hProperties: {
+      className: ['embed-media'],
+      src: 'video.mp4',
+      alt: 'video.mp4',
+    },
   },
   children: [{
-    type: 'embed-media-span',
+    type: 'embed-media-video',
     data: {
-      hName: 'span',
+      hName: 'video',
       hProperties: {
-        className: ['embed-media'],
-        src: 'video.mp4',
-        alt: 'video.mp4',
+        className: ['embed-video'],
+        controls: true,
+        type: 'video/mp4',
+        src: '/tests/fixtures/video.mp4',
       }
-    },
-    children: [{
-      type: 'embed-media-video',
-      data: {
-        hName: 'video',
-        hProperties: {
-          controls: true,
-          className: ['embed-video'],
-          src: '/tests/fixtures/video.mp4',
-          type: 'video/mp4',
-        }
-      }
-    }],
+    }
   }],
 };
 
@@ -325,103 +307,98 @@ export const embedMarkDownNodeSingleWithHeader: WikiEmbedNode = {
       media: 'markdown',
       htmlHref: '/tests/fixtures/embed-doc-w-header#header-text',
     },
-    hName: 'p',
-  },
-  children: [{
-    type: 'embed-mkdn-wrapper',
-    data: {
-      hName: 'div',
-      hProperties: {
-        className: ['embed-wrapper']
-      }
+    midText: false,
+    hName: 'article',
+    hProperties: {
+      className: ['embed-wrapper'],
     },
-    children: [
-      {
-        type: 'embed-mkdn-title',
-        data: {
-          hName: 'div',
-          hProperties: {
-            className: ['embed-title']
-          }
-        },
-        children: [{
-          type: 'a',
-          data: {
-            hName: 'a',
-            hProperties: {
-              className: ['wiki', 'embed'],
-              dataHref: '/tests/fixtures/embed-doc-w-header#header-text',
-              href: '/tests/fixtures/embed-doc-w-header#header-text',
-            }
-          },
-          children: [{
-            type: 'text',
-            value: 'embedded document with header text',
-          }]
-        }],
+  },
+  children: [
+    {
+      type: 'embed-mkdn-title',
+      data: {
+        hName: 'div',
+        hProperties: {
+          className: ['embed-title']
+        }
       },
-      {
-        type: 'embed-mkdn-link',
+      children: [{
+        type: 'a',
         data: {
-          hName: 'div',
+          hName: 'a',
           hProperties: {
-            className: ['embed-link']
+            className: ['wiki', 'embed'],
+            href: '/tests/fixtures/embed-doc-w-header#header-text',
+            dataHref: '/tests/fixtures/embed-doc-w-header#header-text',
           }
         },
         children: [{
-          type: 'a',
-          data: {
-            hName: 'a',
-            hProperties: {
-              className: ['embed-link-icon'],
-              dataHref: '/tests/fixtures/embed-doc-w-header#header-text',
-              href: '/tests/fixtures/embed-doc-w-header#header-text',
-            }
-          },
-          children: [{
-            type: 'i',
-            data: {
-              hName: 'i',
-              hProperties: {
-                className: ['link-icon'],
-              }
-            }
-          }],
-        }],
+          type: 'text',
+          value: 'embedded document with header text',
+        }]
+      }],
+    },
+    {
+      type: 'embed-mkdn-link',
+      data: {
+        hName: 'div',
+        hProperties: {
+          className: ['embed-link']
+        }
       },
-      {
-        type: 'embed-mkdn-content',
+      children: [{
+        type: 'a',
         data: {
-          hName: 'div',
+          hName: 'a',
           hProperties: {
-            className: ['embed-content']
+            className: ['embed-link-icon'],
+            href: '/tests/fixtures/embed-doc-w-header#header-text',
+            dataHref: '/tests/fixtures/embed-doc-w-header#header-text',
           }
         },
         children: [{
-          type: 'root',
+          type: 'i',
+          data: {
+            hName: 'i',
+            hProperties: {
+              className: ['link-icon'],
+            }
+          }
+        }],
+      }],
+    },
+    {
+      type: 'embed-mkdn-content',
+      data: {
+        hName: 'div',
+        hProperties: {
+          className: ['embed-content']
+        }
+      },
+      children: [{
+        type: 'root',
+        position: {
+          start: { column: 1, line: 1, offset: 0 },
+          end: { column: 16, line: 1, offset: 15 },
+        },
+        children: [{
+          type: 'paragraph',
           position: {
             start: { column: 1, line: 1, offset: 0 },
             end: { column: 16, line: 1, offset: 15 },
           },
           children: [{
-            type: 'paragraph',
+            type: 'text',
+            value: 'Header content.',
             position: {
               start: { column: 1, line: 1, offset: 0 },
               end: { column: 16, line: 1, offset: 15 },
             },
-            children: [{
-              type: 'text',
-              value: 'Header content.',
-              position: {
-                start: { column: 1, line: 1, offset: 0 },
-                end: { column: 16, line: 1, offset: 15 },
-              },
-            }]
-          }],
+          }]
         }],
-      },
-    ],
-  }],
+      }],
+    },
+  ],
 };
 
 export const embedNode = {

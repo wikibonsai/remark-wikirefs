@@ -118,14 +118,21 @@ export interface WikiLinkNode extends Uni.Parent {
 // markdown
 
 // abstract node
+//
+// the wikiembed node IS the block element: <article class="embed-wrapper"> for a
+// note (markdown) embed, or <figure class="embed-media"> for a media embed. its
+// children are the inner divs (title / link / content) or the media element(s).
+// `midText` marks an embed that appeared MID-TEXT (an inline `wikiEmbedText`); the
+// remark tree-transformer uses it to HOIST the node out of its host paragraph.
 export interface WikiEmbedNode extends Uni.Parent {
   type: 'wikiembed',
   children: any[];
-  // children: (EmbedMkdnWrapperNode |
-  //            EmbedMediaSpanNode)[];
   data: {
     item: WikiEmbedData;
-    hName: 'p',
+    midText?: boolean;
+    // set at exit: 'article' (note) | 'figure' (media)
+    hName?: 'article' | 'figure';
+    hProperties?: any;
   }
 }
 

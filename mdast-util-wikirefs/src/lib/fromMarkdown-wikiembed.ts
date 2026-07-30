@@ -19,15 +19,26 @@ import type { WikiEmbedNode } from '../util/types';
 export function fromMarkdownWikiEmbeds(opts?: Partial<WikiRefsOptions>): FromMarkdownExtension {
   const fullOpts: DefaultsWikiRefs & DefaultsWikiEmbeds = defu(opts, defaultsWikiEmbeds(), defaultsWikiRefs()) as DefaultsWikiRefs & DefaultsWikiEmbeds;
 
-  // note: enter/exit keys should match a token name
+  // note: enter/exit keys should match a token name.
+  //
+  // TWO outer tokens are handled with the SAME builder:
+  //  - `wikiEmbed`     : STANDALONE (whole-line) embed -> a BLOCK <article>/<figure>
+  //                      node (the tree already places it as a flow sibling).
+  //  - `wikiEmbedText` : MID-TEXT embed -> an inline node in the same shape; the
+  //                      remark tree-transformer (in remark-wikirefs) then HOISTS it
+  //                      out of its host paragraph to a block sibling and splits the
+  //                      surrounding text into sibling paragraphs.
   return {
     enter: {
       wikiEmbed: enterWikiEmbed,
+      wikiEmbedText: enterWikiEmbedText,
     },
     exit: {
       wikiEmbedFileNameTxt: exitFileNameTxt,
       wikiEmbedHeaderTxt: exitHeaderTxt,
+      wikiEmbedLabelTxt: exitLabelTxt,
       wikiEmbed: exitWikiEmbed,
+      wikiEmbedText: exitWikiEmbed,
     }
   } as FromMarkdownExtension;
 
@@ -37,7 +48,21 @@ export function fromMarkdownWikiEmbeds(opts?: Partial<WikiRefsOptions>): FromMar
     current.data.item.header = header;
   }
 
+  function exitLabelTxt (this: CompileContext, token: Token): void {
+    const label: string = this.sliceSerialize(token);
+    const current: WikiEmbedNode = top(this.stack as Node[] as unknown as WikiEmbedNode[]);
+    (current.data.item as any).label = label.length > 0 ? label : undefined;
+  }
+
   function enterWikiEmbed (this: CompileContext, token: Token): void {
+    enter.call(this, token, /* midText */ false);
+  }
+
+  function enterWikiEmbedText (this: CompileContext, token: Token): void {
+    enter.call(this, token, /* midText */ true);
+  }
+
+  function enter (this: CompileContext, token: Token, midText: boolean): void {
     const startWikiEmbedNode: WikiEmbedNode = {
       type: 'wikiembed',
       children: [],
@@ -47,8 +72,10 @@ export function fromMarkdownWikiEmbeds(opts?: Partial<WikiRefsOptions>): FromMar
           filename: '',
           header: undefined,
         } as WikiEmbedData,
-        hName: 'p',
-      }
+        // mid-text embeds are marked so the remark transformer can find + hoist them.
+        // the hName is set at exit (article for note, figure for media).
+        midText: midText,
+      } as any,
     };
     // is accessible via 'this.stack' (see below)
     this.enter(startWikiEmbedNode as WikiEmbedNode as unknown as Node, token);
@@ -60,63 +87,39 @@ export function fromMarkdownWikiEmbeds(opts?: Partial<WikiRefsOptions>): FromMar
     current.data.item.filename = filename;
   }
 
-  // hProperties are meant to build an element like this:
-  // 
-  // markdown embeds:
-  // 
-  // <p>
-  // <div class="embed-wrapper">
-  //   <div class="embed-title">
-  //     <a class="wikilink embed doctype" href="/tests/fixtures/embed-doc" data-href="/tests/fixtures/embed-doc">
-  //       embedded document
-  //     </a>
-  //   </div>
-  //   <div class="embed-link">
-  //     <a class="embed-link-icon" href="/tests/fixtures/embed-doc" data-href="/tests/fixtures/embed-doc">
-  //       <i class="link-icon"></i>
-  //     </a>
-  //   </div>
-  //   <div class="embed-content">
-  //     <p>Here is some content.</p>
-  //   </div>
-  // </div>
-  // </p>
-
-  // media embeds (audio, img, video):
-
-  // audio:
-  // 
-  // <p>
-  //  <span class="embed-media embed-audio" src="audio.mp3" alt="audio.mp3">
-  //    <audio controls src="/tests/fixtures/audio.mp3"></audio>
-  //  </span>
-  // </p>
-
-  // image:
-  // 
-  // <p>
-  //  <span class="embed-media embed-image" src="image.png" alt="image.png">
-  //    <img src="/tests/fixtures/image.png">
-  //  </span>
-  // </p>
-
-  // video:
-  // 
-  // <p>
-  //  <span class="embed-media embed-audio" src="video.mp4" alt="video.mp4">
-  //    <video controls src="/tests/fixtures/video.mp4"></video>
-  //  </span>
-  // </p>
-
-  // rehype properties:
-  // https://github.com/rehypejs/rehype
-  // https://github.com/syntax-tree/mdast-util-to-hast
+  // hProperties build the block element:
+  //
+  // note (markdown) embeds -> <article class="embed-wrapper">:
+  //
+  //   <article class="embed-wrapper">
+  //     <div class="embed-title">
+  //       <a class="wiki embed" href data-href>title</a>
+  //     </div>
+  //     <div class="embed-link">
+  //       <a class="embed-link-icon" href data-href><i class="link-icon"></i></a>
+  //     </div>
+  //     <div class="embed-content"> ...transcluded content... </div>
+  //   </article>
+  //
+  // media embeds -> <figure class="embed-media" src alt>:
+  //
+  //   <figure class="embed-media" src="image.png" alt="image.png">
+  //     <img class="embed-image" src alt>
+  //     <figcaption>caption</figcaption>?   (from |label)
+  //   </figure>
+  //
+  // pdf -> <object class="embed-pdf" data type><a href>filename</a></object>
 
   function exitWikiEmbed (this: CompileContext, token: Token): void {
     const wikiEmbed: WikiEmbedNode = this.exit(token)  as Node as unknown as WikiEmbedNode;
+    // the STANDALONE (document/container) construct may leave auto-nested flow content
+    // as children of the container node — discard it; we (re)build the embed structure
+    // from the resolved data below. (the inline construct leaves children empty already.)
+    wikiEmbed.children = [];
     // init vars (guard: filename can be unset if token stream omits it)
     const filename: string = wikiEmbed.data.item.filename ?? '';
     const header: string | undefined = wikiEmbed.data.item.header;
+    const label: string | undefined = (wikiEmbed.data.item as any).label;
     const filenameSlug: string = filename.trim().toLowerCase().replace(/ /g, '-');//.replace(/[^\w-]+/g, '');
     const mediaExt: string = path.extname(filename).toLowerCase();
     const mime: string = path.extname(filename).replace('.', '').toLowerCase();
@@ -135,26 +138,41 @@ export function fromMarkdownWikiEmbeds(opts?: Partial<WikiRefsOptions>): FromMar
     // render
 
     ////
-    // media
+    // media -> the wikiembed node IS the <figure class="embed-media">
     if (wikirefs.isMedia(filename)) {
-      wikiEmbed.children.push({
-        type: 'embed-media-span',
-        children: [],
-        data: {
-          hName: 'span',
-          hProperties: {
-            className: [
-              fullOpts.cssNames.embedMedia,
-            ],
-            src: filenameSlug,
-            alt: filenameSlug,
+      wikiEmbed.data.hName = 'figure';
+      wikiEmbed.data.hProperties = {
+        className: [ fullOpts.cssNames.embedMedia ],
+        src: filenameSlug,
+        alt: filenameSlug,
+      };
+      // pdf
+      if (mediaExt === wikirefs.CONST.EXTS.PDF) {
+        wikiEmbed.data.item.media = (wikirefs.CONST.MEDIA as any).PDF ?? 'pdf';
+        const pdfData: string = htmlHref ? fullOpts.baseUrl + htmlHref : '';
+        wikiEmbed.children.push({
+          type: 'embed-media-pdf',
+          data: {
+            hName: 'object',
+            hProperties: {
+              className: [ fullOpts.cssNames.embedPdf ?? 'embed-pdf' ],
+              data: pdfData,
+              type: 'application/pdf',
+            },
           },
-        },
-      });
+          children: [{
+            type: 'a',
+            data: {
+              hName: 'a',
+              hProperties: { href: pdfData },
+            },
+            children: [{ type: 'text', value: filenameSlug }],
+          }],
+        });
       // audio
-      if (wikirefs.CONST.EXTS.AUD.has(mediaExt)) {
+      } else if (wikirefs.CONST.EXTS.AUD.has(mediaExt)) {
         wikiEmbed.data.item.media = wikirefs.CONST.MEDIA.AUD;
-        wikiEmbed.children[0].children.push({
+        wikiEmbed.children.push({
           type: 'embed-media-audio',
           data: {
             hName: 'audio',
@@ -169,20 +187,21 @@ export function fromMarkdownWikiEmbeds(opts?: Partial<WikiRefsOptions>): FromMar
       // image
       } else if (wikirefs.CONST.EXTS.IMG.has(mediaExt)) {
         wikiEmbed.data.item.media = wikirefs.CONST.MEDIA.IMG;
-        wikiEmbed.children[0].children.push({
+        wikiEmbed.children.push({
           type: 'embed-media-image',
           data: {
             hName: 'img',
             hProperties: {
               className: [fullOpts.cssNames.embedImage],
-              // src: if 'htmlHref' exists, add below...
+              // src (if 'htmlHref') then alt are added below, IN THAT ORDER (spec:
+              // `<img class="embed-image" src="..." alt="...">`).
             },
           }
         });
       // video
       } else if (wikirefs.CONST.EXTS.VID.has(mediaExt)) {
         wikiEmbed.data.item.media = wikirefs.CONST.MEDIA.VID;
-        wikiEmbed.children[0].children.push({
+        wikiEmbed.children.push({
           type: 'embed-media-video',
           data: {
             hName: 'video',
@@ -197,32 +216,41 @@ export function fromMarkdownWikiEmbeds(opts?: Partial<WikiRefsOptions>): FromMar
       // invalid ()
       // note: this is probably not technically possible (due to 'wikirefs.isMedia()' check)
       } else {
-        wikiEmbed.children[0].data.hProperties.className.push(fullOpts.cssNames.invalid);
-        wikiEmbed.children[0].children.push({
+        wikiEmbed.data.hProperties.className.push(fullOpts.cssNames.invalid);
+        wikiEmbed.children.push({
           type: 'text',
           value: 'media error',
         });
       }
-      if (htmlHref && (wikiEmbed.children[0].children[0].type !== 'text')) {
-        wikiEmbed.children[0].children[0].data.hProperties.src = fullOpts.baseUrl + htmlHref;
+      // add media src (audio/img/video only — pdf carries its own `data`/href).
+      // for <img>, src comes FIRST then alt (spec order); alt is always present.
+      const mediaChild: any = wikiEmbed.children[0];
+      if (mediaChild && mediaChild.type !== 'text' && mediaChild.type !== 'embed-media-pdf') {
+        if (htmlHref) {
+          mediaChild.data.hProperties.src = fullOpts.baseUrl + htmlHref;
+        }
+        if (mediaChild.type === 'embed-media-image') {
+          mediaChild.data.hProperties.alt = filenameSlug;
+        }
+      }
+      // caption (|label) -> <figcaption> before </figure>
+      if (label !== undefined && label.length > 0) {
+        wikiEmbed.children.push({
+          type: 'embed-media-caption',
+          data: { hName: 'figcaption' },
+          children: [{ type: 'text', value: label }],
+        });
       }
     ////
-    // markdown
+    // markdown -> the wikiembed node IS the <article class="embed-wrapper">
     } else {
       wikiEmbed.data.item.media = wikirefs.CONST.MEDIA.MD;
-      // embed mkdn wrapper
-      wikiEmbed.children.push({
-        type: 'embed-mkdn-wrapper',
-        children: [],
-        data: {
-          hName: 'div',
-          hProperties: {
-            className: [fullOpts.cssNames.embedWrapper],
-          },
-        },
-      });
+      wikiEmbed.data.hName = 'article';
+      wikiEmbed.data.hProperties = {
+        className: [ fullOpts.cssNames.embedWrapper ],
+      };
       // title
-      wikiEmbed.children[0].children.push({
+      wikiEmbed.children.push({
         type: 'embed-mkdn-title',
         children: [],
         data: {
@@ -232,7 +260,7 @@ export function fromMarkdownWikiEmbeds(opts?: Partial<WikiRefsOptions>): FromMar
           },
         }
       });
-      wikiEmbed.children[0].children[0].children.push({
+      wikiEmbed.children[0].children.push({
         type: 'a',
         children: [{
           type: 'text',
@@ -262,12 +290,12 @@ export function fromMarkdownWikiEmbeds(opts?: Partial<WikiRefsOptions>): FromMar
           cssClassArray.push(fullOpts.cssNames.doctype + docTypeSlug);
         }
         // handle href if it exists
-        wikiEmbed.children[0].children[0].children[0].data.hProperties.href     = fullOpts.baseUrl + htmlHref;
-        wikiEmbed.children[0].children[0].children[0].data.hProperties.dataHref = fullOpts.baseUrl + htmlHref;
+        wikiEmbed.children[0].children[0].data.hProperties.href     = fullOpts.baseUrl + htmlHref;
+        wikiEmbed.children[0].children[0].data.hProperties.dataHref = fullOpts.baseUrl + htmlHref;
       }
-      wikiEmbed.children[0].children[0].children[0].data.hProperties.className  = cssClassArray;
+      wikiEmbed.children[0].children[0].data.hProperties.className  = cssClassArray;
       // link
-      wikiEmbed.children[0].children.push({
+      wikiEmbed.children.push({
         type: 'embed-mkdn-link',
         children: [],
         data: {
@@ -277,7 +305,7 @@ export function fromMarkdownWikiEmbeds(opts?: Partial<WikiRefsOptions>): FromMar
           },
         }
       });
-      wikiEmbed.children[0].children[1].children.push({
+      wikiEmbed.children[1].children.push({
         type: 'a',
         children: [{
           type: 'i',
@@ -296,13 +324,13 @@ export function fromMarkdownWikiEmbeds(opts?: Partial<WikiRefsOptions>): FromMar
         },
       });
       if (!htmlHref) {
-        wikiEmbed.children[0].children[1].children[0].data.hProperties.className.push(fullOpts.cssNames.invalid);
+        wikiEmbed.children[1].children[0].data.hProperties.className.push(fullOpts.cssNames.invalid);
       } else {
-        wikiEmbed.children[0].children[1].children[0].data.hProperties.href      = fullOpts.baseUrl + htmlHref;
-        wikiEmbed.children[0].children[1].children[0].data.hProperties.dataHref  = fullOpts.baseUrl + htmlHref;
+        wikiEmbed.children[1].children[0].data.hProperties.href      = fullOpts.baseUrl + htmlHref;
+        wikiEmbed.children[1].children[0].data.hProperties.dataHref  = fullOpts.baseUrl + htmlHref;
       }
       // content
-      wikiEmbed.children[0].children.push({
+      wikiEmbed.children.push({
         type: 'embed-mkdn-content',
         children: [],
         data: {
@@ -316,25 +344,12 @@ export function fromMarkdownWikiEmbeds(opts?: Partial<WikiRefsOptions>): FromMar
       if (fullOpts.resolveEmbedContent) {
         const hText: string | undefined = wikiEmbed.data.item.header;
         const htmlContent: string | any | undefined = fullOpts.resolveEmbedContent(undefined, filename, hText);
-        // todo: 'fullOpts.embeds.format' option
-        // if (fullOpts.embeds.format === 'string') {
-        //   // for raw string
-        //   wikiEmbed.children[0].children[2].children = [{
-        //     type: 'text',
-        //     value: (htmlContent !== undefined)
-        //       ? htmlContent
-        //       : fullOpts.embeds.errorContent + '\'' + filename + '\'',
-        //   }];
-        // }
-        // if (fullOpts.embeds.format === 'mdast-node') {
-        //   // for mdast node
-        wikiEmbed.children[0].children[2].children = (htmlContent !== undefined)
+        wikiEmbed.children[2].children = (htmlContent !== undefined)
           ? [htmlContent]
           : [{
             type: 'text',
             value: fullOpts.embeds.errorContent + '\'' + filename + '\'',
           }];
-        // }
       }
     }
   }
