@@ -20,6 +20,7 @@ describe('token cross-module', () => {
         WikiRefToken.wikiLink,
         // wikiembed
         WikiRefToken.wikiEmbed,
+        WikiRefToken.wikiEmbedText,
       ]);
     });
 
@@ -40,7 +41,9 @@ describe('token cross-module', () => {
         // wikiembed
         WikiRefToken.wikiEmbedFileNameTxt,
         WikiRefToken.wikiEmbedHeaderTxt,
+        WikiRefToken.wikiEmbedLabelTxt,
         WikiRefToken.wikiEmbed,
+        WikiRefToken.wikiEmbedText,
       ]);
     });
 

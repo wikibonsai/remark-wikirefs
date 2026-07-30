@@ -146,11 +146,17 @@ export const enum WikiRefToken {
 
   //          markers for wikiembed construct            //
 
+  // standalone (whole-line) embed -> block <article>/<figure> (document construct)
   wikiEmbed                = 'wikiEmbed',
-  // data
+  // mid-text embed -> inline in the streaming path; hoisted to block by the
+  // remark tree-transformer (text construct). shares the inner data tokens below.
+  wikiEmbedText            = 'wikiEmbedText',
+  // data (shared by both outer tokens)
   wikiEmbedFileNameTxt     = 'wikiEmbedFileNameTxt',
   wikiEmbedHeaderTxt       = 'wikiEmbedHeaderTxt',
+  wikiEmbedLabelTxt        = 'wikiEmbedLabelTxt',
   // markers
   wikiEmbedHeaderMarker    = 'wikiEmbedHeaderMarker',
+  wikiEmbedLabelMarker     = 'wikiEmbedLabelMarker',
   wikiEmbedMarker         = 'wikiEmbedMarker',
 }
