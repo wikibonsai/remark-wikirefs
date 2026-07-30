@@ -135,29 +135,32 @@ describe('configs', () => {
         mkdn: '[[fname-a]].',
         html: '<p><a class="wiki link doctype__doctype" href="/fname-a" data-href="/fname-a">fname a</a>.</p>',
       },
+      // `![[x]].` = a mid-text embed (trailing `.`); the remark tree-transformer hoists
+      // the block <article>/<figure> out of the paragraph, leaving the trailing `.` in a
+      // sibling <p>.
       {
         descr: 'wikiembed; mkdn',
         opts: mockOpts,
         mkdn: '![[fname-a]].',
-        html: '<p><p><div class="embed-wrapper"><div class="embed-title"><a class="wiki embed doctype__doctype" href="/fname-a" data-href="/fname-a">fname a</a></div><div class="embed-link"><a class="embed-link-icon" href="/fname-a" data-href="/fname-a"><i class="link-icon"></i></a></div><div class="embed-content">Error: Content not found for \'fname-a\'</div></div></p>.</p>',
+        html: '<article class="embed-wrapper"><div class="embed-title"><a class="wiki embed doctype__doctype" href="/fname-a" data-href="/fname-a">fname a</a></div><div class="embed-link"><a class="embed-link-icon" href="/fname-a" data-href="/fname-a"><i class="link-icon"></i></a></div><div class="embed-content">Error: Content not found for \'fname-a\'</div></article><p>.</p>',
       },
       {
         descr: 'wikiembed; no doctype for media; audio',
         opts: mockOpts,
         mkdn: '![[audio.mp3]].',
-        html: '<p><p><span class="embed-media" src="audio.mp3" alt="audio.mp3"><audio class="embed-audio" controls type="audio/mp3" src="/audio.mp3"></audio></span></p>.</p>',
+        html: '<figure class="embed-media" src="audio.mp3" alt="audio.mp3"><audio class="embed-audio" controls type="audio/mp3" src="/audio.mp3"></audio></figure><p>.</p>',
       },
       {
         descr: 'wikiembed; no doctype for media; img',
         opts: mockOpts,
         mkdn: '![[img.png]].',
-        html: '<p><p><span class="embed-media" src="img.png" alt="img.png"><img class="embed-image" src="/img.png"></span></p>.</p>',
+        html: '<figure class="embed-media" src="img.png" alt="img.png"><img class="embed-image" src="/img.png" alt="img.png"></figure><p>.</p>',
       },
       {
         descr: 'wikiembed; no doctype for media; video',
         opts: mockOpts,
         mkdn: '![[video.mp4]].',
-        html: '<p><p><span class="embed-media" src="video.mp4" alt="video.mp4"><video class="embed-video" controls type="video/mp4" src="/video.mp4"></video></span></p>.</p>',
+        html: '<figure class="embed-media" src="video.mp4" alt="video.mp4"><video class="embed-video" controls type="video/mp4" src="/video.mp4"></video></figure><p>.</p>',
       },
     ] as WikiRefTestCase[]);
 

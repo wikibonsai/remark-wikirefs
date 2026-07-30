@@ -74,6 +74,73 @@ function hasAttrBox(tree: Uni.Parent): boolean {
   return found;
 }
 
+// wikiembed unravel (container-port design): the streaming micromark->html compiler
+// cannot hoist a MID-TEXT embed (no tree), so it emits an inline `wikiEmbedText` node
+// inside its host paragraph. here — at the tree layer, where a self-contained
+// <article>/<figure> BLOCK cannot legally live inside a <p> — we HOIST it out:
+// for each paragraph containing a mid-text wikiembed, split it into sibling nodes:
+//   [paragraph(text-before)] [wikiembed block] [paragraph(text-after)]
+// text runs are trimmed; an empty/whitespace-only run emits NO paragraph (so a
+// standalone-ish embed collapses to just the block); a punctuation-only run ('.')
+// keeps its own paragraph. STANDALONE embeds already arrive as block nodes (from the
+// document construct) and are left untouched.
+function unravelWikiEmbeds(tree: Uni.Parent): void {
+  const children: any[] = tree.children as any[];
+  for (let i = 0; i < children.length; i++) {
+    const node: any = children[i];
+    // recurse into containers (blockquotes, list items, etc.)
+    if (node && Array.isArray(node.children) && node.type !== 'paragraph') {
+      unravelWikiEmbeds(node as Uni.Parent);
+    }
+    if (!node || node.type !== 'paragraph' || !Array.isArray(node.children)) { continue; }
+    const kids: any[] = node.children;
+    const hasMidText: boolean = kids.some((c: any) => c && c.type === 'wikiembed' && c.data && c.data.midText);
+    if (!hasMidText) { continue; }
+    // split the paragraph's inline children at each embed
+    const replacement: any[] = [];
+    let run: any[] = [];
+    const flushRun = (): void => {
+      // trim leading/trailing whitespace-only text at the run boundaries (the split
+      // at an embed boundary leaves spurious leading/trailing spaces on text nodes)
+      const trimmed: any[] = run.slice();
+      while (trimmed.length > 0 && isWhitespaceInline(trimmed[0])) { trimmed.shift(); }
+      while (trimmed.length > 0 && isWhitespaceInline(trimmed[trimmed.length - 1])) { trimmed.pop(); }
+      if (trimmed.length > 0 && trimmed[0].type === 'text') {
+        trimmed[0] = { ...trimmed[0], value: trimmed[0].value.replace(/^\s+/, '') };
+      }
+      if (trimmed.length > 0 && trimmed[trimmed.length - 1].type === 'text') {
+        const last: any = trimmed[trimmed.length - 1];
+        trimmed[trimmed.length - 1] = { ...last, value: last.value.replace(/\s+$/, '') };
+      }
+      // drop a now-empty run (no spurious empty <p>)
+      const allEmpty: boolean = trimmed.every((c: any) => isWhitespaceInline(c));
+      if (trimmed.length === 0 || allEmpty) { run = []; return; }
+      replacement.push({ type: 'paragraph', children: trimmed });
+      run = [];
+    };
+    for (const c of kids) {
+      if (c && c.type === 'wikiembed' && c.data && c.data.midText) {
+        flushRun();
+        // the hoisted embed is now a block sibling
+        c.data.midText = false;
+        replacement.push(c);
+      } else {
+        run.push(c);
+      }
+    }
+    flushRun();
+    // splice the replacement in place of the original paragraph
+    children.splice(i, 1, ...replacement);
+    i += replacement.length - 1;
+  }
+}
+
+function isWhitespaceInline(node: any): boolean {
+  if (!node) { return true; }
+  if (node.type === 'break') { return true; }
+  return node.type === 'text' && (typeof node.value === 'string') && node.value.trim() === '';
+}
+
 
 export function remarkWikiRefs(this: Processor, opts?: Partial<WikiRefsOptions>): Transformer<Uni.Parent, Uni.Node> {
   const data: any = this.data();
@@ -105,6 +172,9 @@ export function remarkWikiRefs(this: Processor, opts?: Partial<WikiRefsOptions>)
   // (for wikiattrs)
   // ref: https://github.com/remarkjs/remark-toc/blob/main/lib/index.js#L36
   return function (tree: Uni.Parent): void {
+    // hoist mid-text wikiembeds out of their host paragraphs (block <article>/<figure>
+    // can't live inside <p>) — the coordination the streaming compiler can't do.
+    unravelWikiEmbeds(tree);
     // enrich hand-off: resolve any unresolved wiki markers left by a co-registered remark-caml
     // (use the original opts — resolvers live there regardless of attrs.enable)
     resolveWikiAttrMarkers(tree, opts);
@@ -136,6 +206,7 @@ export function remarkWikiAttrs(this: Processor, opts?: Partial<WikiRefsOptions>
 
   // ref: https://github.com/remarkjs/remark-toc/blob/main/lib/index.js#L36
   return function (tree: Uni.Parent): void {
+    unravelWikiEmbeds(tree);
     if (doRenderAttrBox) {
       const attrbox: AttrBoxNode | undefined = initWikiAttrBox(tree, opts);
       // place attrbox at the beginning of the tree content
@@ -162,7 +233,7 @@ export function remarkWikiLinks(this: Processor, opts?: Partial<WikiRefsOptions>
   }
 }
 
-export function remarkWikiEmbeds(this: Processor, opts?: Partial<WikiRefsOptions>): void {
+export function remarkWikiEmbeds(this: Processor, opts?: Partial<WikiRefsOptions>): Transformer<Uni.Parent, Uni.Node> {
   const data: any = this.data();
 
   // warn for earlier versions
@@ -176,4 +247,9 @@ export function remarkWikiEmbeds(this: Processor, opts?: Partial<WikiRefsOptions
     if (data[field]) { data[field].push(value); }
     else { data[field] = [value]; }
   }
+
+  // hoist mid-text embeds out of their host paragraphs (see unravelWikiEmbeds)
+  return function (tree: Uni.Parent): void {
+    unravelWikiEmbeds(tree);
+  };
 }
