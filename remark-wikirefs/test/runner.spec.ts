@@ -358,13 +358,13 @@ describe('remark-wikirefs', () => {
     // <section>s are collected at document end (outside the article), which is remark's
     // native footnote behavior — NOT a divergence in the embed rendering.
     wikiRefCases.forEach((testcase: WikiRefTestCase) => {
-      if (testcase.descr === 'wikiembed; w/ other mkdn constructs; gfm; footnote') {
+      if (testcase.descr === 'wikiembed; mkdn; w/ other mkdn constructs; gfm; footnote') {
         testcase.html = '<article class="embed-wrapper"><div class="embed-title"><a class="wiki embed" href="/tests/fixtures/embed-doc-mkdn-footnote" data-href="/tests/fixtures/embed-doc-mkdn-footnote">embed doc mkdn footnote</a></div><div class="embed-link"><a class="embed-link-icon" href="/tests/fixtures/embed-doc-mkdn-footnote" data-href="/tests/fixtures/embed-doc-mkdn-footnote"><i class="link-icon"></i></a></div><div class="embed-content"><p>Body<sup><a href="#user-content-fn-1" id="user-content-fnref-1" data-footnote-ref aria-describedby="footnote-label">1</a></sup>.</p></div></article><section data-footnotes class="footnotes"><h2 class="sr-only" id="footnote-label">Footnotes</h2><ol><li id="user-content-fn-1"><p>note text <a href="#user-content-fnref-1" data-footnote-backref class="data-footnote-backref" aria-label="Back to content">↩</a></p></li></ol></section>';
       }
       if (testcase.descr === 'wikiembed; w/ other mkdn constructs; header; setext h1 (=)') {
         testcase.html = '<article class="embed-wrapper"><div class="embed-title"><a class="wiki embed" href="/tests/fixtures/embed-doc-setext#setext-h1" data-href="/tests/fixtures/embed-doc-setext#setext-h1">embed doc setext headers</a></div><div class="embed-link"><a class="embed-link-icon" href="/tests/fixtures/embed-doc-setext#setext-h1" data-href="/tests/fixtures/embed-doc-setext#setext-h1"><i class="link-icon"></i></a></div><div class="embed-content"><p>body for setext h1.</p><h2>Setext H2</h2><p>body for setext h2.</p></div></article>';
       }
-      if (testcase.descr === 'wikiembed; w/ other mkdn constructs; header; gfm; section w/ footnote') {
+      if (testcase.descr === 'wikiembed; mkdn; w/ other mkdn constructs; header; gfm; section w/ footnote') {
         testcase.html = '<article class="embed-wrapper"><div class="embed-title"><a class="wiki embed" href="/tests/fixtures/embed-doc-header-mkdn#footnote" data-href="/tests/fixtures/embed-doc-header-mkdn#footnote">embed doc header constructs</a></div><div class="embed-link"><a class="embed-link-icon" href="/tests/fixtures/embed-doc-header-mkdn#footnote" data-href="/tests/fixtures/embed-doc-header-mkdn#footnote"><i class="link-icon"></i></a></div><div class="embed-content"><p>Body<sup><a href="#user-content-fn-1" id="user-content-fnref-1" data-footnote-ref aria-describedby="footnote-label">1</a></sup>.</p></div></article><section data-footnotes class="footnotes"><h2 class="sr-only" id="footnote-label">Footnotes</h2><ol><li id="user-content-fn-1"><p>note text <a href="#user-content-fnref-1" data-footnote-backref class="data-footnote-backref" aria-label="Back to content">↩</a></p></li></ol></section>';
       }
     });
