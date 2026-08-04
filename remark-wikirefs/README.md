@@ -83,18 +83,6 @@ Which in turn will generate the following `attrbox` node:
     },
   },
   "children": [{
-      "type": "attrbox-title",
-      "data": {
-        "hName": "span",
-        "hProperties": {
-          "className": ["attrbox-title"],
-        },
-      },
-      "children": [{
-        "type": "text",
-        "value": "attrtype",
-      }],
-    }, {
       "type": "attrbox-list",
       "data": { "hName": "dl" },
       "children": [
@@ -449,7 +437,6 @@ let remarkOpts = {
       doctype: 'doctype__',
       // attr
       attrbox: 'attrbox',
-      attrboxTitle: 'attrbox-title',
       // embed
       embedWrapper: 'embed-wrapper',
       embedTitle: 'embed-title',
@@ -538,10 +525,6 @@ Classname for invalid wikilinks. Default is `invalid-wikilink`.
 #### `cssNames.attrbox`
 
 Classname for the wikiattr attrbox. Default is `attrbox`.
-
-#### `cssNames.attrboxTitle`
-
-Classname for the wikiattr attrbox title. Default is `attrbox-title`.
 
 #### `links`
 

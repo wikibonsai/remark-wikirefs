@@ -222,7 +222,6 @@ let htmlOpts = {
       doctype: 'doctype__',
       // attr
       attrbox: 'attrbox',
-      attrboxTitle: 'attrbox-title',
       // embed
       embedWrapper: 'embed-wrapper',
       embedTitle: 'embed-title',

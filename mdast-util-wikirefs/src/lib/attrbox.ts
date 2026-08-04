@@ -8,7 +8,6 @@ import type {
 import type {
   AttrBoxNode,
   AttrBoxDataNode,
-  AttrBoxTitleNode,
   AttrBoxListNode,
   AttrKeyNode,
   AttrValNode,
@@ -94,7 +93,6 @@ export function initWikiAttrBox(tree: Uni.Node, opts?: Partial<WikiRefsOptions>)
 // hProperties are meant to build an element like this:
 // 
 // <aside class="attrbox">
-//  <span class="attrbox-title">Attributes</span>
 //    <dl>
 //      <dt>attrtype</dt>
 //        <dd><a class="attr wiki reftype__attrtype doctype__doctype" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a></dd>
@@ -115,7 +113,7 @@ export function buildWikiAttrBox(
   // init
   const attrbox: AttrBoxNode = {
     type: 'attrbox',
-    children: [] as (AttrBoxTitleNode | AttrBoxListNode)[],
+    children: [] as AttrBoxListNode[],
     data: {
       items: {} as AttrData,
       hName: 'aside',

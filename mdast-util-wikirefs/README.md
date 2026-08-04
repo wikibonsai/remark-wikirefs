@@ -97,18 +97,6 @@ Data nodes like this are then extracted after render, are merged, and a single a
     },
   },
   "children": [{
-      "type": "attrbox-title",
-      "data": {
-        "hName": "span",
-        "hProperties": {
-          "className": ["attrbox-title"],
-        },
-      },
-      "children": [{
-        "type": "text",
-        "value": "attrtype",
-      }],
-    }, {
       "type": "attrbox-list",
       "data": { "hName": "dl" },
       "children": [

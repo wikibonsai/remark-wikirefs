@@ -36,21 +36,12 @@ export interface AttrBoxDataNode extends Uni.Data {
 
 export interface AttrBoxNode extends Uni.Parent {
   type: 'attrbox';
-  children: (AttrBoxTitleNode | AttrBoxListNode)[];
+  children: AttrBoxListNode[];
   data: {
     items: AttrData;
     // rehype properties
     hName: 'aside';
     hProperties: any;
-  };
-}
-
-export interface AttrBoxTitleNode extends Uni.Parent {
-  type: 'attrbox-title';
-  children: any[], // text node: https://github.com/syntax-tree/mdast#text
-  data: {
-    hName: 'span';
-    hProperties: any | null;
   };
 }
 
