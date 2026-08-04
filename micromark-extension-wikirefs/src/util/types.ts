@@ -26,6 +26,7 @@ export interface OptCssNames {
   embedMedia: string;
   embedAudio: string;
   embedImage: string;
+  embedPDF: string;
   embedVideo: string;
 }
 

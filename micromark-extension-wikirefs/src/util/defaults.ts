@@ -172,7 +172,7 @@ export interface DefaultsWikiEmbeds {
     embedAudio: string;
     embedImage: string;
     embedVideo: string;
-    embedPdf: string;
+    embedPDF: string;
   };
   embeds: {
     enable: boolean;
@@ -198,7 +198,7 @@ export function defaultsWikiEmbeds(): DefaultsWikiEmbeds {
       embedAudio: 'embed-audio',
       embedImage: 'embed-image',
       embedVideo: 'embed-video',
-      embedPdf: 'embed-pdf',
+      embedPDF: 'embed-pdf',
     },
     embeds: {
       enable: true,

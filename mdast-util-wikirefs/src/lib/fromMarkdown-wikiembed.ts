@@ -155,7 +155,7 @@ export function fromMarkdownWikiEmbeds(opts?: Partial<WikiRefsOptions>): FromMar
           data: {
             hName: 'object',
             hProperties: {
-              className: [ fullOpts.cssNames.embedPdf ?? 'embed-pdf' ],
+              className: [ fullOpts.cssNames.embedPDF ?? 'embed-pdf' ],
               data: pdfData,
               type: 'application/pdf',
             },
