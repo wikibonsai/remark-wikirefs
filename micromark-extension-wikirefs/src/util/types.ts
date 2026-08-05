@@ -2,16 +2,16 @@
 
 export interface OptCssNames {
   // wiki
-  wiki: 'wiki',
-  invalid: 'invalid',
+  wiki: string;
+  invalid: string;
   // kinds
-  attr: 'attr',
-  link: 'link',
-  type: 'type',
-  embed: 'embed',
+  attr: string;
+  link: string;
+  type: string;
+  embed: string;
   // types
-  reftype: 'reftype__',
-  doctype: 'doctype__',
+  reftype: string;
+  doctype: string;
   // attr
   attrbox: string;
   attrItem: string;
