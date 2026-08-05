@@ -37,7 +37,7 @@
     "micromark-extension-wikirefs": "^0.0.8-mm",
     "micromark-util-types": "^1.0.2",
     "unist-util-select": "^5.0.0",
-    "wikirefs": "^0.0.11"
+    "wikirefs": "^0.0.12"
   },
   "devDependencies": {
     "@babel/core": "^7.19.3",
@@ -61,7 +61,7 @@
     "typescript": "4.7.4",
     "unified": "^10.1.2",
     "unist": "0.0.1",
-    "wikirefs-spec": "^0.0.6-spec"
+    "wikirefs-spec": "^0.0.8-spec"
   },
   "keywords": [
     "bidirectional link",

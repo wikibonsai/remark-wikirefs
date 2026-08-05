@@ -1155,18 +1155,6 @@
   resolved "https://registry.yarnpkg.com/@types/json-schema/-/json-schema-7.0.11.tgz#d421b6c527a3037f7c84433fd2c4229e016863d3"
   integrity sha512-wOuvG1SN4Us4rez+tylwwwCV1psiNVOkJeM3AUWUNWg/jDQY2+HE/444y5gc+jBmRqASOm2Oeh5c1axHobwRKQ==
 
-"@types/lodash-es@^4.17.6":
-  version "4.17.6"
-  resolved "https://registry.yarnpkg.com/@types/lodash-es/-/lodash-es-4.17.6.tgz#c2ed4c8320ffa6f11b43eb89e9eaeec65966a0a0"
-  integrity sha512-R+zTeVUKDdfoRxpAryaQNRKk3105Rrgx2CFRClIgRGaqDTdjsm8h6IYA8ir584W3ePzkZfst5xIgDwYrlh9HLg==
-  dependencies:
-    "@types/lodash" "*"
-
-"@types/lodash@*":
-  version "4.14.191"
-  resolved "https://registry.yarnpkg.com/@types/lodash/-/lodash-4.14.191.tgz#09511e7f7cba275acd8b419ddac8da9a6a79e2fa"
-  integrity sha512-BdZ5BCCvho3EIXw6wUCXHe7rS53AIDPLE+JzwgT+OsJk53oBfbSmZZ7CX4VaRoN78N+TJpFi9QPlfIVNmJYWxQ==
-
 "@types/mdast@^3.0.0", "@types/mdast@^3.0.3":
   version "3.0.10"
   resolved "https://registry.yarnpkg.com/@types/mdast/-/mdast-3.0.10.tgz#4724244a82a4598884cbbe9bcfd73dff927ee8af"
@@ -1745,6 +1733,11 @@ deep-is@^0.1.3:
   version "0.1.4"
   resolved "https://registry.yarnpkg.com/deep-is/-/deep-is-0.1.4.tgz#a6f2dce612fadd2ef1f519b73551f17e85199831"
   integrity sha512-oIPzksmTg4/MriiaYGO+okXDT7ztn/w3Eptv/+gSIdMdKsJo0u4CfYNFJPy+4SKMuCqGw2wxnA+URMg3t8a/bQ==
+
+defu@^6.1.7:
+  version "6.1.7"
+  resolved "https://registry.yarnpkg.com/defu/-/defu-6.1.7.tgz#72543567c8e9f97ff13ce402b6dbe09ac5ae4d23"
+  integrity sha512-7z22QmUWiQ/2d0KkdYmANbRUVABpZ9SNYyH5vx6PZ+nE5bcC0l7uFvEfHlyld/HcGBFTL536ClDt3DEcSlEJAQ==
 
 del-cli@^3.0.1:
   version "3.0.1"
@@ -2846,18 +2839,18 @@ mdast-util-to-string@^3.0.0, mdast-util-to-string@^3.1.0:
   dependencies:
     "@types/mdast" "^3.0.0"
 
-mdast-util-wikirefs@^0.0.7-md:
-  version "0.0.7-md"
-  resolved "https://registry.yarnpkg.com/mdast-util-wikirefs/-/mdast-util-wikirefs-0.0.7-md.tgz#8dcb6d88bed451a93246fe3516eedc865c4c3137"
-  integrity sha512-+XrXbqJpTWyV/8m5jL+ieyLEPfjoCWLoN9qx9o2a1DtFVFOgeWEjxQcM14C0T+RjmWj4CNAjT7+xzgL0OW6rHw==
+mdast-util-wikirefs@^0.0.9-md:
+  version "0.0.9-md"
+  resolved "https://registry.yarnpkg.com/mdast-util-wikirefs/-/mdast-util-wikirefs-0.0.9-md.tgz#c43d61ba36be7335ee08a73dc7eb2fb2a06b0b91"
+  integrity sha512-UbjMgv+LXPSzgc9dK5FXpAedV8DleJZZPKhcdvNdMLIp/bJk/I4EKwFr492tfGj1lV7zmTHJ8Bq6JYbGP0zmYg==
   dependencies:
     lodash-es "^4.17.21"
     mdast-util-from-markdown "^1.3.0"
     mdast-util-to-markdown "^1.5.0"
-    micromark-extension-wikirefs "^0.0.7-mm"
+    micromark-extension-wikirefs "^0.0.8-mm"
     micromark-util-types "^1.0.2"
     unist-util-select "^5.0.0"
-    wikirefs "^0.0.8"
+    wikirefs "^0.0.9"
 
 meow@^6.1.1:
   version "6.1.1"
@@ -2983,10 +2976,10 @@ micromark-extension-gfm@^2.0.0:
     micromark-util-combine-extensions "^1.0.0"
     micromark-util-types "^1.0.0"
 
-micromark-extension-wikirefs@^0.0.7-mm:
-  version "0.0.7-mm"
-  resolved "https://registry.yarnpkg.com/micromark-extension-wikirefs/-/micromark-extension-wikirefs-0.0.7-mm.tgz#e713145280d400f195f9fbc3c9139a4b978124ec"
-  integrity sha512-5K0dCIA1IQYqI6D4nvKfD+eAMc26tEe8qsjFQMs0KX4A7NDIe6QhYbk3ZSgkJLG328yvuXQ3YKHpJRXDPh5DZA==
+micromark-extension-wikirefs@^0.0.8-mm:
+  version "0.0.8-mm"
+  resolved "https://registry.yarnpkg.com/micromark-extension-wikirefs/-/micromark-extension-wikirefs-0.0.8-mm.tgz#8c9fb188298e85a65ff7cbf8b547aa245f92d0dd"
+  integrity sha512-0Frzarf/lmlrfX9cxOK4fcRWCtoMNz63iKWijYikiZ/4ALzi5VQQ/jOxQKKr4CHYJJPJ0MDeTyvmsdLiHtiKmg==
   dependencies:
     lodash-es "^4.17.21"
     micromark-factory-space "^1.0.0"
@@ -2996,7 +2989,7 @@ micromark-extension-wikirefs@^0.0.7-mm:
     micromark-util-symbol "^1.0.1"
     micromark-util-types "^1.0.2"
     uvu "^0.5.6"
-    wikirefs "^0.0.8"
+    wikirefs "^0.0.9"
 
 micromark-factory-destination@^1.0.0:
   version "1.0.0"
@@ -4051,7 +4044,7 @@ unist-util-visit-parents@^5.0.0, unist-util-visit-parents@^5.1.1:
     "@types/unist" "^2.0.0"
     unist-util-is "^5.0.0"
 
-unist-util-visit@^4.0.0:
+unist-util-visit@^4.0.0, unist-util-visit@^4.1.2:
   version "4.1.2"
   resolved "https://registry.yarnpkg.com/unist-util-visit/-/unist-util-visit-4.1.2.tgz#125a42d1eb876283715a3cb5cceaa531828c72e2"
   integrity sha512-MSd8OUGISqHdVvfY9TPhyK2VdUrPgxkUtWSuMHF6XAAFuL4LokseigBnZtPnJMu+FbynTkFNnFlyjxpVKujMRg==
@@ -4136,15 +4129,22 @@ which@^2.0.1:
   dependencies:
     isexe "^2.0.0"
 
-wikirefs-spec@^0.0.5-spec:
-  version "0.0.5-spec"
-  resolved "https://registry.yarnpkg.com/wikirefs-spec/-/wikirefs-spec-0.0.5-spec.tgz#6d291c9746440f88cc360d4771fa511c3270828e"
-  integrity sha512-POaCb18YFRfXEYLM5OkPogv1/T0/r/doGZHpVxyorWME11HBFxosXH/yUIT4Jm9Npdvubw+du1j7St46pWFDEA==
+wikirefs-spec@^0.0.8-spec:
+  version "0.0.8-spec"
+  resolved "https://registry.yarnpkg.com/wikirefs-spec/-/wikirefs-spec-0.0.8-spec.tgz#049a782a489fd8d9b16afa748b6c90a6a3279053"
+  integrity sha512-3fLrm0UF8s7R7Fz38ZVUx1yVx57HA/qcXFprW2D9VcSod7qvjGq4mdPiDG6nhBVhJqaESa39tB0k6YzD4ao6dA==
 
-wikirefs@^0.0.8:
-  version "0.0.8"
-  resolved "https://registry.yarnpkg.com/wikirefs/-/wikirefs-0.0.8.tgz#1b8738d13334390d346badbe0f0c6c938d29e93e"
-  integrity sha512-vGqW+klNCWBbrXa4oKXdJKvRf40VpBr6u49FVpHCO/KFfpCBfua9j/mn0PyuPT0KYbqrBKJzMCOqT2+eeq2v6A==
+wikirefs@^0.0.12:
+  version "0.0.12"
+  resolved "https://registry.yarnpkg.com/wikirefs/-/wikirefs-0.0.12.tgz#00d9cb918bb46c2f4b97f84b420812589bfd279a"
+  integrity sha512-duHXN5iw9w7ao2a1SyRMBExtI5Sh2UF8GfASJ6FzlqcBqm5kSY8Z740nvrTGiPav9OxUDCaFdYfAlxBjnCU78w==
+  dependencies:
+    escape-mkdn "^0.0.3"
+
+wikirefs@^0.0.9:
+  version "0.0.9"
+  resolved "https://registry.yarnpkg.com/wikirefs/-/wikirefs-0.0.9.tgz#0f3b1a06a9e6046c43a0cd252cad4ba5e64cff73"
+  integrity sha512-Bagba4LcoUn64jfL2eoErsactnRi2qD1a55dYlVdqgv+43JKGJVZLtc9/mgV2TRTRA1l9QtKn/cf/DTSGclXRg==
   dependencies:
     escape-mkdn "^0.0.3"
 

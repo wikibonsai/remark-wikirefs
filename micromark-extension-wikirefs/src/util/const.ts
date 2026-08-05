@@ -160,3 +160,48 @@ export const enum WikiRefToken {
   wikiEmbedLabelMarker     = 'wikiEmbedLabelMarker',
   wikiEmbedMarker         = 'wikiEmbedMarker',
 }
+
+// register wikirefs' custom token names with micromark's `TokenTypeMap` so the strict
+// `TokenType = keyof TokenTypeMap` accepts them at `effects.enter()`/`effects.exit()`
+// call sites and in html `Handles` objects. micromark extensions are expected to augment
+// this map; a string `const enum` member is assignable to its own literal type, so passing
+// `WikiRefToken.X` type-checks against these keys. (the four un-prefixed / renamed tokens
+// below are produced by the wikiattr post-tokenization rename in syntax-wikiattr.ts.)
+declare module 'micromark-util-types' {
+  interface TokenTypeMap {
+    // reftype / ref markers
+    wikiRefTypePrefixMarker: 'wikiRefTypePrefixMarker';
+    wikiRefTypeMarker: 'wikiRefTypeMarker';
+    wikiLeftMarker: 'wikiLeftMarker';
+    wikiRightMarker: 'wikiRightMarker';
+    // wikiattr
+    wikiAttr: 'wikiAttr';
+    wikiAttrTypeTxt: 'wikiAttrTypeTxt';
+    wikiAttrFileNameTxt: 'wikiAttrFileNameTxt';
+    wikiListCommaMarker: 'wikiListCommaMarker';
+    wikiListBulletMarker: 'wikiListBulletMarker';
+    listLineEnding: 'listLineEnding';
+    // wikiattr renamed tokens (post-tokenization; see syntax-wikiattr.ts)
+    attrBox: 'attrBox';
+    wikiAttrBox: 'wikiAttrBox';
+    wikiAttrKey: 'wikiAttrKey';
+    wikiAttrVal: 'wikiAttrVal';
+    // wikilink
+    wikiLink: 'wikiLink';
+    wikiLinkTypeTxt: 'wikiLinkTypeTxt';
+    wikiLinkFileNameTxt: 'wikiLinkFileNameTxt';
+    wikiLinkHeaderTxt: 'wikiLinkHeaderTxt';
+    wikiLinkLabelTxt: 'wikiLinkLabelTxt';
+    wikiLinkHeaderMarker: 'wikiLinkHeaderMarker';
+    wikiLinkLabelMarker: 'wikiLinkLabelMarker';
+    // wikiembed
+    wikiEmbed: 'wikiEmbed';
+    wikiEmbedText: 'wikiEmbedText';
+    wikiEmbedFileNameTxt: 'wikiEmbedFileNameTxt';
+    wikiEmbedHeaderTxt: 'wikiEmbedHeaderTxt';
+    wikiEmbedLabelTxt: 'wikiEmbedLabelTxt';
+    wikiEmbedHeaderMarker: 'wikiEmbedHeaderMarker';
+    wikiEmbedLabelMarker: 'wikiEmbedLabelMarker';
+    wikiEmbedMarker: 'wikiEmbedMarker';
+  }
+}

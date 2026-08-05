@@ -1,3 +1,4 @@
+import path from 'path';
 import { defu } from 'defu';
 import { ok as assert } from 'uvu/assert';
 import * as wikirefs from 'wikirefs';
@@ -9,15 +10,6 @@ import type { DefaultsWikiRefs, DefaultsWikiEmbeds }  from '../util/defaults';
 import { defaultsWikiRefs, defaultsWikiEmbeds } from '../util/defaults';
 
 
-// streaming (micromark -> html) renderer for wikiembeds.
-//
-// both outer tokens (`wikiEmbed` = standalone/block, `wikiEmbedText` = mid-text/inline)
-// render the SAME self-contained block markup via wikirefs.buildHTML (the ONE place the
-// css-class contract + note<article>/media<figure> shape live). the streaming compiler
-// cannot hoist a mid-text embed (no tree) so it emits the block INLINE, inside the host
-// paragraph's <p>...</p>. that specific divergence is expected of the streaming path and
-// is overridden in this package's OWN test suite; the mdast/remark tree path hoists it
-// correctly (see the remark tree-transformer + the design doc).
 export function htmlWikiEmbeds(opts: Partial<WikiRefsOptions>): HtmlExtension {
   const fullOpts: DefaultsWikiRefs & DefaultsWikiEmbeds = defu(opts, defaultsWikiEmbeds(), defaultsWikiRefs()) as DefaultsWikiRefs & DefaultsWikiEmbeds;
 
@@ -63,6 +55,51 @@ export function htmlWikiEmbeds(opts: Partial<WikiRefsOptions>): HtmlExtension {
     (current as any).label = label.length > 0 ? label : undefined;
   }
 
+  // an element like this should be built:
+
+  // note (markdown) embed -> block <article class="embed-wrapper">:
+  //
+  // <article class="embed-wrapper">
+  //   <div class="embed-title">
+  //     <a class="wiki embed doctype__doctype" href="/tests/fixtures/embed-doc" data-href="/tests/fixtures/embed-doc">
+  //       embedded document
+  //     </a>
+  //   </div>
+  //   <div class="embed-link">
+  //     <a class="embed-link-icon" href="/tests/fixtures/embed-doc" data-href="/tests/fixtures/embed-doc">
+  //       <i class="link-icon"></i>
+  //     </a>
+  //   </div>
+  //   <div class="embed-content">
+  //     <p>Here is some content.</p>
+  //   </div>
+  // </article>
+
+  // media embed (audio, image, video, pdf) -> block <figure class="embed-media">,
+  // with an optional `|label` -> <figcaption>:
+  //
+  // audio:
+  //   <figure class="embed-media" src="audio.mp3" alt="audio.mp3">
+  //     <audio class="embed-audio" controls type="audio/mp3" src="/tests/fixtures/audio.mp3"></audio>
+  //   </figure>
+  //
+  // image:
+  //   <figure class="embed-media" src="image.png" alt="image.png">
+  //     <img class="embed-image" src="/tests/fixtures/image.png" alt="image.png">
+  //   </figure>
+  //
+  // video:
+  //   <figure class="embed-media" src="video.mp4" alt="video.mp4">
+  //     <video class="embed-video" controls type="video/mp4" src="/tests/fixtures/video.mp4"></video>
+  //   </figure>
+  //
+  // pdf:
+  //   <figure class="embed-media" src="doc.pdf" alt="doc.pdf">
+  //     <object class="embed-pdf" data="/tests/fixtures/doc.pdf" type="application/pdf">
+  //       <a href="/tests/fixtures/doc.pdf">doc.pdf</a>
+  //     </object>
+  //   </figure>
+
   function exitWikiEmbed (this: CompileContext): void {
     const wikiEmbed: WikiEmbedData | undefined = (this.getData('WikiEmbedStack') as unknown as WikiEmbedData[]).pop();
     assert((wikiEmbed !== undefined), 'in exitWikiEmbed(): problem with \'WikiEmbedData\'');
@@ -71,46 +108,121 @@ export function htmlWikiEmbeds(opts: Partial<WikiRefsOptions>): HtmlExtension {
     assert((filename !== null), 'in exitWikiEmbed(): \'filename\' was null');
     const hText: string | undefined = wikiEmbed.header;
     const label: string | undefined = (wikiEmbed as any).label;
+    const filenameSlug: string = filename.trim().toLowerCase().replace(/ /g, '-');
+    const mediaExt: string = path.extname(filename).toLowerCase();
+    const mime: string = path.extname(filename).replace('.', '').toLowerCase();
     // resolvers
-    const htmlHref: string | undefined = fullOpts.resolveHtmlHref(filename);
-    const htmlText: string             = (fullOpts.resolveHtmlText(filename) !== undefined) ? fullOpts.resolveHtmlText(filename) : filename;
-    const doctype : string             = (fullOpts.resolveDocType && (fullOpts.resolveDocType(filename) !== undefined))          ? fullOpts.resolveDocType(filename)  : '';
-    // finish populating data
-    wikiEmbed.htmlHref = (htmlHref !== undefined && hText !== undefined && hText.length > 0)
-      ? htmlHref + '#' + wikirefs.slugify(hText)
-      : htmlHref;
-    wikiEmbed.doctype = doctype;
-    if (wikirefs.isMedia(filename)) {
-      wikiEmbed.media = wikirefs.CONST.MEDIA.AUD; // set below more precisely; not otherwise consumed here
-    } else {
-      wikiEmbed.media = wikirefs.CONST.MEDIA.MD;
+    let htmlHref: string | undefined = fullOpts.resolveHtmlHref(filename);
+    if (htmlHref !== undefined && hText !== undefined && hText.length > 0) {
+      htmlHref = htmlHref + '#' + wikirefs.slugify(hText);
     }
+    const htmlText: string = (fullOpts.resolveHtmlText(filename) !== undefined) ? fullOpts.resolveHtmlText(filename) : filename;
+    const doctype : string = (fullOpts.resolveDocType && (fullOpts.resolveDocType(filename) !== undefined))          ? fullOpts.resolveDocType(filename)  : '';
+    // finish populating data
+    wikiEmbed.htmlHref = htmlHref as string;
+    wikiEmbed.doctype = doctype;
 
     ////
-    // render — one canonical builder (note -> <article>; media -> <figure>).
+    // render
 
-    // note (markdown) embed: resolve the transcluded body (already-rendered html string).
-    let content: string | undefined;
-    if (!wikirefs.isMedia(filename)) {
+    ////
+    // media -> block <figure class="embed-media">
+    if (wikirefs.isMedia(filename)) {
+      const src: string = htmlHref ? ` src="${fullOpts.baseUrl + htmlHref}"` : '';
+      // open : figure
+      this.tag(`<figure class="${fullOpts.cssNames.embedMedia}" src="${filenameSlug}" alt="${filenameSlug}">`);
+      // inner : media element
+      // pdf
+      if (mediaExt === wikirefs.CONST.EXTS.PDF) {
+        wikiEmbed.media = wikirefs.CONST.MEDIA.PDF;
+        const data: string = htmlHref ? (fullOpts.baseUrl + htmlHref) : '';
+        this.tag(`<object class="${fullOpts.cssNames.embedPDF}" data="${data}" type="application/pdf">`);
+        this.tag(`<a href="${data}">`);
+        this.raw(filenameSlug);
+        this.tag('</a>');
+        this.tag('</object>');
+      // audio
+      } else if (wikirefs.CONST.EXTS.AUD.has(mediaExt)) {
+        wikiEmbed.media = wikirefs.CONST.MEDIA.AUD;
+        this.tag(`<audio class="${fullOpts.cssNames.embedAudio}" controls type="audio/${mime}"${src}></audio>`);
+      // image
+      } else if (wikirefs.CONST.EXTS.IMG.has(mediaExt)) {
+        wikiEmbed.media = wikirefs.CONST.MEDIA.IMG;
+        this.tag(`<img class="${fullOpts.cssNames.embedImage}"${src} alt="${filenameSlug}">`);
+      // video
+      } else if (wikirefs.CONST.EXTS.VID.has(mediaExt)) {
+        wikiEmbed.media = wikirefs.CONST.MEDIA.VID;
+        this.tag(`<video class="${fullOpts.cssNames.embedVideo}" controls type="video/${mime}"${src}></video>`);
+      } else {
+        // note: probably not reachable (guarded by 'wikirefs.isMedia()')
+        this.raw('media error');
+      }
+      // inner : optional caption (from `|label`)
+      if (label !== undefined && label.length > 0) {
+        this.tag('<figcaption>');
+        this.raw(label);
+        this.tag('</figcaption>');
+      }
+      // close : figure
+      this.tag('</figure>');
+    ////
+    // note (markdown) -> block <article class="embed-wrapper">
+    } else {
+      wikiEmbed.media = wikirefs.CONST.MEDIA.MD;
+      // open : wrapper
+      this.tag(`<article class="${fullOpts.cssNames.embedWrapper}">`);
+
+      // open : title
+      this.tag(`<div class="${fullOpts.cssNames.embedTitle}">`);
+      if (!htmlHref) {
+        this.tag(`<a class="${fullOpts.cssNames.wiki} ${fullOpts.cssNames.embed} ${fullOpts.cssNames.invalid}">`);
+      } else {
+        // build css string
+        const cssClassArray: string[] = [];
+        cssClassArray.push(fullOpts.cssNames.wiki);
+        cssClassArray.push(fullOpts.cssNames.embed);
+        // '<doctype>'
+        if (doctype.length > 0) {
+          const docTypeSlug: string = wikirefs.slugify(doctype);
+          cssClassArray.push(fullOpts.cssNames.doctype + docTypeSlug);
+        }
+        const css: string = cssClassArray.join(' ');
+        this.tag(`<a class="${css}" href="${fullOpts.baseUrl + htmlHref}" data-href="${fullOpts.baseUrl + htmlHref}">`);
+      }
+      // inner : title
+      this.raw(htmlText);
+      // close : title
+      this.tag('</a>');
+      this.tag('</div>');
+
+      // open : embed link
+      this.tag(`<div class="${fullOpts.cssNames.embedLink}">`);
+      if (!htmlHref) {
+        this.tag(`<a class="${fullOpts.cssNames.embedLinkIcon} ${fullOpts.cssNames.invalid}">`);
+      } else {
+        this.tag(`<a class="${fullOpts.cssNames.embedLinkIcon}" href="${fullOpts.baseUrl + htmlHref}" data-href="${fullOpts.baseUrl + htmlHref}">`);
+      }
+      // inner : embed link
+      this.tag(`<i class="${fullOpts.cssNames.linkIcon}"></i>`);
+      // close : embed link
+      this.tag('</a>');
+      this.tag('</div>');
+
+      // open : embed content
+      this.tag(`<div class="${fullOpts.cssNames.embedContent}">`);
+      // inner : embed content (already-rendered html string, or an error placeholder)
       const htmlContent: string | undefined = fullOpts.resolveEmbedContent?.(undefined, filename, hText);
-      content = (htmlContent !== undefined && htmlContent !== null)
-        ? htmlContent
-        : (fullOpts.embeds.errorContent + '\'' + filename + '\'');
-    }
+      if (!htmlContent) {
+        this.raw(fullOpts.embeds.errorContent + '\'' + filename + '\'');
+      } else {
+        this.raw(htmlContent);
+      }
+      // close : embed content
+      this.tag('</div>');
 
-    const built: string = wikirefs.buildHTML(filename, htmlHref, {
-      kind: 'embed',
-      title: htmlText,
-      header: hText,
-      doctype: (doctype && doctype.length > 0) ? doctype : undefined,
-      caption: label,
-      baseUrl: fullOpts.baseUrl,
-      content: content,
-      cssNames: fullOpts.cssNames as any,
-    });
-    // buildHTML returns a self-contained block ending in a single '\n'; emit as raw
-    // (the css contract is fully owned by buildHTML — do not re-escape it here).
-    this.raw(built);
+      // close : wrapper
+      this.tag('</article>');
+    }
   }
 
   // util

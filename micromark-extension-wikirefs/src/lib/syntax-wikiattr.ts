@@ -92,7 +92,7 @@ export function syntaxWikiAttrs(opts?: Partial<WikiRefsOptions>): Extension {
     while (++index < events.length) {
       // convert wikiattr token types to caml-friendly token types
       if (events[index][1].type.indexOf(WikiRefToken.wikiAttr) === 0) {
-        switch (events[index][1].type) {
+        switch (events[index][1].type as string) {
         case WikiRefToken.wikiAttr:
           if (events[index][0] === 'enter') {
             if (useCaml) {
