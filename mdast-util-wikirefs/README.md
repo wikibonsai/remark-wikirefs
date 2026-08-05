@@ -171,7 +171,7 @@ The corresponding `wikilink` node for...
       "filename": "fname",
       "doctype": "",
       "label": "",
-      "linktype": "reftype__linktype",
+      "linktype": "",
       "htmlHref": "/fname-url",
       "htmlText": "title",
     },
@@ -181,6 +181,28 @@ The corresponding `wikilink` node for...
       "dataHref": "/fname-url",
       "href": "/fname-url",
     },
+  }
+}
+```
+
+#todo -- or in some succinct way, explain how the item data corresponds to the different parts of the wikilink...
+
+Typed wikilinks, fill in the 'linktype' `data.item` value:
+
+```markdown
+:linktype::[[fname]]
+```
+
+```json
+{
+  "type": "wikilink",
+  // ...
+  "data": {
+    "item": {
+      // ...
+      "linktype": "reftype__linktype",
+    },
+    // ...
   }
 }
 ```
