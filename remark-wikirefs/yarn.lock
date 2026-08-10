@@ -4136,6 +4136,13 @@ wikirefs@^0.0.12:
   dependencies:
     escape-mkdn "^0.0.3"
 
+wikirefs@^0.0.13:
+  version "0.0.13"
+  resolved "https://registry.yarnpkg.com/wikirefs/-/wikirefs-0.0.13.tgz#89bd27030d5ac818ba2f9813619309ab96d937d5"
+  integrity sha512-OVq/kDD8yvX8xqWyjix0bpTMlJs12dglJ/K2aJ60o7YMo8+cCBvjzy5zRXEpY9uG5WFj2Jd24OiHmRfzvexgXA==
+  dependencies:
+    escape-mkdn "^0.0.3"
+
 word-wrap@^1.2.3:
   version "1.2.3"
   resolved "https://registry.yarnpkg.com/word-wrap/-/word-wrap-1.2.3.tgz#610636f6b1f703891bd34771ccb17fb93b47079c"

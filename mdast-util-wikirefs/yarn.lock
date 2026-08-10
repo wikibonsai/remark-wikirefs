@@ -2867,10 +2867,10 @@ micromark-util-symbol@^1.0.1:
   resolved "https://registry.yarnpkg.com/micromark-util-symbol/-/micromark-util-symbol-1.1.0.tgz#813cd17837bdb912d069a12ebe3a44b6f7063142"
   integrity sha512-uEjpEYY6KMs1g7QfJ2eX1SQEV+ZT4rUD3UcF6l57acZvLNK7PBZL+ty82Z1qhK1/yXIY4bdx04FKMgR0g4IAag==
 
-micromark-util-types@^1.0.0, micromark-util-types@^1.0.1, micromark-util-types@^1.0.2:
-  version "1.0.2"
-  resolved "https://registry.yarnpkg.com/micromark-util-types/-/micromark-util-types-1.0.2.tgz#f4220fdb319205812f99c40f8c87a9be83eded20"
-  integrity sha512-DCfg/T8fcrhrRKTPjRrw/5LLvdGV7BHySf/1LOZx7TzWZdYRjogNtyNq885z3nNallwr3QUKARjqvHqX1/7t+w==
+micromark-util-types@^1.0.0, micromark-util-types@^1.0.1, micromark-util-types@^1.0.2, micromark-util-types@^1.1.0:
+  version "1.1.0"
+  resolved "https://registry.yarnpkg.com/micromark-util-types/-/micromark-util-types-1.1.0.tgz#e6676a8cae0bb86a2171c498167971886cb7e283"
+  integrity sha512-ukRBgie8TIAcacscVHSiddHjO4k/q3pnedmzMQ4iwDcK0FtFCohKOlFbaOL/mPgfnPsL3C1ZyxJa4sbWrBl3jg==
 
 micromark@^3.0.0, micromark@^3.1.0:
   version "3.1.0"
@@ -3735,6 +3735,13 @@ wikirefs@^0.0.12:
   version "0.0.12"
   resolved "https://registry.yarnpkg.com/wikirefs/-/wikirefs-0.0.12.tgz#00d9cb918bb46c2f4b97f84b420812589bfd279a"
   integrity sha512-duHXN5iw9w7ao2a1SyRMBExtI5Sh2UF8GfASJ6FzlqcBqm5kSY8Z740nvrTGiPav9OxUDCaFdYfAlxBjnCU78w==
+  dependencies:
+    escape-mkdn "^0.0.3"
+
+wikirefs@^0.0.13:
+  version "0.0.13"
+  resolved "https://registry.yarnpkg.com/wikirefs/-/wikirefs-0.0.13.tgz#89bd27030d5ac818ba2f9813619309ab96d937d5"
+  integrity sha512-OVq/kDD8yvX8xqWyjix0bpTMlJs12dglJ/K2aJ60o7YMo8+cCBvjzy5zRXEpY9uG5WFj2Jd24OiHmRfzvexgXA==
   dependencies:
     escape-mkdn "^0.0.3"
 

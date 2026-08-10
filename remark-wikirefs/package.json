@@ -35,7 +35,7 @@
     "mdast-util-wikirefs": "^0.0.10-md",
     "micromark-extension-wikirefs": "^0.0.9-mm",
     "unist-util-visit": "^4.1.2",
-    "wikirefs": "^0.0.12"
+    "wikirefs": "^0.0.13"
   },
   "devDependencies": {
     "@babel/core": "^7.19.3",
