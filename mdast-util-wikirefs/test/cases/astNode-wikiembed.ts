@@ -16,7 +16,7 @@ export const embedMarkDownNodeSingle: WikiEmbedNode = {
       doctype: '',
       filename: 'embed-doc',
       header: undefined,
-      media: 'markdown',
+      // no 'media': note-embed (markdown is not a media kind)
       htmlHref: '/tests/fixtures/embed-doc',
     },
     midText: false,
@@ -120,7 +120,7 @@ export const embedInvalidMarkDownNodeSingle: WikiEmbedNode = {
       doctype: '',
       filename: 'invalid.abc',
       header: undefined,
-      media: 'markdown', // markdown is the catch-all
+      // no 'media': unsupported extensions fall back to the note-embed rendering
       htmlHref: '/tests/fixtures/invalid.abc',
     },
     midText: false,
@@ -304,7 +304,7 @@ export const embedMarkDownNodeSingleWithHeader: WikiEmbedNode = {
       doctype: '',
       filename: 'embed-doc-w-header',
       header: 'header-text',
-      media: 'markdown',
+      // no 'media': note-embed (markdown is not a media kind)
       htmlHref: '/tests/fixtures/embed-doc-w-header#header-text',
     },
     midText: false,

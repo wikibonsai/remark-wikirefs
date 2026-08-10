@@ -244,7 +244,7 @@ export function fromMarkdownWikiEmbeds(opts?: Partial<WikiRefsOptions>): FromMar
     ////
     // markdown -> the wikiembed node IS the <article class="embed-wrapper">
     } else {
-      wikiEmbed.data.item.media = wikirefs.CONST.MEDIA.MD;
+      // note-embed: 'item.media' stays unset (markdown is not a media kind)
       wikiEmbed.data.hName = 'article';
       wikiEmbed.data.hProperties = {
         className: [ fullOpts.cssNames.embedWrapper ],

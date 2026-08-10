@@ -168,7 +168,7 @@ export function htmlWikiEmbeds(opts: Partial<WikiRefsOptions>): HtmlExtension {
     ////
     // note (markdown) -> block <article class="embed-wrapper">
     } else {
-      wikiEmbed.media = wikirefs.CONST.MEDIA.MD;
+      // note-embed: 'media' stays unset (markdown is not a media kind)
       // open : wrapper
       this.tag(`<article class="${fullOpts.cssNames.embedWrapper}">`);
 

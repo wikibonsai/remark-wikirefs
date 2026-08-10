@@ -109,7 +109,7 @@ export type WikiEmbedData = {
   doctype: string;
   filename: string;
   header: string | undefined;
-  media: string;
+  media?: string;   // absent = note-embed (markdown is not a media kind)
   htmlHref: string;
 }
 
