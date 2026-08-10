@@ -112,3 +112,15 @@ export type WikiEmbedData = {
   media: string;
   htmlHref: string;
 }
+
+// micromark-util-types >=1.1 narrowed 'getData'/'setData' to 'keyof CompileData',
+// so the compile-data keys this extension stashes must be declared via module
+// augmentation (the standard micromark-extension pattern).
+declare module 'micromark-util-types' {
+  interface CompileData {
+    attrStack?: AttrData[];
+    curKey?: string;
+    WikiLinkStack?: WikiLinkData[];
+    WikiEmbedStack?: WikiEmbedData[];
+  }
+}
