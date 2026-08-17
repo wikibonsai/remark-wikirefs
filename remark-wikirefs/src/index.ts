@@ -25,11 +25,12 @@ import { remarkV13Warning } from './warn';
 
 
 // enrich hand-off (caml-wikiref-handoff): remark-caml renders wiki attr values as plain
-// string spans — <span class="attr string <keyslug>">[[target]]</span> (className
-// [attr, string, keyslug], text [[target]]; the literal [[...]] is the only wiki signal,
-// since caml-mkdn resolves any bare [[x]] as wiki, never string). remark-wikirefs owns
-// resolution, so upgrade each to an <a>: valid -> href + reftype (from keyslug), zombie
-// -> invalid + [[brackets]]. Resolution lives on wikirefs ONLY.
+// string spans — <span class="attr string">[[target]]</span> (className [attr, string],
+// text [[target]]; the literal [[...]] is the only wiki signal, since caml-mkdn resolves
+// any bare [[x]] as wiki, never string). remark-wikirefs owns resolution, so upgrade each
+// to an <a>: valid -> href (+ doctype), zombie -> invalid + [[brackets]]. NO reftype__ on
+// the anchor: in the joint case caml owns the attrbox and the key's class rides the <dt>
+// (key__). Resolution lives on wikirefs ONLY.
 function slugify(s: string): string {
   return s.trim().toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '');
 }
@@ -38,7 +39,6 @@ function resolveWikiAttrMarkers(tree: Uni.Parent, opts?: Partial<WikiRefsOptions
   const cssNames: any = (opts as any)?.cssNames || {};
   const attr: string = cssNames.attr || 'attr';
   const wiki: string = cssNames.wiki || 'wiki';
-  const reftype: string = cssNames.reftype || 'reftype__';
   const baseUrl: string = (opts as any)?.baseUrl || '';
   visit(tree as any, (node: any) => {
     const hp: any = node?.data?.hProperties;
@@ -49,7 +49,6 @@ function resolveWikiAttrMarkers(tree: Uni.Parent, opts?: Partial<WikiRefsOptions
       ? /^\[\[(.+)\]\]$/.exec(textNode.value) : null;
     if (!m) { return; }
     const target: string = m[1];
-    const keyslug: string = hp.className.find((c: string) => c !== attr && c !== 'string') || 'attrtype-error';
     node.data.hName = 'a';
     const href: string | undefined = (opts as any)?.resolveHtmlHref ? (opts as any).resolveHtmlHref(target) : undefined;
     if (href === undefined) {
@@ -59,7 +58,7 @@ function resolveWikiAttrMarkers(tree: Uni.Parent, opts?: Partial<WikiRefsOptions
     }
     const text: string = ((opts as any)?.resolveHtmlText && (opts as any).resolveHtmlText(target)) || target;
     const doctype: string = (opts as any)?.resolveDocType ? ((opts as any).resolveDocType(target) || '') : '';
-    const className: string[] = [ attr, wiki, reftype + keyslug ];
+    const className: string[] = [ attr, wiki ];
     if (doctype) { className.push((cssNames.doctype || 'doctype__') + slugify(doctype)); }
     hp.className = className;
     hp.href = baseUrl + href;

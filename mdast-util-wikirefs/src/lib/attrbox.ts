@@ -158,13 +158,20 @@ export function addWikiAttrKey(
   fullOpts: DefaultsWikiRefs & DefaultsWikiAttrs,
 ): void {
   const attrType: string | undefined = attrtype ? attrtype : undefined;
+  // the attrtype's class rides the dt (dt = relation color, dd > a = target
+  // color, mirroring the graph) -- see wikirefs-spec
   const keyNode: AttrKeyNode = {
     type: 'attr-key',
     children: [{
       type: 'text',
       value: attrType ? attrType : 'attrtype error',
     }],
-    data: { hName: 'dt', },
+    data: {
+      hName: 'dt',
+      hProperties: attrType
+        ? { className: [fullOpts.cssNames.reftype + wikirefs.slugify(attrType)] }
+        : undefined,
+    },
   };
   // add to parent (attr-group div or attrbox-list)
   parent.children.push(keyNode);
@@ -201,11 +208,11 @@ export function buildWikiAttrNode(
       },
     } as WikiAttrNode;
   }
-  // valid
+  // valid — NO reftype__ on the anchor: the attrtype's class lives on the <dt>
+  // (see addWikiAttrKey); attr anchors carry structure + doctype only
   const className: string[] = [
     cssNames.attr,
     cssNames.wiki,
-    attrtype ? cssNames.reftype + slug(attrtype) : cssNames.reftype + 'attrtype-error',
   ];
   if (doctype && doctype.length > 0) {
     className.push(cssNames.doctype + slug(doctype));

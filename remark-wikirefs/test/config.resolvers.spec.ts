@@ -37,14 +37,14 @@ describe('config; resolvers', () => {
       reason: 'appends the doctype css class',
       opts: { resolveDocType: (f: string): string | undefined => f.startsWith('zombie') ? undefined : 'note' },
       mkdn: ':attrtype::[[fname-a]]\n',
-      html: '<aside class="attrbox"><dl><div class="attr-item"><dt>attrtype</dt><dd><a class="attr wiki reftype__attrtype doctype__note" href="/fname-a" data-href="/fname-a">fname a</a></dd></div></dl></aside>',
+      html: '<aside class="attrbox"><dl><div class="attr-item"><dt class="reftype__attrtype">attrtype</dt><dd><a class="attr wiki doctype__note" href="/fname-a" data-href="/fname-a">fname a</a></dd></div></dl></aside>',
     },
     {
       descr: 'resolveDocType; none',
       reason: 'no doctype class at all without a resolver',
       opts: {},
       mkdn: ':attrtype::[[fname-a]]\n',
-      html: '<aside class="attrbox"><dl><div class="attr-item"><dt>attrtype</dt><dd><a class="attr wiki reftype__attrtype" href="/fname-a" data-href="/fname-a">fname a</a></dd></div></dl></aside>',
+      html: '<aside class="attrbox"><dl><div class="attr-item"><dt class="reftype__attrtype">attrtype</dt><dd><a class="attr wiki" href="/fname-a" data-href="/fname-a">fname a</a></dd></div></dl></aside>',
     },
     {
       descr: 'resolveEmbedContent',

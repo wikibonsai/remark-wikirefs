@@ -35,7 +35,7 @@ export const attrboxNodeSingle: AttrBoxNode = {
           children: [
             {
               type: 'attr-key',
-              data: { hName: 'dt' },
+              data: { hName: 'dt', hProperties: { className: ['reftype__attrtype'] } },
               children: [{
                 type: 'text',
                 value: 'attrtype',
@@ -54,7 +54,7 @@ export const attrboxNodeSingle: AttrBoxNode = {
                   data: {
                     hName: 'a',
                     hProperties: {
-                      className: ['attr', 'wiki', 'reftype__attrtype'],
+                      className: ['attr', 'wiki'],
                       dataHref: '/tests/fixtures/fname-a',
                       href: '/tests/fixtures/fname-a',
                     },
@@ -116,7 +116,7 @@ export const attrboxNodeList: AttrBoxNode = {
           children: [
             {
               type: 'attr-key',
-              data: { hName: 'dt' },
+              data: { hName: 'dt', hProperties: { className: ['reftype__attrtype'] } },
               children: [{
                 type: 'text',
                 value: 'attrtype',
@@ -135,7 +135,7 @@ export const attrboxNodeList: AttrBoxNode = {
                   data: {
                     hName: 'a',
                     hProperties: {
-                      className: ['attr', 'wiki', 'reftype__attrtype'],
+                      className: ['attr', 'wiki'],
                       dataHref: '/tests/fixtures/fname-a',
                       href: '/tests/fixtures/fname-a',
                     },
@@ -152,7 +152,7 @@ export const attrboxNodeList: AttrBoxNode = {
                   data: {
                     hName: 'a',
                     hProperties: {
-                      className: ['attr', 'wiki', 'reftype__attrtype'],
+                      className: ['attr', 'wiki'],
                       dataHref: '/tests/fixtures/fname-b',
                       href: '/tests/fixtures/fname-b',
                     },
@@ -173,7 +173,7 @@ export const attrboxNodeList: AttrBoxNode = {
                   data: {
                     hName: 'a',
                     hProperties: {
-                      className: ['attr', 'wiki', 'reftype__attrtype'],
+                      className: ['attr', 'wiki'],
                       dataHref: '/tests/fixtures/fname-c',
                       href: '/tests/fixtures/fname-c',
                     },
@@ -241,7 +241,7 @@ export const attrboxNodeMerged: AttrBoxNode = {
           children: [
             {
               type: 'attr-key',
-              data: { hName: 'dt' },
+              data: { hName: 'dt', hProperties: { className: ['reftype__attrtype-1'] } },
               children: [{
                 type: 'text',
                 value: 'attrtype-1',
@@ -260,7 +260,7 @@ export const attrboxNodeMerged: AttrBoxNode = {
                   data: {
                     hName: 'a',
                     hProperties: {
-                      className: ['attr', 'wiki', 'reftype__attrtype-1'],
+                      className: ['attr', 'wiki'],
                       dataHref: '/tests/fixtures/fname-a',
                       href: '/tests/fixtures/fname-a',
                     },
@@ -277,7 +277,7 @@ export const attrboxNodeMerged: AttrBoxNode = {
                   data: {
                     hName: 'a',
                     hProperties: {
-                      className: ['attr', 'wiki', 'reftype__attrtype-1'],
+                      className: ['attr', 'wiki'],
                       dataHref: '/tests/fixtures/fname-b',
                       href: '/tests/fixtures/fname-b',
                     },
@@ -297,7 +297,7 @@ export const attrboxNodeMerged: AttrBoxNode = {
           children: [
             {
               type: 'attr-key',
-              data: { hName: 'dt' },
+              data: { hName: 'dt', hProperties: { className: ['reftype__attrtype-2'] } },
               children: [{
                 type: 'text',
                 value: 'attrtype-2',
@@ -312,7 +312,7 @@ export const attrboxNodeMerged: AttrBoxNode = {
                   data: {
                     hName: 'a',
                     hProperties: {
-                      className: ['attr', 'wiki', 'reftype__attrtype-2'],
+                      className: ['attr', 'wiki'],
                       dataHref: '/tests/fixtures/fname-c',
                       href: '/tests/fixtures/fname-c',
                     },

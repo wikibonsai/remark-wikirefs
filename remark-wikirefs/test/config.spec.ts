@@ -104,8 +104,8 @@ describe('configs', () => {
         html: '<aside class="attrbox">\n'
             + '<dl>\n'
             + '<div class="attr-item">\n'
-            + '<dt>attrtype</dt>\n'
-            + '<dd><a class="attr wiki reftype__attrtype doctype__doctype" href="/fname-a" data-href="/fname-a">fname a</a></dd>\n'
+            + '<dt class="reftype__attrtype">attrtype</dt>\n'
+            + '<dd><a class="attr wiki doctype__doctype" href="/fname-a" data-href="/fname-a">fname a</a></dd>\n'
             + '</div>\n'
             + '</dl>\n'
             + '</aside>\n',
@@ -117,8 +117,8 @@ describe('configs', () => {
         html: '<aside class="attrbox">\n'
             + '<dl>\n'
             + '<div class="attr-item">\n'
-            + '<dt>attrtype</dt>\n'
-            + '<dd><a class="attr wiki reftype__attrtype doctype__doctype" href="/fname-a" data-href="/fname-a">fname a</a></dd>\n'
+            + '<dt class="reftype__attrtype">attrtype</dt>\n'
+            + '<dd><a class="attr wiki doctype__doctype" href="/fname-a" data-href="/fname-a">fname a</a></dd>\n'
             + '</div>\n'
             + '</dl>\n'
             + '</aside>\n',

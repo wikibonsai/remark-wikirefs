@@ -22,7 +22,7 @@ describe('config; construct toggling', () => {
       reason: 'renders the attr line as an attrbox aside',
       opts: attrsOnly,
       mkdn: ':attrtype::[[fname-a]]\n',
-      html: '<aside class="attrbox"><dl><div class="attr-item"><dt>attrtype</dt><dd><a class="attr wiki reftype__attrtype" href="/fname-a" data-href="/fname-a">fname a</a></dd></div></dl></aside>',
+      html: '<aside class="attrbox"><dl><div class="attr-item"><dt class="reftype__attrtype">attrtype</dt><dd><a class="attr wiki" href="/fname-a" data-href="/fname-a">fname a</a></dd></div></dl></aside>',
     },
     {
       descr: 'wikilink; typed',
