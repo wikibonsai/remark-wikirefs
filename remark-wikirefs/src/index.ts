@@ -2,6 +2,8 @@ import type * as Uni from 'unist';
 import type { Processor, Transformer } from 'unified';
 import { visit } from 'unist-util-visit';
 import type { AttrBoxNode } from 'mdast-util-wikirefs';
+
+import { WIKI } from './const';
 import {
   syntaxWikiRefs,
   syntaxWikiAttrs,
@@ -93,7 +95,7 @@ function unravelWikiEmbeds(tree: Uni.Parent): void {
     }
     if (!node || node.type !== 'paragraph' || !Array.isArray(node.children)) { continue; }
     const kids: any[] = node.children;
-    const hasMidText: boolean = kids.some((c: any) => c && c.type === 'wikiembed' && c.data && c.data.midText);
+    const hasMidText: boolean = kids.some((c: any) => c && c.type === WIKI.EMBED && c.data && c.data.midText);
     if (!hasMidText) { continue; }
     // split the paragraph's inline children at each embed
     const replacement: any[] = [];
@@ -118,7 +120,7 @@ function unravelWikiEmbeds(tree: Uni.Parent): void {
       run = [];
     };
     for (const c of kids) {
-      if (c && c.type === 'wikiembed' && c.data && c.data.midText) {
+      if (c && c.type === WIKI.EMBED && c.data && c.data.midText) {
         flushRun();
         // the hoisted embed is now a block sibling
         c.data.midText = false;

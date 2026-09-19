@@ -14,6 +14,7 @@ import type {
 import { defaultsWikiRefs, defaultsWikiEmbeds } from 'micromark-extension-wikirefs';
 
 import type { WikiEmbedNode } from '../util/types';
+import { WIKI, MEDIA } from '../util/const';
 
 
 export function fromMarkdownWikiEmbeds(opts?: Partial<WikiRefsOptions>): FromMarkdownExtension {
@@ -64,7 +65,7 @@ export function fromMarkdownWikiEmbeds(opts?: Partial<WikiRefsOptions>): FromMar
 
   function enter (this: CompileContext, token: Token, midText: boolean): void {
     const startWikiEmbedNode: WikiEmbedNode = {
-      type: 'wikiembed',
+      type: WIKI.EMBED,
       children: [],
       data: {
         item: {
@@ -148,7 +149,7 @@ export function fromMarkdownWikiEmbeds(opts?: Partial<WikiRefsOptions>): FromMar
       };
       // pdf
       if (mediaExt === wikirefs.CONST.EXTS.PDF) {
-        wikiEmbed.data.item.media = (wikirefs.CONST.MEDIA as any).PDF ?? 'pdf';
+        wikiEmbed.data.item.media = MEDIA.PDF;
         const pdfData: string = htmlHref ? fullOpts.baseUrl + htmlHref : '';
         wikiEmbed.children.push({
           type: 'embed-media-pdf',
@@ -171,7 +172,7 @@ export function fromMarkdownWikiEmbeds(opts?: Partial<WikiRefsOptions>): FromMar
         });
       // audio
       } else if (wikirefs.CONST.EXTS.AUD.has(mediaExt)) {
-        wikiEmbed.data.item.media = wikirefs.CONST.MEDIA.AUD;
+        wikiEmbed.data.item.media = MEDIA.AUDIO;
         wikiEmbed.children.push({
           type: 'embed-media-audio',
           data: {
@@ -186,7 +187,7 @@ export function fromMarkdownWikiEmbeds(opts?: Partial<WikiRefsOptions>): FromMar
         });
       // image
       } else if (wikirefs.CONST.EXTS.IMG.has(mediaExt)) {
-        wikiEmbed.data.item.media = wikirefs.CONST.MEDIA.IMG;
+        wikiEmbed.data.item.media = MEDIA.IMAGE;
         wikiEmbed.children.push({
           type: 'embed-media-image',
           data: {
@@ -200,7 +201,7 @@ export function fromMarkdownWikiEmbeds(opts?: Partial<WikiRefsOptions>): FromMar
         });
       // video
       } else if (wikirefs.CONST.EXTS.VID.has(mediaExt)) {
-        wikiEmbed.data.item.media = wikirefs.CONST.MEDIA.VID;
+        wikiEmbed.data.item.media = MEDIA.VIDEO;
         wikiEmbed.children.push({
           type: 'embed-media-video',
           data: {

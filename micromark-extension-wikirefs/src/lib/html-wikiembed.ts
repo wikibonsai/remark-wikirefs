@@ -8,6 +8,7 @@ import type { Token } from 'micromark/dev/lib/initialize/document';
 import type { WikiEmbedData, WikiRefsOptions } from '../util/types';
 import type { DefaultsWikiRefs, DefaultsWikiEmbeds }  from '../util/defaults';
 import { defaultsWikiRefs, defaultsWikiEmbeds } from '../util/defaults';
+import { MEDIA } from '../util/const';
 
 
 export function htmlWikiEmbeds(opts: Partial<WikiRefsOptions>): HtmlExtension {
@@ -134,7 +135,7 @@ export function htmlWikiEmbeds(opts: Partial<WikiRefsOptions>): HtmlExtension {
       // inner : media element
       // pdf
       if (mediaExt === wikirefs.CONST.EXTS.PDF) {
-        wikiEmbed.media = wikirefs.CONST.MEDIA.PDF;
+        wikiEmbed.media = MEDIA.PDF;
         const data: string = htmlHref ? (fullOpts.baseUrl + htmlHref) : '';
         this.tag(`<object class="${fullOpts.cssNames.embedPDF}" data="${data}" type="application/pdf">`);
         this.tag(`<a href="${data}">`);
@@ -143,15 +144,15 @@ export function htmlWikiEmbeds(opts: Partial<WikiRefsOptions>): HtmlExtension {
         this.tag('</object>');
       // audio
       } else if (wikirefs.CONST.EXTS.AUD.has(mediaExt)) {
-        wikiEmbed.media = wikirefs.CONST.MEDIA.AUD;
+        wikiEmbed.media = MEDIA.AUDIO;
         this.tag(`<audio class="${fullOpts.cssNames.embedAudio}" controls type="audio/${mime}"${src}></audio>`);
       // image
       } else if (wikirefs.CONST.EXTS.IMG.has(mediaExt)) {
-        wikiEmbed.media = wikirefs.CONST.MEDIA.IMG;
+        wikiEmbed.media = MEDIA.IMAGE;
         this.tag(`<img class="${fullOpts.cssNames.embedImage}"${src} alt="${filenameSlug}">`);
       // video
       } else if (wikirefs.CONST.EXTS.VID.has(mediaExt)) {
-        wikiEmbed.media = wikirefs.CONST.MEDIA.VID;
+        wikiEmbed.media = MEDIA.VIDEO;
         this.tag(`<video class="${fullOpts.cssNames.embedVideo}" controls type="video/${mime}"${src}></video>`);
       } else {
         // note: probably not reachable (guarded by 'wikirefs.isMedia()')

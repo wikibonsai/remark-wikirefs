@@ -14,6 +14,7 @@ import * as wikirefs from 'wikirefs';
 import type { WikiRefsOptions } from 'micromark-extension-wikirefs';
 
 import type { WikiLinkNode } from '../util/types';
+import { WIKI } from '../util/const';
 
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -35,7 +36,7 @@ export function toMarkdownWikiLinks (opts?: Partial<WikiRefsOptions>): ToMarkdow
       // that the handler will be passed nodes of a specific type
 
       // note: name should match 'Node.type'
-      wikilink: handler as Handle,
+      [WIKI.LINK]: handler as Handle,
     } as Partial<Handlers>,
   };
 
@@ -44,7 +45,7 @@ export function toMarkdownWikiLinks (opts?: Partial<WikiRefsOptions>): ToMarkdow
     _: Uni.Parent | null | undefined,
     context: Context,
   ): string {
-    const exit = context.enter('wikilink' as ConstructName);
+    const exit = context.enter(WIKI.LINK as ConstructName);
     // init vars
     /* eslint-disable indent */
     const nodeFileName: string = safe(

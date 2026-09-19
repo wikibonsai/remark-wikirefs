@@ -3,6 +3,24 @@ import type { Code } from 'micromark-util-types';
 import { codes } from 'micromark-util-symbol/codes';
 
 
+// micromark-extension-wikirefs' OWN vocab consts (micromark construct names + embed media
+// kinds). Kept local so this package needs no runtime dep on kernel-contract —
+// test/kernel-conform (kernel-contract = devDep only) asserts these align with the kernel spec.
+
+export const WIKI = {
+  ATTR  : 'wikiattr',
+  LINK  : 'wikilink',
+  EMBED : 'wikiembed',
+} as const;
+
+export const MEDIA = {
+  PDF   : 'pdf',
+  AUDIO : 'audio',
+  IMAGE : 'image',
+  VIDEO : 'video',
+} as const;
+
+
 // modelled from: https://github.com/micromark/micromark/blob/main/packages/micromark-util-symbol/codes.js
 export const refTypeUsableCharCodes: Record<string, Code> = {
   space: 32,

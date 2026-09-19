@@ -12,7 +12,7 @@ import {
 import * as wikirefs from 'wikirefs';
 
 import type { OptLink, WikiRefsOptions } from '../util/types';
-import { WikiRefToken } from '../util/const';
+import { WIKI, WikiRefToken } from '../util/const';
 
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -31,11 +31,11 @@ export function syntaxWikiLinks(opts?: Partial<WikiRefsOptions>): Extension {
     return {
       text: {
         [codes.colon]: {
-          name: 'wikilink',
+          name: WIKI.LINK,
           tokenize: tokenizeWikiLinks as Tokenizer,
         },
         [codes.leftSquareBracket]: {
-          name: 'wikilink',
+          name: WIKI.LINK,
           tokenize: tokenizeWikiLinks as Tokenizer,
         },
       } as ConstructRecord,
@@ -45,17 +45,17 @@ export function syntaxWikiLinks(opts?: Partial<WikiRefsOptions>): Extension {
     return {
       text: {
         [codes.colon]: {
-          name: 'wikilink',
+          name: WIKI.LINK,
           tokenize: tokenizeWikiLinks as Tokenizer,
         },
         [codes.leftSquareBracket]: {
-          name: 'wikilink',
+          name: WIKI.LINK,
           tokenize: tokenizeWikiLinks as Tokenizer,
         },
         // todo: any way to make this a formal partialized tokenizer?
         // skip over exclamation mark and render [[wikilink]]
         [codes.exclamationMark]: {
-          name: 'wikilink',
+          name: WIKI.LINK,
           tokenize: tokenizeWikiLinks as Tokenizer,
         },
       } as ConstructRecord,

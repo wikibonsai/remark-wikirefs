@@ -20,6 +20,8 @@ import * as Uni from 'unist';
 import { selectAll } from 'unist-util-select';
 import { defaultsWikiRefs, defaultsWikiAttrs } from 'micromark-extension-wikirefs';
 
+import { WIKI } from '../util/const';
+
 
 export function initWikiAttrBox(tree: Uni.Node, opts?: Partial<WikiRefsOptions>): AttrBoxNode | undefined {
   // options
@@ -195,7 +197,7 @@ export function buildWikiAttrNode(
   // invalid — no href, keep the [[brackets]]
   if (!htmlHref) {
     return {
-      type: 'wikiattr',
+      type: WIKI.ATTR,
       children: [{
         type: 'text',
         value: wikirefs.CONST.MARKER.OPEN + filename + wikirefs.CONST.MARKER.CLOSE,
@@ -218,7 +220,7 @@ export function buildWikiAttrNode(
     className.push(cssNames.doctype + slug(doctype));
   }
   return {
-    type: 'wikiattr',
+    type: WIKI.ATTR,
     children: [{
       type: 'text',
       value: htmlText ? htmlText : filename,

@@ -13,6 +13,7 @@ import { defaultsWikiRefs, defaultsWikiLinks } from 'micromark-extension-wikiref
 import { Node } from 'mdast-util-from-markdown/lib';
 
 import type { WikiLinkNode } from '../util/types';
+import { WIKI } from '../util/const';
 
 
 export function fromMarkdownWikiLinks(opts?: Partial<WikiRefsOptions>): FromMarkdownExtension {
@@ -40,7 +41,7 @@ export function fromMarkdownWikiLinks(opts?: Partial<WikiRefsOptions>): FromMark
 
   function enterWikiLink (this: CompileContext, token: Token): void {
     const startWikiLinkNode: WikiLinkNode = {
-      type: 'wikilink',
+      type: WIKI.LINK,
       children: [],
       data: {
         item: {

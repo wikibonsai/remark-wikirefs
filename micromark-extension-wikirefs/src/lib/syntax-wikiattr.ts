@@ -16,6 +16,7 @@ import { factorySpace } from 'micromark-factory-space';
 import {
   markdownBullet,
   refTypeUsableCharCodes,
+  WIKI,
   WikiRefToken,
 } from '../util/const';
 
@@ -46,7 +47,7 @@ export function syntaxWikiAttrs(opts?: Partial<WikiRefsOptions>): Extension {
 
   const document: ConstructRecord = {} as ConstructRecord;
   const construct = {
-    name: 'wikiattr',
+    name: WIKI.ATTR,
     tokenize: tokenizeWikiAttrsOpen as Tokenizer,
     continuation: { tokenize: tokenizeWikiAttrsContinuation as Tokenizer },
     exit: exitWikiAttr,

@@ -14,6 +14,7 @@ import * as wikirefs from 'wikirefs';
 import type { WikiRefsOptions } from 'micromark-extension-wikirefs';
 
 import type { WikiEmbedNode } from '../util/types';
+import { WIKI } from '../util/const';
 
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -35,7 +36,7 @@ export function toMarkdownWikiEmbeds (opts?: Partial<WikiRefsOptions>): ToMarkdo
       // that the handler will be passed nodes of a specific type
 
       // note: name should match 'Node.type'
-      wikiembed: handler as Handle,
+      [WIKI.EMBED]: handler as Handle,
     } as Partial<Handlers>,
   };
 

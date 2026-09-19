@@ -10,7 +10,7 @@ import {
 import * as wikirefs from 'wikirefs';
 
 import type { WikiRefsOptions } from '../util/types';
-import { WikiRefToken } from '../util/const';
+import { WIKI, WikiRefToken } from '../util/const';
 
 
 // wikiembed has TWO micromark constructs (see design--wikirefs-container-port):
@@ -32,7 +32,7 @@ import { WikiRefToken } from '../util/const';
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export function syntaxWikiEmbeds(opts?: Partial<WikiRefsOptions>): Extension {
   const standalone = {
-    name: 'wikiembed',
+    name: WIKI.EMBED,
     // block/container: open the outer token in `tokenize`, but leave the container
     // (`wikiEmbed`) to be CLOSED by the `exit` hook — the document tokenizer requires
     // an `exit` and closes open containers through it (mirrors caml's `exitCaml`).
