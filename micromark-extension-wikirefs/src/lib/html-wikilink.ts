@@ -124,7 +124,10 @@ export function htmlWikiLinks(opts: Partial<WikiRefsOptions>): HtmlExtension {
       }
       const css: string | null = cssClassArray.join(' ');
       if (css === null) { console.warn('\'css\' is null'); }
-      htmlOpen = `<a class="${css}" href="${fullOpts.baseUrl + htmlHref}" data-href="${fullOpts.baseUrl + htmlHref}">`;
+      // note-derived href is escapeHTML()'d (canonical 5-char escape from wikirefs;
+      // mirrors buildHTML's safeHref) — slug()'d class tokens are already safe
+      const safeHref: string = wikirefs.escapeHTML(fullOpts.baseUrl + htmlHref);
+      htmlOpen = `<a class="${css}" href="${safeHref}" data-href="${safeHref}">`;
     }
     // invalid
     if (htmlHref === undefined) {
@@ -156,7 +159,9 @@ export function htmlWikiLinks(opts: Partial<WikiRefsOptions>): HtmlExtension {
     const htmlClose: string = '</a>';
 
     this.tag(htmlOpen);
-    this.raw(htmlText);
+    // note-derived display text (label/title/filename — or the reconstructed raw
+    // wikitext in the invalid branch) is escapeHTML()'d at this render boundary
+    this.raw(wikirefs.escapeHTML(htmlText));
     this.tag(htmlClose);
   }
 

@@ -27,6 +27,22 @@ import { remarkWikiRefs } from '../dist/index.js';
 let mockOpts: Partial<WikiRefsOptions>;
 let i: number = 0;
 
+// entity-form equivalence:
+// rehype-stringify (stringify-entities) escapes with hex character references
+// (&#x26;) and only escapes what html REQUIRES (`>` stays literal), where the
+// spec pins the named/decimal forms of wikirefs' escapeHTML (&amp; &lt; &gt;
+// &quot; &#39;). remark's escaping is CORRECT -- only the entity FORM differs --
+// so normalize BOTH sides to one canonical form before asserting. a targeted
+// equivalent-forms mapping (not a decode/re-encode), so nothing else changes.
+function normalizeEntityForm(html: string): string {
+  return html
+    .replace(/&#x26;/gi, '&amp;')
+    .replace(/&#x3C;/gi, '&lt;')
+    .replace(/&#x3E;|&gt;/gi, '>')   // `>` needs no escape in html text: unify on the literal
+    .replace(/&#x22;/gi, '&quot;')
+    .replace(/&#x27;/gi, '&#39;');
+}
+
 function runMkdnToMdast(contextMsg: string, tests: TestCaseMdast[]): void {
   context(contextMsg, () => {
     for(const test of tests) {
@@ -139,15 +155,20 @@ function runMkdnToHtml(contextMsg: string, tests: WikiRefTestCase[]): void {
                                                   return mdastContent;
                                                 },
                                               }))
-                                              .use(remarkRehype)
+                                              // allowDangerousHtml on remark-rehype ONLY (not on the stringifier):
+                                              // raw html nodes then REACH rehype-stringify, which -- without its own
+                                              // allowDangerousHtml -- serializes them as escaped text. that is the
+                                              // spec's pinned escaped-passthrough form; the default instead DROPS
+                                              // raw html entirely (the `<b>` would vanish from malformed/unclosed rows).
+                                              .use(remarkRehype, { allowDangerousHtml: true })
                                               .use(rehypeStringify);
         /* eslint-enable indent */
         // go
         const actlHtml: string = String(processor.processSync(mkdn));
         // assert
         assert.strictEqual(
-          actlHtml.replace(/\n/g, '').replace(/<div>\s*<\/div>/g, ''),
-          expdHtml.replace(/\n/g, ''),
+          normalizeEntityForm(actlHtml.replace(/\n/g, '').replace(/<div>\s*<\/div>/g, '')),
+          normalizeEntityForm(expdHtml.replace(/\n/g, '')),
         );
       });
     }
@@ -279,15 +300,20 @@ function runMkdnToHtmlVFile(contextMsg: string, tests: WikiRefTestCase[]): void 
                                                   return mdastContent;
                                                 },
                                               }))
-                                              .use(remarkRehype)
+                                              // allowDangerousHtml on remark-rehype ONLY (not on the stringifier):
+                                              // raw html nodes then REACH rehype-stringify, which -- without its own
+                                              // allowDangerousHtml -- serializes them as escaped text. that is the
+                                              // spec's pinned escaped-passthrough form; the default instead DROPS
+                                              // raw html entirely (the `<b>` would vanish from malformed/unclosed rows).
+                                              .use(remarkRehype, { allowDangerousHtml: true })
                                               .use(rehypeStringify);
         /* eslint-enable indent */
         // go
         const actlHtml: string = String(processor.processSync(input));
         // assert
         assert.strictEqual(
-          actlHtml.replace(/\n/g, '').replace(/<div>\s*<\/div>/g, ''),
-          expdHtml.replace(/\n/g, ''),
+          normalizeEntityForm(actlHtml.replace(/\n/g, '').replace(/<div>\s*<\/div>/g, '')),
+          normalizeEntityForm(expdHtml.replace(/\n/g, '')),
         );
       });
     }
@@ -297,12 +323,7 @@ function runMkdnToHtmlVFile(contextMsg: string, tests: WikiRefTestCase[]): void 
 describe('remark-wikirefs', () => {
 
   before(() => {
-    // special case for ampersand handling
     wikiRefCases.forEach((testcase: WikiRefTestCase) => {
-      if (testcase.descr.includes('rm non-alpha-numeric')) {
-        // ...convert '&' -> '&#x26;<'
-        testcase.html = testcase.html.replace(/&/g, '&#x26;');
-      }
       // for gfm footnote cases...
       // note: these do not match micromark
       // - does not include =""
@@ -384,39 +405,19 @@ describe('remark-wikirefs', () => {
 
   describe('render from content string', () => {
 
-    // todo: fix failing tests
-    // runMkdnToHtml('mkdn -> html', wikiRefCases);
-    runMkdnToHtml('mkdn -> html', wikiRefCases.filter((testcase: WikiRefTestCase) => {
-      const failingTests: any = [
-        'wikiattr; unprefixed; malformed; list; mkdn-separated; items not [[bracketed]]',
-        'wikiattr; prefixed; malformed; list; mkdn-separated; items not [[bracketed]]',
-        'wikiattr; mixed; wikirefs + caml; wiki multi single, caml mkdn list',
-        'wikiattr; mixed; wikirefs + caml; wiki mkdn list, caml mkdn list',
-      ];
-      const skipFailing: boolean = !failingTests.some((descr: string) => descr === testcase.descr);
-      return skipFailing;
-    }));
+    // full spec set: the old known-fail filter ('mkdn-separated list' / 'mixed caml' descrs)
+    // matched rows that no longer exist in wikirefs-spec -- everything runs.
+    runMkdnToHtml('mkdn -> html', wikiRefCases);
     it.skip('mkdn -> html; precision newlines');
-    it.skip('mkdn -> html');
 
   });
 
   describe('render from vfile', () => {
 
-    // todo: fix failing tests
-    // runMkdnToHtmlVFile('vfile mkdn -> html', wikiRefCases);
-    runMkdnToHtmlVFile('vfile mkdn -> html', wikiRefCases.filter((testcase: WikiRefTestCase) => {
-      const failingTests: any = [
-        'wikiattr; unprefixed; malformed; list; mkdn-separated; items not [[bracketed]]',
-        'wikiattr; prefixed; malformed; list; mkdn-separated; items not [[bracketed]]',
-        'wikiattr; mixed; wikirefs + caml; wiki multi single, caml mkdn list',
-        'wikiattr; mixed; wikirefs + caml; wiki mkdn list, caml mkdn list',
-      ];
-      const skipFailing: boolean = !failingTests.some((descr: string) => descr === testcase.descr);
-      return skipFailing;
-    }));
+    // full spec set: the old known-fail filter ('mkdn-separated list' / 'mixed caml' descrs)
+    // matched rows that no longer exist in wikirefs-spec -- everything runs.
+    runMkdnToHtmlVFile('vfile mkdn -> html', wikiRefCases);
     it.skip('vfile mkdn -> html; precision newlines');
-    it.skip('vfile mkdn -> html');
 
   });
 

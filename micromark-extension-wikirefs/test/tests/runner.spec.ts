@@ -24,7 +24,11 @@ function run(contextMsg: string, tests: WikiRefTestCase[]): void {
         // note: wrap micromark context for markdown wikiembeds to work
         function micromarkWrapper(content: string): string {
           return micromark(content, {
-            allowDangerousHtml: true,
+            // canonical-escape ruling: note-derived text must render escaped — this
+            // includes html-significant chars in non-tokenized (e.g. unclosed) wikitext,
+            // which flow through micromark's own html constructs, so dangerous html
+            // stays OFF (embed content is unaffected: this.raw() bypasses encoding)
+            allowDangerousHtml: false,
             extensions: [gfm(), syntaxWikiRefs()],
             htmlExtensions: [gfmHtml(), htmlWikiRefs({
               ...mockOpts,

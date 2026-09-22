@@ -109,7 +109,10 @@ export function htmlWikiEmbeds(opts: Partial<WikiRefsOptions>): HtmlExtension {
     assert((filename !== null), 'in exitWikiEmbed(): \'filename\' was null');
     const hText: string | undefined = wikiEmbed.header;
     const label: string | undefined = (wikiEmbed as any).label;
-    const filenameSlug: string = filename.trim().toLowerCase().replace(/ /g, '-');
+    // escapeHTML()'d at derivation (canonical 5-char escape from wikirefs; mirrors
+    // buildHTML's escaped mediaSlug): the slug keeps html-significant chars, and it
+    // lands in both attribute (src/alt) and text (pdf fallback <a>) positions
+    const filenameSlug: string = wikirefs.escapeHTML(filename.trim().toLowerCase().replace(/ /g, '-'));
     const mediaExt: string = path.extname(filename).toLowerCase();
     const mime: string = path.extname(filename).replace('.', '').toLowerCase();
     // resolvers
@@ -129,14 +132,16 @@ export function htmlWikiEmbeds(opts: Partial<WikiRefsOptions>): HtmlExtension {
     ////
     // media -> block <figure class="embed-media">
     if (wikirefs.isMedia(filename)) {
-      const src: string = htmlHref ? ` src="${fullOpts.baseUrl + htmlHref}"` : '';
+      // note-derived href is escapeHTML()'d for attribute positions (src/data/href)
+      const safeHref: string = htmlHref ? wikirefs.escapeHTML(fullOpts.baseUrl + htmlHref) : '';
+      const src: string = htmlHref ? ` src="${safeHref}"` : '';
       // open : figure
       this.tag(`<figure class="${fullOpts.cssNames.embedMedia}" src="${filenameSlug}" alt="${filenameSlug}">`);
       // inner : media element
       // pdf
       if (mediaExt === wikirefs.CONST.EXTS.PDF) {
         wikiEmbed.media = MEDIA.PDF;
-        const data: string = htmlHref ? (fullOpts.baseUrl + htmlHref) : '';
+        const data: string = safeHref;
         this.tag(`<object class="${fullOpts.cssNames.embedPDF}" data="${data}" type="application/pdf">`);
         this.tag(`<a href="${data}">`);
         this.raw(filenameSlug);
@@ -161,7 +166,8 @@ export function htmlWikiEmbeds(opts: Partial<WikiRefsOptions>): HtmlExtension {
       // inner : optional caption (from `|label`)
       if (label !== undefined && label.length > 0) {
         this.tag('<figcaption>');
-        this.raw(label);
+        // note-derived caption text is escapeHTML()'d (mirrors buildHTML's caption)
+        this.raw(wikirefs.escapeHTML(label));
         this.tag('</figcaption>');
       }
       // close : figure
@@ -188,10 +194,12 @@ export function htmlWikiEmbeds(opts: Partial<WikiRefsOptions>): HtmlExtension {
           cssClassArray.push(fullOpts.cssNames.doctype + docTypeSlug);
         }
         const css: string = cssClassArray.join(' ');
-        this.tag(`<a class="${css}" href="${fullOpts.baseUrl + htmlHref}" data-href="${fullOpts.baseUrl + htmlHref}">`);
+        // note-derived href is escapeHTML()'d (canonical 5-char escape from wikirefs)
+        const safeHref: string = wikirefs.escapeHTML(fullOpts.baseUrl + htmlHref);
+        this.tag(`<a class="${css}" href="${safeHref}" data-href="${safeHref}">`);
       }
-      // inner : title
-      this.raw(htmlText);
+      // inner : title (note-derived display text, escapeHTML()'d)
+      this.raw(wikirefs.escapeHTML(htmlText));
       // close : title
       this.tag('</a>');
       this.tag('</div>');
@@ -201,7 +209,8 @@ export function htmlWikiEmbeds(opts: Partial<WikiRefsOptions>): HtmlExtension {
       if (!htmlHref) {
         this.tag(`<a class="${fullOpts.cssNames.embedLinkIcon} ${fullOpts.cssNames.invalid}">`);
       } else {
-        this.tag(`<a class="${fullOpts.cssNames.embedLinkIcon}" href="${fullOpts.baseUrl + htmlHref}" data-href="${fullOpts.baseUrl + htmlHref}">`);
+        const safeHref: string = wikirefs.escapeHTML(fullOpts.baseUrl + htmlHref);
+        this.tag(`<a class="${fullOpts.cssNames.embedLinkIcon}" href="${safeHref}" data-href="${safeHref}">`);
       }
       // inner : embed link
       this.tag(`<i class="${fullOpts.cssNames.linkIcon}"></i>`);
@@ -214,8 +223,10 @@ export function htmlWikiEmbeds(opts: Partial<WikiRefsOptions>): HtmlExtension {
       // inner : embed content (already-rendered html string, or an error placeholder)
       const htmlContent: string | undefined = fullOpts.resolveEmbedContent?.(undefined, filename, hText);
       if (!htmlContent) {
-        this.raw(fullOpts.embeds.errorContent + '\'' + filename + '\'');
+        // errorContent is consumer config (intentional); the note-derived filename is escaped
+        this.raw(fullOpts.embeds.errorContent + '\'' + wikirefs.escapeHTML(filename) + '\'');
       } else {
+        // resolver-delegated content is intentional, already-rendered HTML — stays raw
         this.raw(htmlContent);
       }
       // close : embed content
