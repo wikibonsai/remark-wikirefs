@@ -12,6 +12,7 @@ import remarkGfm from 'remark-gfm';
 
 import type { WikiRefsOptions } from 'micromark-extension-wikirefs';
 
+import { getHeaderSection } from '@wikibonsai/twine-utils';
 import * as wikirefs from 'wikirefs';
 import type { TestFileData, WikiRefTestCase } from 'wikirefs-spec';
 import { fileDataMap } from 'wikirefs-spec';
@@ -56,7 +57,7 @@ function runMkdnToHtml(contextMsg: string, tests: WikiRefTestCase[]): void {
                                                   const fakeFile: TestFileData | undefined = fileDataMap.find((fileData: TestFileData) => fileData.filename === filename);
                                                   const content: string | undefined = fakeFile ? fakeFile.content : undefined;
                                                   const toUse: string | undefined = (hText != null && hText !== '')
-                                                    ? (content !== undefined ? wikirefs.getHeaderSection(content, hText) : undefined)
+                                                    ? (content !== undefined ? getHeaderSection(content, hText) : undefined)
                                                     : content;
                                                   let mdastContent: any;
                                                   cycleStack.push(filename);

@@ -5,6 +5,7 @@ import type { TestCaseMdast } from './types.js';
 
 import assert from 'node:assert/strict';
 import { defu } from 'defu';
+import { getHeaderSection } from '@wikibonsai/twine-utils';
 import * as wikirefs from 'wikirefs';
 import { wikiRefCases, fileDataMap, makeMockOptsForRenderOnly } from 'wikirefs-spec';
 import type * as Uni from 'unist';
@@ -30,7 +31,7 @@ let i: number = 0;
 // entity-form equivalence:
 // rehype-stringify (stringify-entities) escapes with hex character references
 // (&#x26;) and only escapes what html REQUIRES (`>` stays literal), where the
-// spec pins the named/decimal forms of wikirefs' escapeHTML (&amp; &lt; &gt;
+// spec pins the named/decimal forms of twine-utils' escapeHTML (&amp; &lt; &gt;
 // &quot; &#39;). remark's escaping is CORRECT -- only the entity FORM differs --
 // so normalize BOTH sides to one canonical form before asserting. a targeted
 // equivalent-forms mapping (not a decode/re-encode), so nothing else changes.
@@ -75,7 +76,7 @@ function runMkdnToMdast(contextMsg: string, tests: TestCaseMdast[]): void {
                                                   const fakeFile: TestFileData | undefined = fileDataMap.find((fileData: TestFileData) => fileData.filename === filename);
                                                   const content: string | undefined = fakeFile ? fakeFile.content : undefined;
                                                   const toUse: string | undefined = (hText != null && hText !== '')
-                                                    ? (content !== undefined ? wikirefs.getHeaderSection(content, hText) : undefined)
+                                                    ? (content !== undefined ? getHeaderSection(content, hText) : undefined)
                                                     : content;
                                                   let mdastContent: any;
                                                   if (toUse === undefined) {
@@ -140,7 +141,7 @@ function runMkdnToHtml(contextMsg: string, tests: WikiRefTestCase[]): void {
                                                   const fakeFile: TestFileData | undefined = fileDataMap.find((fileData: TestFileData) => fileData.filename === filename);
                                                   const content: string | undefined = fakeFile ? fakeFile.content : undefined;
                                                   const toUse: string | undefined = (hText != null && hText !== '')
-                                                    ? (content !== undefined ? wikirefs.getHeaderSection(content, hText) : undefined)
+                                                    ? (content !== undefined ? getHeaderSection(content, hText) : undefined)
                                                     : content;
                                                   let mdastContent: any;
                                                   if (toUse === undefined) {
@@ -285,7 +286,7 @@ function runMkdnToHtmlVFile(contextMsg: string, tests: WikiRefTestCase[]): void 
                                                   const fakeFile: TestFileData | undefined = fileDataMap.find((fileData: TestFileData) => fileData.filename === filename);
                                                   const content: string | undefined = fakeFile ? fakeFile.content : undefined;
                                                   const toUse: string | undefined = (hText != null && hText !== '')
-                                                    ? (content !== undefined ? wikirefs.getHeaderSection(content, hText) : undefined)
+                                                    ? (content !== undefined ? getHeaderSection(content, hText) : undefined)
                                                     : content;
                                                   let mdastContent: any;
                                                   if (toUse === undefined) {

@@ -24,6 +24,7 @@ import {
 } from 'mdast-util-wikirefs';
 
 import { remarkV13Warning } from './warn';
+import { slugify } from '@wikibonsai/twine-utils';
 
 
 // enrich hand-off (caml-wikiref-handoff): remark-caml renders wiki attr values as plain
@@ -33,10 +34,6 @@ import { remarkV13Warning } from './warn';
 // to an <a>: valid -> href (+ doctype), zombie -> invalid + [[brackets]]. NO reftype__ on
 // the anchor: in the joint case caml owns the attrbox and the key's class rides the <dt>
 // (key__). Resolution lives on wikirefs ONLY.
-function slugify(s: string): string {
-  return s.trim().toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '');
-}
-
 function resolveWikiAttrMarkers(tree: Uni.Parent, opts?: Partial<WikiRefsOptions>): void {
   const cssNames: any = (opts as any)?.cssNames || {};
   const attr: string = cssNames.attr || 'attr';

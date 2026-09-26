@@ -2,6 +2,7 @@ import type { TestFileData, WikiRefTestCase } from 'wikirefs-spec';
 import type { WikiRefsOptions } from '../../src/util/types';
 
 import assert from 'node:assert/strict';
+import { getHeaderSection } from '@wikibonsai/twine-utils';
 import * as wikirefs from 'wikirefs';
 import { fileDataMap, wikiLinkCases, wikiEmbedCases, makeMockOptsForRenderOnly } from 'wikirefs-spec';
 import { micromark } from 'micromark';
@@ -56,7 +57,7 @@ function run(contextMsg: string, tests: WikiRefTestCase[]): void {
                   renderedContent = '';
                 } else {
                   const toRender = (hText !== undefined && hText.length > 0)
-                    ? wikirefs.getHeaderSection(content, hText)
+                    ? getHeaderSection(content, hText)
                     : content;
                   renderedContent = toRender !== undefined ? micromarkWrapper(toRender) : undefined;
                 }

@@ -1,5 +1,6 @@
 import path from 'path';
 import { defu } from 'defu';
+import { slugify } from '@wikibonsai/twine-utils';
 import * as wikirefs from 'wikirefs';
 import type { CompileContext, Extension as FromMarkdownExtension } from 'mdast-util-from-markdown';
 import { Node } from 'mdast-util-from-markdown/lib';
@@ -127,7 +128,7 @@ export function fromMarkdownWikiEmbeds(opts?: Partial<WikiRefsOptions>): FromMar
     // resolvers
     const baseHref: string | undefined = fullOpts.resolveHtmlHref(filename);
     const htmlHref: string | undefined = (baseHref && header != null && header !== '')
-      ? baseHref + '#' + wikirefs.slugify(header)
+      ? baseHref + '#' + slugify(header)
       : baseHref;
     const htmlText: string | undefined = fullOpts.resolveHtmlText(filename) ? fullOpts.resolveHtmlText(filename) : filename;
     const doctype : string | undefined = fullOpts.resolveDocType            ? fullOpts.resolveDocType(filename)  : '';
@@ -287,7 +288,7 @@ export function fromMarkdownWikiEmbeds(opts?: Partial<WikiRefsOptions>): FromMar
       } else {
         // '<doctype>'
         if ((doctype !== null) && (doctype !== undefined) && (doctype.length !== 0)) {
-          const docTypeSlug: string = wikirefs.slugify(doctype);
+          const docTypeSlug: string = slugify(doctype);
           cssClassArray.push(fullOpts.cssNames.doctype + docTypeSlug);
         }
         // handle href if it exists

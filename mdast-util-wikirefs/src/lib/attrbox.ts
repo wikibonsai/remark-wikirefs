@@ -15,6 +15,7 @@ import type {
 } from '../util/types';
 
 import { defu } from 'defu';
+import { slugify } from '@wikibonsai/twine-utils';
 import * as wikirefs from 'wikirefs';
 import * as Uni from 'unist';
 import { selectAll } from 'unist-util-select';
@@ -171,7 +172,7 @@ export function addWikiAttrKey(
     data: {
       hName: 'dt',
       hProperties: attrType
-        ? { className: [fullOpts.cssNames.reftype + wikirefs.slugify(attrType)] }
+        ? { className: [fullOpts.cssNames.reftype + slugify(attrType)] }
         : undefined,
     },
   };
@@ -193,7 +194,7 @@ export function buildWikiAttrNode(
   baseUrl: string,
   cssNames: { attr: string; wiki: string; invalid: string; reftype: string; doctype: string },
 ): WikiAttrNode {
-  const slug = (s: string): string => wikirefs.slugify(s);
+  const slug = (s: string): string => slugify(s);
   // invalid — no href, keep the [[brackets]]
   if (!htmlHref) {
     return {

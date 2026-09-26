@@ -12,6 +12,7 @@ import type { TestCaseMdast, TestCaseMdastBuilder } from './types.js';
 
 import assert from 'node:assert/strict';
 import { defu } from 'defu';
+import { getHeaderSection } from '@wikibonsai/twine-utils';
 import * as wikirefs from 'wikirefs';
 import { fileDataMap, makeMockOptsForRenderOnly } from 'wikirefs-spec';
 import type * as Uni from 'unist';
@@ -62,7 +63,7 @@ function runFromMarkdown(contextMsg: string, tests: TestCaseMdast[]): void {
               const fakeFile: TestFileData | undefined = fileDataMap.find((fileData: TestFileData) => fileData.filename === fname);
               const content: string | undefined = fakeFile ? fakeFile.content : undefined;
               const toUse: string | undefined = (hText != null && hText !== '')
-                ? (content !== undefined ? wikirefs.getHeaderSection(content, hText) : undefined)
+                ? (content !== undefined ? getHeaderSection(content, hText) : undefined)
                 : content;
               // markdown-only
               if (!wikirefs.isMedia(fname)) {

@@ -31,6 +31,7 @@
     "dev:fix-links": "yarn link micromark-extension-wikirefs"
   },
   "dependencies": {
+    "@wikibonsai/twine-utils": "^0.0.0",
     "defu": "^6.1.7",
     "mdast-util-from-markdown": "^1.3.0",
     "mdast-util-to-markdown": "^1.5.0",

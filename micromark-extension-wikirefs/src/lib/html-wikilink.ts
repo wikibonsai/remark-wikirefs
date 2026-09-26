@@ -1,5 +1,6 @@
 import { defu } from 'defu';
 import { ok as assert } from 'uvu/assert';
+import { escapeHTML, slugify } from '@wikibonsai/twine-utils';
 import * as wikirefs from 'wikirefs';
 import type { CompileContext, HtmlExtension } from 'micromark-util-types';
 import type { Token } from 'micromark/dev/lib/initialize/document';
@@ -81,7 +82,7 @@ export function htmlWikiLinks(opts: Partial<WikiRefsOptions>): HtmlExtension {
     // resolvers
     let htmlHref: string | undefined = fullOpts.resolveHtmlHref(filename);
     if (htmlHref !== undefined && header !== undefined && header.length > 0) {
-      htmlHref = htmlHref + '#' + wikirefs.slugify(header);
+      htmlHref = htmlHref + '#' + slugify(header);
     }
     let   htmlText: string             = (fullOpts.resolveHtmlText(filename) !== undefined) ? fullOpts.resolveHtmlText(filename) : filename;
     const doctype : string             = (fullOpts.resolveDocType && (fullOpts.resolveDocType(filename) !== undefined))          ? fullOpts.resolveDocType(filename)  : '';
@@ -113,20 +114,20 @@ export function htmlWikiLinks(opts: Partial<WikiRefsOptions>): HtmlExtension {
             cssClassArray.push(typeCssClass);
           }
           // linktype
-          const linkTypeSlug: string = wikirefs.slugify(linktype);
+          const linkTypeSlug: string = slugify(linktype);
           cssClassArray.push(fullOpts.cssNames.reftype + linkTypeSlug);
         }
         // doctype
         if (doctype.length > 0) {
-          const docTypeSlug: string | undefined = wikirefs.slugify(doctype);
+          const docTypeSlug: string | undefined = slugify(doctype);
           cssClassArray.push(fullOpts.cssNames.doctype + docTypeSlug);
         }
       }
       const css: string | null = cssClassArray.join(' ');
       if (css === null) { console.warn('\'css\' is null'); }
-      // note-derived href is escapeHTML()'d (canonical 5-char escape from wikirefs;
+      // note-derived href is escapeHTML()'d (canonical 5-char escape from twine-utils;
       // mirrors buildHTML's safeHref) — slug()'d class tokens are already safe
-      const safeHref: string = wikirefs.escapeHTML(fullOpts.baseUrl + htmlHref);
+      const safeHref: string = escapeHTML(fullOpts.baseUrl + htmlHref);
       htmlOpen = `<a class="${css}" href="${safeHref}" data-href="${safeHref}">`;
     }
     // invalid
@@ -161,7 +162,7 @@ export function htmlWikiLinks(opts: Partial<WikiRefsOptions>): HtmlExtension {
     this.tag(htmlOpen);
     // note-derived display text (label/title/filename — or the reconstructed raw
     // wikitext in the invalid branch) is escapeHTML()'d at this render boundary
-    this.raw(wikirefs.escapeHTML(htmlText));
+    this.raw(escapeHTML(htmlText));
     this.tag(htmlClose);
   }
 

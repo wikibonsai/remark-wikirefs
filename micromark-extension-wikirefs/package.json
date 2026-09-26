@@ -31,6 +31,7 @@
     "test:cli-conf": "mocha -r ts-node/register -n experimental-specifier-resolution=node,loader=ts-node/esm 'test/**/*.spec.ts'"
   },
   "dependencies": {
+    "@wikibonsai/twine-utils": "^0.0.0",
     "defu": "^6.1.7",
     "micromark-factory-space": "^1.0.0",
     "micromark-util-character": "^1.1.0",
