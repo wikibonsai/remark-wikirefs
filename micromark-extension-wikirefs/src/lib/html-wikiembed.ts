@@ -1,7 +1,7 @@
 import path from 'path';
 import { defu } from 'defu';
 import { ok as assert } from 'uvu/assert';
-import { escapeHTML, slugify } from '@wikibonsai/twine-utils';
+import { escapeHTML, slugify, PDF_EXT, AUDIO_EXTS, IMAGE_EXTS, VIDEO_EXTS } from '@wikibonsai/twine-utils';
 import * as wikirefs from 'wikirefs';
 import type { CompileContext, HtmlExtension } from 'micromark-util-types';
 import type { Token } from 'micromark/dev/lib/initialize/document';
@@ -140,7 +140,7 @@ export function htmlWikiEmbeds(opts: Partial<WikiRefsOptions>): HtmlExtension {
       this.tag(`<figure class="${fullOpts.cssNames.embedMedia}" src="${filenameSlug}" alt="${filenameSlug}">`);
       // inner : media element
       // pdf
-      if (mediaExt === wikirefs.CONST.EXTS.PDF) {
+      if (mediaExt === PDF_EXT) {
         wikiEmbed.media = MEDIA.PDF;
         const data: string = safeHref;
         this.tag(`<object class="${fullOpts.cssNames.embedPDF}" data="${data}" type="application/pdf">`);
@@ -149,15 +149,15 @@ export function htmlWikiEmbeds(opts: Partial<WikiRefsOptions>): HtmlExtension {
         this.tag('</a>');
         this.tag('</object>');
       // audio
-      } else if (wikirefs.CONST.EXTS.AUD.has(mediaExt)) {
+      } else if (AUDIO_EXTS.has(mediaExt)) {
         wikiEmbed.media = MEDIA.AUDIO;
         this.tag(`<audio class="${fullOpts.cssNames.embedAudio}" controls type="audio/${mime}"${src}></audio>`);
       // image
-      } else if (wikirefs.CONST.EXTS.IMG.has(mediaExt)) {
+      } else if (IMAGE_EXTS.has(mediaExt)) {
         wikiEmbed.media = MEDIA.IMAGE;
         this.tag(`<img class="${fullOpts.cssNames.embedImage}"${src} alt="${filenameSlug}">`);
       // video
-      } else if (wikirefs.CONST.EXTS.VID.has(mediaExt)) {
+      } else if (VIDEO_EXTS.has(mediaExt)) {
         wikiEmbed.media = MEDIA.VIDEO;
         this.tag(`<video class="${fullOpts.cssNames.embedVideo}" controls type="video/${mime}"${src}></video>`);
       } else {

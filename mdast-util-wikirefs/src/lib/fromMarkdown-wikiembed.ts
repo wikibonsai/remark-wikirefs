@@ -1,6 +1,6 @@
 import path from 'path';
 import { defu } from 'defu';
-import { slugify } from '@wikibonsai/twine-utils';
+import { slugify, PDF_EXT, AUDIO_EXTS, IMAGE_EXTS, VIDEO_EXTS } from '@wikibonsai/twine-utils';
 import * as wikirefs from 'wikirefs';
 import type { CompileContext, Extension as FromMarkdownExtension } from 'mdast-util-from-markdown';
 import { Node } from 'mdast-util-from-markdown/lib';
@@ -149,7 +149,7 @@ export function fromMarkdownWikiEmbeds(opts?: Partial<WikiRefsOptions>): FromMar
         alt: filenameSlug,
       };
       // pdf
-      if (mediaExt === wikirefs.CONST.EXTS.PDF) {
+      if (mediaExt === PDF_EXT) {
         wikiEmbed.data.item.media = MEDIA.PDF;
         const pdfData: string = htmlHref ? fullOpts.baseUrl + htmlHref : '';
         wikiEmbed.children.push({
@@ -172,7 +172,7 @@ export function fromMarkdownWikiEmbeds(opts?: Partial<WikiRefsOptions>): FromMar
           }],
         });
       // audio
-      } else if (wikirefs.CONST.EXTS.AUD.has(mediaExt)) {
+      } else if (AUDIO_EXTS.has(mediaExt)) {
         wikiEmbed.data.item.media = MEDIA.AUDIO;
         wikiEmbed.children.push({
           type: 'embed-media-audio',
@@ -187,7 +187,7 @@ export function fromMarkdownWikiEmbeds(opts?: Partial<WikiRefsOptions>): FromMar
           }
         });
       // image
-      } else if (wikirefs.CONST.EXTS.IMG.has(mediaExt)) {
+      } else if (IMAGE_EXTS.has(mediaExt)) {
         wikiEmbed.data.item.media = MEDIA.IMAGE;
         wikiEmbed.children.push({
           type: 'embed-media-image',
@@ -201,7 +201,7 @@ export function fromMarkdownWikiEmbeds(opts?: Partial<WikiRefsOptions>): FromMar
           }
         });
       // video
-      } else if (wikirefs.CONST.EXTS.VID.has(mediaExt)) {
+      } else if (VIDEO_EXTS.has(mediaExt)) {
         wikiEmbed.data.item.media = MEDIA.VIDEO;
         wikiEmbed.children.push({
           type: 'embed-media-video',
