@@ -16,7 +16,7 @@ import type {
 
 import { defu } from 'defu';
 import { slugify } from '@wikibonsai/twine-utils';
-import * as wikirefs from 'wikirefs';
+import * as wikirefs from '@wikibonsai/wikirefs';
 import * as Uni from 'unist';
 import { selectAll } from 'unist-util-select';
 import { defaultsWikiRefs, defaultsWikiAttrs } from 'micromark-extension-wikirefs';

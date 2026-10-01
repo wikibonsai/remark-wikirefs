@@ -9,7 +9,7 @@ import type {
 } from 'mdast-util-to-markdown';
 import { safe } from 'mdast-util-to-markdown/lib/util/safe.js';
 
-import * as wikirefs from 'wikirefs';
+import * as wikirefs from '@wikibonsai/wikirefs';
 
 import type { WikiRefsOptions } from 'micromark-extension-wikirefs';
 

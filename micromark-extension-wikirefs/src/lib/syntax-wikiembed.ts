@@ -7,7 +7,7 @@ import {
   markdownLineEndingOrSpace,
 } from 'micromark-util-character';
 
-import * as wikirefs from 'wikirefs';
+import * as wikirefs from '@wikibonsai/wikirefs';
 
 import type { WikiRefsOptions } from '../util/types';
 import { WIKI, WikiRefToken } from '../util/const';

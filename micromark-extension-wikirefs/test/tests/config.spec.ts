@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 
 import { micromark } from 'micromark';
 
-import type { WikiRefTestCase } from 'wikirefs-spec';
+import type { WikiRefTestCase } from '@wikibonsai/wikirefs-spec';
 
 import { syntaxWikiRefs, htmlWikiRefs } from '../../src';
 import type { WikiRefsOptions } from '../../src/util/types';

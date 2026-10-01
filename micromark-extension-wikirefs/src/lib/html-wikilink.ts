@@ -1,7 +1,7 @@
 import { defu } from 'defu';
 import { ok as assert } from 'uvu/assert';
 import { escapeHTML, slugify } from '@wikibonsai/twine-utils';
-import * as wikirefs from 'wikirefs';
+import * as wikirefs from '@wikibonsai/wikirefs';
 import type { CompileContext, HtmlExtension } from 'micromark-util-types';
 import type { Token } from 'micromark/dev/lib/initialize/document';
 

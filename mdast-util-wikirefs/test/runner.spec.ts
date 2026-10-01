@@ -1,5 +1,5 @@
 import type { WikiRefsOptions } from 'micromark-extension-wikirefs';
-import type { TestFileData } from 'wikirefs-spec';
+import type { TestFileData } from '@wikibonsai/wikirefs-spec';
 import type {
   AttrBoxNode,
   AttrBoxDataNode,
@@ -13,8 +13,8 @@ import type { TestCaseMdast, TestCaseMdastBuilder } from './types.js';
 import assert from 'node:assert/strict';
 import { defu } from 'defu';
 import { getHeaderSection } from '@wikibonsai/twine-utils';
-import * as wikirefs from 'wikirefs';
-import { fileDataMap, makeMockOptsForRenderOnly } from 'wikirefs-spec';
+import * as wikirefs from '@wikibonsai/wikirefs';
+import { fileDataMap, makeMockOptsForRenderOnly } from '@wikibonsai/wikirefs-spec';
 import type * as Uni from 'unist';
 import { toMarkdown } from 'mdast-util-to-markdown';
 import { fromMarkdown } from 'mdast-util-from-markdown';

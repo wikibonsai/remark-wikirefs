@@ -4,7 +4,7 @@ import type { ConstructRecord, Effects, State, TokenizeContext } from 'micromark
 import type { Code, Extension, Point, Resolver } from 'micromark-util-types';
 import type { WikiRefsOptions } from '../util/types';
 
-import * as wikirefs from 'wikirefs';
+import * as wikirefs from '@wikibonsai/wikirefs';
 import { codes } from 'micromark-util-symbol/codes';
 import { types as UnifiedTypeToken } from 'micromark-util-symbol/types';
 import {

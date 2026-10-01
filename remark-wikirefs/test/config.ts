@@ -9,9 +9,9 @@ import remarkGfm from 'remark-gfm';
 
 import type { WikiRefsOptions } from 'micromark-extension-wikirefs';
 import { getHeaderSection } from '@wikibonsai/twine-utils';
-import * as wikirefs from 'wikirefs';
-import type { TestFileData } from 'wikirefs-spec';
-import { fileDataMap } from 'wikirefs-spec';
+import * as wikirefs from '@wikibonsai/wikirefs';
+import type { TestFileData } from '@wikibonsai/wikirefs-spec';
+import { fileDataMap } from '@wikibonsai/wikirefs-spec';
 
 import { remarkWikiRefs } from '../dist/index.js';
 

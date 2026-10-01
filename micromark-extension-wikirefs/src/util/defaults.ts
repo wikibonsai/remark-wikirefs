@@ -7,7 +7,7 @@
  */
 import path from 'path';
 import { slugify } from '@wikibonsai/twine-utils';
-import * as wikirefs from 'wikirefs';
+import * as wikirefs from '@wikibonsai/wikirefs';
 
 
 // default resolvers

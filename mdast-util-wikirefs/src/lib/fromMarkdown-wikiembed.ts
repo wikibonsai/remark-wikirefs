@@ -1,7 +1,7 @@
 import path from 'path';
 import { defu } from 'defu';
 import { slugify, PDF_EXT, AUDIO_EXTS, IMAGE_EXTS, VIDEO_EXTS } from '@wikibonsai/twine-utils';
-import * as wikirefs from 'wikirefs';
+import * as wikirefs from '@wikibonsai/wikirefs';
 import type { CompileContext, Extension as FromMarkdownExtension } from 'mdast-util-from-markdown';
 import { Node } from 'mdast-util-from-markdown/lib';
 import type { Token } from 'micromark-util-types';

@@ -1,4 +1,4 @@
-import type { TestFileData, WikiRefTestCase } from 'wikirefs-spec';
+import type { TestFileData, WikiRefTestCase } from '@wikibonsai/wikirefs-spec';
 import type { WikiRefsOptions } from 'micromark-extension-wikirefs';
 import type { AttrBoxNode, WikiLinkNode } from 'mdast-util-wikirefs';
 import type { TestCaseMdast } from './types.js';
@@ -6,8 +6,8 @@ import type { TestCaseMdast } from './types.js';
 import assert from 'node:assert/strict';
 import { defu } from 'defu';
 import { getHeaderSection } from '@wikibonsai/twine-utils';
-import * as wikirefs from 'wikirefs';
-import { wikiRefCases, fileDataMap, makeMockOptsForRenderOnly } from 'wikirefs-spec';
+import * as wikirefs from '@wikibonsai/wikirefs';
+import { wikiRefCases, fileDataMap, makeMockOptsForRenderOnly } from '@wikibonsai/wikirefs-spec';
 import type * as Uni from 'unist';
 import { Processor, unified } from 'unified';
 import remarkParse from 'remark-parse';

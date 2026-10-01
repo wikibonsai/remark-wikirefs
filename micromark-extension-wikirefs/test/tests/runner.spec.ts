@@ -1,10 +1,10 @@
-import type { TestFileData, WikiRefTestCase } from 'wikirefs-spec';
+import type { TestFileData, WikiRefTestCase } from '@wikibonsai/wikirefs-spec';
 import type { WikiRefsOptions } from '../../src/util/types';
 
 import assert from 'node:assert/strict';
 import { getHeaderSection } from '@wikibonsai/twine-utils';
-import * as wikirefs from 'wikirefs';
-import { fileDataMap, wikiLinkCases, wikiEmbedCases, makeMockOptsForRenderOnly } from 'wikirefs-spec';
+import * as wikirefs from '@wikibonsai/wikirefs';
+import { fileDataMap, wikiLinkCases, wikiEmbedCases, makeMockOptsForRenderOnly } from '@wikibonsai/wikirefs-spec';
 import { micromark } from 'micromark';
 import { gfm, gfmHtml } from 'micromark-extension-gfm';
 import { syntaxWikiRefs, htmlWikiRefs } from '../../src';

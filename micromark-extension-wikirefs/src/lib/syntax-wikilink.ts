@@ -9,7 +9,7 @@ import {
   markdownSpace,
 } from 'micromark-util-character';
 
-import * as wikirefs from 'wikirefs';
+import * as wikirefs from '@wikibonsai/wikirefs';
 
 import type { OptLink, WikiRefsOptions } from '../util/types';
 import { WIKI, WikiRefToken } from '../util/const';

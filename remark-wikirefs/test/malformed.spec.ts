@@ -12,7 +12,7 @@ import remarkGfm from 'remark-gfm';
 
 import type { WikiRefsOptions } from 'micromark-extension-wikirefs';
 
-import { makeMockOptsForRenderOnly } from 'wikirefs-spec';
+import { makeMockOptsForRenderOnly } from '@wikibonsai/wikirefs-spec';
 
 import {
   remarkWikiAttrs,

@@ -12,7 +12,7 @@ import type {
 import type { AttrBoxDataNode, AttrBoxNode } from '../util/types';
 
 import { defu } from 'defu';
-import * as wikirefs from 'wikirefs';
+import * as wikirefs from '@wikibonsai/wikirefs';
 import * as Uni from 'unist';
 import { safe } from 'mdast-util-to-markdown/lib/util/safe.js';
 import { defaultsWikiRefs, defaultsWikiAttrs } from 'micromark-extension-wikirefs';
