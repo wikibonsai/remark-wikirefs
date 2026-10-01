@@ -1,6 +1,5 @@
 {
   "name": "micromark-extension-wikirefs",
-  "private": false,
   "version": "0.0.10-mm",
   "description": "Micromark syntax extension for wikirefs (including [[wikilinks]]).",
   "license": "GPL-3.0",
@@ -13,14 +12,13 @@
     "url": "https://github.com/wikibonsai/remark-wikirefs.git",
     "directory": "micromark-extension-wikirefs"
   },
-  "type": "module",
+  "files": [
+    "dist/**/*"
+  ],
   "source": "./src/index.ts",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "browser": "./dist/index.js",
-  "files": [
-    "dist/**/*"
-  ],
   "scripts": {
     "build": "rollup -c",
     "clean": "npx del dist",
@@ -96,5 +94,7 @@
     "wikilinks",
     "wikiref",
     "wikirefs"
-  ]
+  ],
+  "private": false,
+  "type": "module"
 }

@@ -1,6 +1,5 @@
 {
   "name": "mdast-util-wikirefs",
-  "private": false,
   "version": "0.0.11-md",
   "description": "Converts a `micromark` token stream into an `mdast` syntax tree.",
   "license": "GPL-3.0",
@@ -13,14 +12,13 @@
     "url": "https://github.com/wikibonsai/remark-wikirefs.git",
     "directory": "mdast-util-wikirefs"
   },
-  "type": "module",
+  "files": [
+    "dist/**/*"
+  ],
   "source": "./src/index.ts",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "browser": "./dist/index.js",
-  "files": [
-    "dist/**/*"
-  ],
   "scripts": {
     "build": "rollup -c",
     "clean": "npx del dist",
@@ -65,6 +63,9 @@
     "unist": "0.0.1",
     "@wikibonsai/wikirefs-spec": "^0.0.10-spec"
   },
+  "resolutions": {
+    "micromark-util-types": "^1.1.0"
+  },
   "keywords": [
     "bidirectional link",
     "bidirectional links",
@@ -92,7 +93,6 @@
     "wikiref",
     "wikirefs"
   ],
-  "resolutions": {
-    "micromark-util-types": "^1.1.0"
-  }
+  "private": false,
+  "type": "module"
 }
