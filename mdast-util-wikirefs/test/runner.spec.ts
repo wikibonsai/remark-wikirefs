@@ -1,5 +1,16 @@
 import type { WikiRefsOptions } from 'micromark-extension-wikirefs';
+import assert from 'node:assert/strict';
+import { defu } from 'defu';
+import type * as Uni from 'unist';
+import { toMarkdown } from 'mdast-util-to-markdown';
+import { fromMarkdown } from 'mdast-util-from-markdown';
+import { syntaxWikiRefs } from 'micromark-extension-wikirefs';
+
 import type { TestFileData } from '@wikibonsai/wikirefs-spec';
+import * as twine from '@wikibonsai/twine-utils';
+import * as wikirefs from '@wikibonsai/wikirefs';
+import { fileDataMap, makeMockOptsForRenderOnly } from '@wikibonsai/wikirefs-spec';
+
 import type {
   AttrBoxNode,
   AttrBoxDataNode,
@@ -9,16 +20,6 @@ import type {
   WikiEmbedNode,
 } from '../src/util/types.js';
 import type { TestCaseMdast, TestCaseMdastBuilder } from './types.js';
-
-import assert from 'node:assert/strict';
-import { defu } from 'defu';
-import { getHeaderSection } from '@wikibonsai/twine-utils';
-import * as wikirefs from '@wikibonsai/wikirefs';
-import { fileDataMap, makeMockOptsForRenderOnly } from '@wikibonsai/wikirefs-spec';
-import type * as Uni from 'unist';
-import { toMarkdown } from 'mdast-util-to-markdown';
-import { fromMarkdown } from 'mdast-util-from-markdown';
-import { syntaxWikiRefs } from 'micromark-extension-wikirefs';
 import { visitNodeType } from './util/visit.js';
 import {
   initWikiAttrBox,
@@ -63,7 +64,7 @@ function runFromMarkdown(contextMsg: string, tests: TestCaseMdast[]): void {
               const fakeFile: TestFileData | undefined = fileDataMap.find((fileData: TestFileData) => fileData.filename === fname);
               const content: string | undefined = fakeFile ? fakeFile.content : undefined;
               const toUse: string | undefined = (hText != null && hText !== '')
-                ? (content !== undefined ? getHeaderSection(content, hText) : undefined)
+                ? (content !== undefined ? twine.getHeaderSection(content, hText) : undefined)
                 : content;
               // markdown-only
               if (!wikirefs.isMedia(fname)) {

@@ -1,18 +1,13 @@
 import assert from 'node:assert/strict';
-
 import { defu } from 'defu';
-
 import { Plugin, Processor, unified } from 'unified';
 import remarkParse from 'remark-parse';
 import remarkRehype from 'remark-rehype';
 import rehypeStringify from 'rehype-stringify';
-
 import remarkGfm from 'remark-gfm';
-
-
 import type { WikiRefsOptions } from 'micromark-extension-wikirefs';
 
-import { getHeaderSection } from '@wikibonsai/twine-utils';
+import * as twine from '@wikibonsai/twine-utils';
 import * as wikirefs from '@wikibonsai/wikirefs';
 import type { TestFileData, WikiRefTestCase } from '@wikibonsai/wikirefs-spec';
 import { fileDataMap, makeMockOptsForRenderOnly } from '@wikibonsai/wikirefs-spec';
@@ -68,7 +63,7 @@ function runMkdnToHtml(contextMsg: string, tests: APITest[]): void {
                                                   const fakeFile: TestFileData | undefined = fileDataMap.find((fileData: TestFileData) => fileData.filename === filename);
                                                   const content: string | undefined = fakeFile ? fakeFile.content : undefined;
                                                   const toUse: string | undefined = (hText != null && hText !== '')
-                                                    ? (content !== undefined ? getHeaderSection(content, hText) : undefined)
+                                                    ? (content !== undefined ? twine.getHeaderSection(content, hText) : undefined)
                                                     : content;
                                                   let mdastContent: any;
                                                   cycleStack.push(filename);

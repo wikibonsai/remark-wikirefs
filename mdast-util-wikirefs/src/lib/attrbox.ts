@@ -5,6 +5,14 @@ import type {
   WikiAttrData,
   WikiRefsOptions,
 } from 'micromark-extension-wikirefs';
+import { defu } from 'defu';
+import * as Uni from 'unist';
+import { selectAll } from 'unist-util-select';
+import { defaultsWikiRefs, defaultsWikiAttrs } from 'micromark-extension-wikirefs';
+
+import * as twine from '@wikibonsai/twine-utils';
+import * as wikirefs from '@wikibonsai/wikirefs';
+
 import type {
   AttrBoxNode,
   AttrBoxDataNode,
@@ -13,14 +21,6 @@ import type {
   AttrValNode,
   WikiAttrNode,
 } from '../util/types';
-
-import { defu } from 'defu';
-import { slugify } from '@wikibonsai/twine-utils';
-import * as wikirefs from '@wikibonsai/wikirefs';
-import * as Uni from 'unist';
-import { selectAll } from 'unist-util-select';
-import { defaultsWikiRefs, defaultsWikiAttrs } from 'micromark-extension-wikirefs';
-
 import { WIKI } from '../util/const';
 
 
@@ -172,7 +172,7 @@ export function addWikiAttrKey(
     data: {
       hName: 'dt',
       hProperties: attrType
-        ? { className: [fullOpts.cssNames.reftype + slugify(attrType)] }
+        ? { className: [fullOpts.cssNames.reftype + twine.slugify(attrType)] }
         : undefined,
     },
   };
@@ -194,7 +194,7 @@ export function buildWikiAttrNode(
   baseUrl: string,
   cssNames: { attr: string; wiki: string; invalid: string; reftype: string; doctype: string },
 ): WikiAttrNode {
-  const slug = (s: string): string => slugify(s);
+  const slug = (s: string): string => twine.slugify(s);
   // invalid — no href, keep the [[brackets]]
   if (!htmlHref) {
     return {

@@ -2,9 +2,6 @@ import type { Event } from 'micromark/dev/lib/compile';
 import type { Tokenizer } from 'micromark/dev/lib/initialize/document';
 import type { ConstructRecord, Effects, State, TokenizeContext } from 'micromark/dev/lib/create-tokenizer';
 import type { Code, Extension, Point, Resolver } from 'micromark-util-types';
-import type { WikiRefsOptions } from '../util/types';
-
-import * as wikirefs from '@wikibonsai/wikirefs';
 import { codes } from 'micromark-util-symbol/codes';
 import { types as UnifiedTypeToken } from 'micromark-util-symbol/types';
 import {
@@ -13,6 +10,10 @@ import {
   markdownSpace,
 } from 'micromark-util-character';
 import { factorySpace } from 'micromark-factory-space';
+
+import * as wikirefs from '@wikibonsai/wikirefs';
+
+import type { WikiRefsOptions } from '../util/types';
 import {
   markdownBullet,
   refTypeUsableCharCodes,

@@ -1,14 +1,13 @@
 import assert from 'node:assert/strict';
-
 import { defu } from 'defu';
 import { Processor, unified } from 'unified';
 import remarkParse from 'remark-parse';
 import remarkRehype from 'remark-rehype';
 import rehypeStringify from 'rehype-stringify';
 import remarkGfm from 'remark-gfm';
-
 import type { WikiRefsOptions } from 'micromark-extension-wikirefs';
-import { getHeaderSection } from '@wikibonsai/twine-utils';
+
+import * as twine from '@wikibonsai/twine-utils';
 import * as wikirefs from '@wikibonsai/wikirefs';
 import type { TestFileData } from '@wikibonsai/wikirefs-spec';
 import { fileDataMap } from '@wikibonsai/wikirefs-spec';
@@ -51,7 +50,7 @@ export function render(opts: Partial<WikiRefsOptions>): (mkdn: string) => string
         const fakeFile: TestFileData | undefined = fileDataMap.find((f: TestFileData) => f.filename === filename);
         const content: string | undefined = fakeFile ? fakeFile.content : undefined;
         const toUse: string | undefined = (hText != null && hText !== '')
-          ? (content !== undefined ? getHeaderSection(content, hText) : undefined)
+          ? (content !== undefined ? twine.getHeaderSection(content, hText) : undefined)
           : content;
         cycleStack.push(filename);
         let mdastContent: any;

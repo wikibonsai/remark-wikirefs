@@ -1,6 +1,4 @@
 import { defu } from 'defu';
-import { slugify } from '@wikibonsai/twine-utils';
-import * as wikirefs from '@wikibonsai/wikirefs';
 import type { CompileContext, Extension as FromMarkdownExtension } from 'mdast-util-from-markdown';
 import type { Token } from 'micromark-util-types';
 import type {
@@ -10,8 +8,10 @@ import type {
   WikiLinkData,
 } from 'micromark-extension-wikirefs';
 import { defaultsWikiRefs, defaultsWikiLinks } from 'micromark-extension-wikirefs';
-
 import { Node } from 'mdast-util-from-markdown/lib';
+
+import * as twine from '@wikibonsai/twine-utils';
+import * as wikirefs from '@wikibonsai/wikirefs';
 
 import type { WikiLinkNode } from '../util/types';
 import { WIKI } from '../util/const';
@@ -102,7 +102,7 @@ export function fromMarkdownWikiLinks(opts?: Partial<WikiRefsOptions>): FromMark
     // resolvers
     const baseHref: string = fullOpts.resolveHtmlHref(wikiLink.data.item.filename) ? fullOpts.resolveHtmlHref(wikiLink.data.item.filename) : '';
     const htmlHref: string = (baseHref && header != null && header !== '')
-      ? baseHref + '#' + slugify(header)
+      ? baseHref + '#' + twine.slugify(header)
       : baseHref;
     let htmlText: string | undefined = fullOpts.resolveHtmlText(wikiLink.data.item.filename) ? fullOpts.resolveHtmlText(wikiLink.data.item.filename) : wikiLink.data.item.filename;
     // invalid
@@ -151,13 +151,13 @@ export function fromMarkdownWikiLinks(opts?: Partial<WikiRefsOptions>): FromMark
       /* eslint-enable indent */
       if (linktype !== undefined && linktype.length !== 0) {
         const type: string = fullOpts.cssNames.type;
-        const linkTypeSlug: string = slugify(linktype);
+        const linkTypeSlug: string = twine.slugify(linktype);
         cssClassArray.push(type);
         cssClassArray.push(fullOpts.cssNames.reftype + linkTypeSlug);
       }
       // doctype
       if (doctype.length > 0) {
-        const docTypeSlug: string = slugify(doctype);
+        const docTypeSlug: string = twine.slugify(doctype);
         cssClassArray.push(fullOpts.cssNames.doctype + docTypeSlug);
       }
     }

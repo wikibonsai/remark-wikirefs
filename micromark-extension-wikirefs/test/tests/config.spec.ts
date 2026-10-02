@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-
 import { micromark } from 'micromark';
 
 import type { WikiRefTestCase } from '@wikibonsai/wikirefs-spec';

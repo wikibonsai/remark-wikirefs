@@ -1,10 +1,11 @@
 import path from 'path';
 import { defu } from 'defu';
 import { ok as assert } from 'uvu/assert';
-import { escapeHTML, slugify, PDF_EXT, AUDIO_EXTS, IMAGE_EXTS, VIDEO_EXTS } from '@wikibonsai/twine-utils';
-import * as wikirefs from '@wikibonsai/wikirefs';
 import type { CompileContext, HtmlExtension } from 'micromark-util-types';
 import type { Token } from 'micromark/dev/lib/initialize/document';
+
+import * as twine from '@wikibonsai/twine-utils';
+import * as wikirefs from '@wikibonsai/wikirefs';
 
 import type { WikiEmbedData, WikiRefsOptions } from '../util/types';
 import type { DefaultsWikiRefs, DefaultsWikiEmbeds }  from '../util/defaults';
@@ -113,13 +114,13 @@ export function htmlWikiEmbeds(opts: Partial<WikiRefsOptions>): HtmlExtension {
     // escapeHTML()'d at derivation (canonical 5-char escape from twine-utils; mirrors
     // buildHTML's escaped mediaSlug): the slug keeps html-significant chars, and it
     // lands in both attribute (src/alt) and text (pdf fallback <a>) positions
-    const filenameSlug: string = escapeHTML(filename.trim().toLowerCase().replace(/ /g, '-'));
+    const filenameSlug: string = twine.escapeHTML(filename.trim().toLowerCase().replace(/ /g, '-'));
     const mediaExt: string = path.extname(filename).toLowerCase();
     const mime: string = path.extname(filename).replace('.', '').toLowerCase();
     // resolvers
     let htmlHref: string | undefined = fullOpts.resolveHtmlHref(filename);
     if (htmlHref !== undefined && hText !== undefined && hText.length > 0) {
-      htmlHref = htmlHref + '#' + slugify(hText);
+      htmlHref = htmlHref + '#' + twine.slugify(hText);
     }
     const htmlText: string = (fullOpts.resolveHtmlText(filename) !== undefined) ? fullOpts.resolveHtmlText(filename) : filename;
     const doctype : string = (fullOpts.resolveDocType && (fullOpts.resolveDocType(filename) !== undefined))          ? fullOpts.resolveDocType(filename)  : '';
@@ -134,13 +135,13 @@ export function htmlWikiEmbeds(opts: Partial<WikiRefsOptions>): HtmlExtension {
     // media -> block <figure class="embed-media">
     if (wikirefs.isMedia(filename)) {
       // note-derived href is escapeHTML()'d for attribute positions (src/data/href)
-      const safeHref: string = htmlHref ? escapeHTML(fullOpts.baseUrl + htmlHref) : '';
+      const safeHref: string = htmlHref ? twine.escapeHTML(fullOpts.baseUrl + htmlHref) : '';
       const src: string = htmlHref ? ` src="${safeHref}"` : '';
       // open : figure
       this.tag(`<figure class="${fullOpts.cssNames.embedMedia}" src="${filenameSlug}" alt="${filenameSlug}">`);
       // inner : media element
       // pdf
-      if (mediaExt === PDF_EXT) {
+      if (mediaExt === twine.PDF_EXT) {
         wikiEmbed.media = MEDIA.PDF;
         const data: string = safeHref;
         this.tag(`<object class="${fullOpts.cssNames.embedPDF}" data="${data}" type="application/pdf">`);
@@ -149,15 +150,15 @@ export function htmlWikiEmbeds(opts: Partial<WikiRefsOptions>): HtmlExtension {
         this.tag('</a>');
         this.tag('</object>');
       // audio
-      } else if (AUDIO_EXTS.has(mediaExt)) {
+      } else if (twine.AUDIO_EXTS.has(mediaExt)) {
         wikiEmbed.media = MEDIA.AUDIO;
         this.tag(`<audio class="${fullOpts.cssNames.embedAudio}" controls type="audio/${mime}"${src}></audio>`);
       // image
-      } else if (IMAGE_EXTS.has(mediaExt)) {
+      } else if (twine.IMAGE_EXTS.has(mediaExt)) {
         wikiEmbed.media = MEDIA.IMAGE;
         this.tag(`<img class="${fullOpts.cssNames.embedImage}"${src} alt="${filenameSlug}">`);
       // video
-      } else if (VIDEO_EXTS.has(mediaExt)) {
+      } else if (twine.VIDEO_EXTS.has(mediaExt)) {
         wikiEmbed.media = MEDIA.VIDEO;
         this.tag(`<video class="${fullOpts.cssNames.embedVideo}" controls type="video/${mime}"${src}></video>`);
       } else {
@@ -168,7 +169,7 @@ export function htmlWikiEmbeds(opts: Partial<WikiRefsOptions>): HtmlExtension {
       if (label !== undefined && label.length > 0) {
         this.tag('<figcaption>');
         // note-derived caption text is escapeHTML()'d (mirrors buildHTML's caption)
-        this.raw(escapeHTML(label));
+        this.raw(twine.escapeHTML(label));
         this.tag('</figcaption>');
       }
       // close : figure
@@ -191,16 +192,16 @@ export function htmlWikiEmbeds(opts: Partial<WikiRefsOptions>): HtmlExtension {
         cssClassArray.push(fullOpts.cssNames.embed);
         // '<doctype>'
         if (doctype.length > 0) {
-          const docTypeSlug: string = slugify(doctype);
+          const docTypeSlug: string = twine.slugify(doctype);
           cssClassArray.push(fullOpts.cssNames.doctype + docTypeSlug);
         }
         const css: string = cssClassArray.join(' ');
         // note-derived href is escapeHTML()'d (canonical 5-char escape from twine-utils)
-        const safeHref: string = escapeHTML(fullOpts.baseUrl + htmlHref);
+        const safeHref: string = twine.escapeHTML(fullOpts.baseUrl + htmlHref);
         this.tag(`<a class="${css}" href="${safeHref}" data-href="${safeHref}">`);
       }
       // inner : title (note-derived display text, escapeHTML()'d)
-      this.raw(escapeHTML(htmlText));
+      this.raw(twine.escapeHTML(htmlText));
       // close : title
       this.tag('</a>');
       this.tag('</div>');
@@ -210,7 +211,7 @@ export function htmlWikiEmbeds(opts: Partial<WikiRefsOptions>): HtmlExtension {
       if (!htmlHref) {
         this.tag(`<a class="${fullOpts.cssNames.embedLinkIcon} ${fullOpts.cssNames.invalid}">`);
       } else {
-        const safeHref: string = escapeHTML(fullOpts.baseUrl + htmlHref);
+        const safeHref: string = twine.escapeHTML(fullOpts.baseUrl + htmlHref);
         this.tag(`<a class="${fullOpts.cssNames.embedLinkIcon}" href="${safeHref}" data-href="${safeHref}">`);
       }
       // inner : embed link
@@ -225,7 +226,7 @@ export function htmlWikiEmbeds(opts: Partial<WikiRefsOptions>): HtmlExtension {
       const htmlContent: string | undefined = fullOpts.resolveEmbedContent?.(undefined, filename, hText);
       if (!htmlContent) {
         // errorContent is consumer config (intentional); the note-derived filename is escaped
-        this.raw(fullOpts.embeds.errorContent + '\'' + escapeHTML(filename) + '\'');
+        this.raw(fullOpts.embeds.errorContent + '\'' + twine.escapeHTML(filename) + '\'');
       } else {
         // resolver-delegated content is intentional, already-rendered HTML — stays raw
         this.raw(htmlContent);

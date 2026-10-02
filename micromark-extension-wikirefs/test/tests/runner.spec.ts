@@ -1,12 +1,13 @@
-import type { TestFileData, WikiRefTestCase } from '@wikibonsai/wikirefs-spec';
-import type { WikiRefsOptions } from '../../src/util/types';
-
 import assert from 'node:assert/strict';
-import { getHeaderSection } from '@wikibonsai/twine-utils';
-import * as wikirefs from '@wikibonsai/wikirefs';
-import { fileDataMap, wikiLinkCases, wikiEmbedCases, makeMockOptsForRenderOnly } from '@wikibonsai/wikirefs-spec';
 import { micromark } from 'micromark';
 import { gfm, gfmHtml } from 'micromark-extension-gfm';
+
+import type { TestFileData, WikiRefTestCase } from '@wikibonsai/wikirefs-spec';
+import * as twine from '@wikibonsai/twine-utils';
+import * as wikirefs from '@wikibonsai/wikirefs';
+import { fileDataMap, wikiLinkCases, wikiEmbedCases, makeMockOptsForRenderOnly } from '@wikibonsai/wikirefs-spec';
+
+import type { WikiRefsOptions } from '../../src/util/types';
 import { syntaxWikiRefs, htmlWikiRefs } from '../../src';
 
 
@@ -57,7 +58,7 @@ function run(contextMsg: string, tests: WikiRefTestCase[]): void {
                   renderedContent = '';
                 } else {
                   const toRender = (hText !== undefined && hText.length > 0)
-                    ? getHeaderSection(content, hText)
+                    ? twine.getHeaderSection(content, hText)
                     : content;
                   renderedContent = toRender !== undefined ? micromarkWrapper(toRender) : undefined;
                 }

@@ -1,15 +1,10 @@
 import assert from 'node:assert/strict';
-
 import { defu } from 'defu';
-
 import { Plugin, Processor, unified } from 'unified';
 import remarkParse from 'remark-parse';
 import remarkRehype from 'remark-rehype';
 import rehypeStringify from 'rehype-stringify';
-
 import remarkGfm from 'remark-gfm';
-
-
 import type { WikiRefsOptions } from 'micromark-extension-wikirefs';
 
 import { makeMockOptsForRenderOnly } from '@wikibonsai/wikirefs-spec';

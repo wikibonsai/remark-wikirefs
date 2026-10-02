@@ -8,10 +8,9 @@ import type {
   Options as ToMarkdownExtension,
 } from 'mdast-util-to-markdown';
 import { safe } from 'mdast-util-to-markdown/lib/util/safe.js';
+import type { WikiRefsOptions } from 'micromark-extension-wikirefs';
 
 import * as wikirefs from '@wikibonsai/wikirefs';
-
-import type { WikiRefsOptions } from 'micromark-extension-wikirefs';
 
 import type { WikiLinkNode } from '../util/types';
 import { WIKI } from '../util/const';

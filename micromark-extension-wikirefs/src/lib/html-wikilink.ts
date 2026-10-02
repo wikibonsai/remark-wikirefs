@@ -1,9 +1,10 @@
 import { defu } from 'defu';
 import { ok as assert } from 'uvu/assert';
-import { escapeHTML, slugify } from '@wikibonsai/twine-utils';
-import * as wikirefs from '@wikibonsai/wikirefs';
 import type { CompileContext, HtmlExtension } from 'micromark-util-types';
 import type { Token } from 'micromark/dev/lib/initialize/document';
+
+import * as twine from '@wikibonsai/twine-utils';
+import * as wikirefs from '@wikibonsai/wikirefs';
 
 import type { WikiLinkData, WikiRefsOptions } from '../util/types';
 import type { DefaultsWikiRefs, DefaultsWikiLinks }  from '../util/defaults';
@@ -82,7 +83,7 @@ export function htmlWikiLinks(opts: Partial<WikiRefsOptions>): HtmlExtension {
     // resolvers
     let htmlHref: string | undefined = fullOpts.resolveHtmlHref(filename);
     if (htmlHref !== undefined && header !== undefined && header.length > 0) {
-      htmlHref = htmlHref + '#' + slugify(header);
+      htmlHref = htmlHref + '#' + twine.slugify(header);
     }
     let   htmlText: string             = (fullOpts.resolveHtmlText(filename) !== undefined) ? fullOpts.resolveHtmlText(filename) : filename;
     const doctype : string             = (fullOpts.resolveDocType && (fullOpts.resolveDocType(filename) !== undefined))          ? fullOpts.resolveDocType(filename)  : '';
@@ -114,12 +115,12 @@ export function htmlWikiLinks(opts: Partial<WikiRefsOptions>): HtmlExtension {
             cssClassArray.push(typeCssClass);
           }
           // linktype
-          const linkTypeSlug: string = slugify(linktype);
+          const linkTypeSlug: string = twine.slugify(linktype);
           cssClassArray.push(fullOpts.cssNames.reftype + linkTypeSlug);
         }
         // doctype
         if (doctype.length > 0) {
-          const docTypeSlug: string | undefined = slugify(doctype);
+          const docTypeSlug: string | undefined = twine.slugify(doctype);
           cssClassArray.push(fullOpts.cssNames.doctype + docTypeSlug);
         }
       }
@@ -127,7 +128,7 @@ export function htmlWikiLinks(opts: Partial<WikiRefsOptions>): HtmlExtension {
       if (css === null) { console.warn('\'css\' is null'); }
       // note-derived href is escapeHTML()'d (canonical 5-char escape from twine-utils;
       // mirrors buildHTML's safeHref) — slug()'d class tokens are already safe
-      const safeHref: string = escapeHTML(fullOpts.baseUrl + htmlHref);
+      const safeHref: string = twine.escapeHTML(fullOpts.baseUrl + htmlHref);
       htmlOpen = `<a class="${css}" href="${safeHref}" data-href="${safeHref}">`;
     }
     // invalid
@@ -162,7 +163,7 @@ export function htmlWikiLinks(opts: Partial<WikiRefsOptions>): HtmlExtension {
     this.tag(htmlOpen);
     // note-derived display text (label/title/filename — or the reconstructed raw
     // wikitext in the invalid branch) is escapeHTML()'d at this render boundary
-    this.raw(escapeHTML(htmlText));
+    this.raw(twine.escapeHTML(htmlText));
     this.tag(htmlClose);
   }
 

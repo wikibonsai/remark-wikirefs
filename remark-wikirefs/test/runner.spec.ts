@@ -1,13 +1,7 @@
-import type { TestFileData, WikiRefTestCase } from '@wikibonsai/wikirefs-spec';
 import type { WikiRefsOptions } from 'micromark-extension-wikirefs';
 import type { AttrBoxNode, WikiLinkNode } from 'mdast-util-wikirefs';
-import type { TestCaseMdast } from './types.js';
-
 import assert from 'node:assert/strict';
 import { defu } from 'defu';
-import { getHeaderSection } from '@wikibonsai/twine-utils';
-import * as wikirefs from '@wikibonsai/wikirefs';
-import { wikiRefCases, fileDataMap, makeMockOptsForRenderOnly } from '@wikibonsai/wikirefs-spec';
 import type * as Uni from 'unist';
 import { Processor, unified } from 'unified';
 import remarkParse from 'remark-parse';
@@ -19,6 +13,13 @@ import rehypeStringify from 'rehype-stringify';
 import remarkGfm from 'remark-gfm';
 import { VFile } from 'vfile';
 import { visitNodeType } from 'mdast-util-wikirefs';
+
+import type { TestFileData, WikiRefTestCase } from '@wikibonsai/wikirefs-spec';
+import * as twine from '@wikibonsai/twine-utils';
+import * as wikirefs from '@wikibonsai/wikirefs';
+import { wikiRefCases, fileDataMap, makeMockOptsForRenderOnly } from '@wikibonsai/wikirefs-spec';
+
+import type { TestCaseMdast } from './types.js';
 import { mdastCases } from '../../mdast-util-wikirefs/test/cases/index.js';
 import { remarkWikiRefs } from '../dist/index.js';
 
@@ -76,7 +77,7 @@ function runMkdnToMdast(contextMsg: string, tests: TestCaseMdast[]): void {
                                                   const fakeFile: TestFileData | undefined = fileDataMap.find((fileData: TestFileData) => fileData.filename === filename);
                                                   const content: string | undefined = fakeFile ? fakeFile.content : undefined;
                                                   const toUse: string | undefined = (hText != null && hText !== '')
-                                                    ? (content !== undefined ? getHeaderSection(content, hText) : undefined)
+                                                    ? (content !== undefined ? twine.getHeaderSection(content, hText) : undefined)
                                                     : content;
                                                   let mdastContent: any;
                                                   if (toUse === undefined) {
@@ -141,7 +142,7 @@ function runMkdnToHtml(contextMsg: string, tests: WikiRefTestCase[]): void {
                                                   const fakeFile: TestFileData | undefined = fileDataMap.find((fileData: TestFileData) => fileData.filename === filename);
                                                   const content: string | undefined = fakeFile ? fakeFile.content : undefined;
                                                   const toUse: string | undefined = (hText != null && hText !== '')
-                                                    ? (content !== undefined ? getHeaderSection(content, hText) : undefined)
+                                                    ? (content !== undefined ? twine.getHeaderSection(content, hText) : undefined)
                                                     : content;
                                                   let mdastContent: any;
                                                   if (toUse === undefined) {
@@ -286,7 +287,7 @@ function runMkdnToHtmlVFile(contextMsg: string, tests: WikiRefTestCase[]): void 
                                                   const fakeFile: TestFileData | undefined = fileDataMap.find((fileData: TestFileData) => fileData.filename === filename);
                                                   const content: string | undefined = fakeFile ? fakeFile.content : undefined;
                                                   const toUse: string | undefined = (hText != null && hText !== '')
-                                                    ? (content !== undefined ? getHeaderSection(content, hText) : undefined)
+                                                    ? (content !== undefined ? twine.getHeaderSection(content, hText) : undefined)
                                                     : content;
                                                   let mdastContent: any;
                                                   if (toUse === undefined) {

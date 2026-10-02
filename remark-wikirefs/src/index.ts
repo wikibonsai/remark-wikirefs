@@ -2,8 +2,6 @@ import type * as Uni from 'unist';
 import type { Processor, Transformer } from 'unified';
 import { visit } from 'unist-util-visit';
 import type { AttrBoxNode } from 'mdast-util-wikirefs';
-
-import { WIKI } from './const';
 import {
   syntaxWikiRefs,
   syntaxWikiAttrs,
@@ -23,8 +21,10 @@ import {
   toMarkdownWikiEmbeds,
 } from 'mdast-util-wikirefs';
 
+import * as twine from '@wikibonsai/twine-utils';
+
+import { WIKI } from './const';
 import { remarkV13Warning } from './warn';
-import { slugify } from '@wikibonsai/twine-utils';
 
 
 // enrich hand-off (caml-wikiref-handoff): remark-caml renders wiki attr values as plain
@@ -58,7 +58,7 @@ function resolveWikiAttrMarkers(tree: Uni.Parent, opts?: Partial<WikiRefsOptions
     const text: string = ((opts as any)?.resolveHtmlText && (opts as any).resolveHtmlText(target)) || target;
     const doctype: string = (opts as any)?.resolveDocType ? ((opts as any).resolveDocType(target) || '') : '';
     const className: string[] = [ attr, wiki ];
-    if (doctype) { className.push((cssNames.doctype || 'doctype__') + slugify(doctype)); }
+    if (doctype) { className.push((cssNames.doctype || 'doctype__') + twine.slugify(doctype)); }
     hp.className = className;
     hp.href = baseUrl + href;
     hp.dataHref = baseUrl + href;

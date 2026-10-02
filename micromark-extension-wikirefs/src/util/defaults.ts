@@ -6,7 +6,7 @@
  * either have none or are so scant.
  */
 import path from 'path';
-import { slugify } from '@wikibonsai/twine-utils';
+import * as twine from '@wikibonsai/twine-utils';
 import * as wikirefs from '@wikibonsai/wikirefs';
 
 
@@ -19,7 +19,7 @@ export function resolveHtmlText(fname: string) {
 export function resolveHtmlHref(fname: string) {
   const extname: string = wikirefs.isMedia(fname) ? path.extname(fname) : '';
   fname = fname.replace(extname, '');
-  return '/' + slugify(fname) + extname;
+  return '/' + twine.slugify(fname) + extname;
 }
 
 export function resolveEmbedContent(_env?: unknown, fname?: string, _hText?: string | undefined) {
