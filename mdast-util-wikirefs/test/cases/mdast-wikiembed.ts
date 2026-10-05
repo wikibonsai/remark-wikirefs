@@ -20,7 +20,7 @@ export const mdastWikiEmbedCases: TestCaseMdast[] = [
   },
   {
     descr: 'wikiembed; markdown; single; header',
-    mkdn: '![[embed-doc-w-header#header-text]]',
+    mkdn: '![[doc-w-header#header-text]]',
     node: embedNode['mkdnHeader'],
     opts: {},
   },

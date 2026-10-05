@@ -17,7 +17,7 @@ Using [`remark`](https://github.com/remarkjs/remark)?  You probably shouldn’t 
 This package is [ESM only](https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c). Install [`mdast-util-wikirefs`](https://www.npmjs.com/package/mdast-util-wikirefs) on `npm`.
 
 ```
-$ npm install mdast-util-wikirefs
+$ npm install @wikibonsai/mdast-util-wikirefs
 ```
 
 ## Use
@@ -30,8 +30,8 @@ To use all wiki constructs, use `wikirefs`:
 
 ```javascript
 import fromMarkdown from 'mdast-util-from-markdown'
-import { syntaxWikiRefs } from 'micromark-extension-wikirefs'
-import { fromMarkdownWikiRefs } from 'mdast-util-wikirefs'
+import { syntaxWikiRefs } from '@wikibonsai/micromark-extension-wikirefs'
+import { fromMarkdownWikiRefs } from '@wikibonsai/mdast-util-wikirefs'
 
 let ast = fromMarkdown('[[fname]]', {
   extensions: [syntaxWikiRefs],
@@ -138,8 +138,8 @@ To use only the wikiattr construct:
 
 ```javascript
 import fromMarkdown from 'mdast-util-from-markdown';
-import { syntaxWikiAttrs } from 'micromark-extension-wikirefs';
-import { fromMarkdownWikiAttrs } from 'mdast-util-wikirefs';
+import { syntaxWikiAttrs } from '@wikibonsai/micromark-extension-wikirefs';
+import { fromMarkdownWikiAttrs } from '@wikibonsai/mdast-util-wikirefs';
 
 let ast = fromMarkdown(':attrtype::[[fname]]\n', {
   extensions: [syntaxWikiAttrs],
@@ -211,8 +211,8 @@ To use only the wikilink construct:
 
 ```javascript
 import fromMarkdown from 'mdast-util-from-markdown';
-import { syntaxWikiLinks } from 'micromark-extension-wikirefs';
-import { fromMarkdownWikiLinks } from 'mdast-util-wikirefs';
+import { syntaxWikiLinks } from '@wikibonsai/micromark-extension-wikirefs';
+import { fromMarkdownWikiLinks } from '@wikibonsai/mdast-util-wikirefs';
 
 let ast = fromMarkdown('[[fname]]', {
   extensions: [syntaxWikiLinks],
@@ -448,8 +448,8 @@ To use only the wikiembed construct:
 
 ```javascript
 import fromMarkdown from 'mdast-util-from-markdown';
-import { syntaxWikiEmbeds } from 'micromark-extension-wikirefs';
-import { fromMarkdownWikiEmbeds } from 'mdast-util-wikirefs';
+import { syntaxWikiEmbeds } from '@wikibonsai/micromark-extension-wikirefs';
+import { fromMarkdownWikiEmbeds } from '@wikibonsai/mdast-util-wikirefs';
 
 let ast = fromMarkdown('[[fname]]', {
   extensions: [syntaxWikiEmbeds],
@@ -465,7 +465,7 @@ Taking the `ast`s from the previous example...
 
 ```javascript
 import fromMarkdown from 'mdast-util-from-markdown'
-import { toMarkdownWikiRefs } from 'mdast-util-wikirefs'
+import { toMarkdownWikiRefs } from '@wikibonsai/mdast-util-wikirefs'
 
 let markdownString = toMarkdown(ast, {
   extensions: [toMarkdownWikiRefs]
@@ -484,7 +484,7 @@ To use only the wikiattr construct:
 
 ```javascript
 import fromMarkdown from 'mdast-util-from-markdown'
-import { toMarkdownWikiAttrs } from 'mdast-util-wikirefs'
+import { toMarkdownWikiAttrs } from '@wikibonsai/mdast-util-wikirefs'
 
 let markdownString = toMarkdown(ast, {
   extensions: [toMarkdownWikiAttrs]
@@ -503,7 +503,7 @@ To use only the wikilink construct:
 
 ```javascript
 import fromMarkdown from 'mdast-util-from-markdown'
-import { toMarkdownWikiLinks } from 'mdast-util-wikirefs'
+import { toMarkdownWikiLinks } from '@wikibonsai/mdast-util-wikirefs'
 
 let markdownString = toMarkdown(ast, {
   extensions: [toMarkdownWikiLinks]
@@ -525,7 +525,7 @@ To use only the wikiembed construct:
 
 ```javascript
 import fromMarkdown from 'mdast-util-from-markdown'
-import { toMarkdownWikiEmbeds } from 'mdast-util-wikirefs'
+import { toMarkdownWikiEmbeds } from '@wikibonsai/mdast-util-wikirefs'
 
 let markdownString = toMarkdown(ast, {
   extensions: [toMarkdownWikiEmbeds]

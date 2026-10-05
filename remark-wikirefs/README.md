@@ -14,7 +14,7 @@ Note that this plugin only parses the input -- it is up to you to assign appropr
 This package is [ESM only](https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c). Install [`remark-wikirefs`](https://www.npmjs.com/package/remark-wikirefs) on `npm`.
 
 ```
-$ npm install remark-wikirefs
+$ npm install @wikibonsai/remark-wikirefs
 ```
 
 ## Use
@@ -22,7 +22,7 @@ $ npm install remark-wikirefs
 ```javascript
 import unified from 'unified';
 import markdown from 'remark-parse';
-import { remarkWikiRefs } from 'remark-wikirefs';
+import { remarkWikiRefs } from '@wikibonsai/remark-wikirefs';
 
 let processor = unified()
     .use(markdown)
@@ -125,7 +125,7 @@ To use only the wikiattr construct:
 ```javascript
 import unified from 'unified';
 import markdown from 'remark-parse';
-import { remarkWikiAttrs } from 'remark-wikirefs';
+import { remarkWikiAttrs } from '@wikibonsai/remark-wikirefs';
 
 let processor = unified()
     .use(markdown)
@@ -171,7 +171,7 @@ To use only the wikilink construct:
 ```javascript
 import unified from 'unified';
 import markdown from 'remark-parse';
-import { remarkWikiLinks } from 'remark-wikirefs';
+import { remarkWikiLinks } from '@wikibonsai/remark-wikirefs';
 
 let processor = unified()
     .use(markdown)
@@ -394,7 +394,7 @@ To use only the wikiembed construct:
 ```javascript
 import unified from 'unified';
 import markdown from 'remark-parse';
-import { remarkWikiEmbeds } from 'remark-wikirefs';
+import { remarkWikiEmbeds } from '@wikibonsai/remark-wikirefs';
 
 let processor = unified()
     .use(markdown)

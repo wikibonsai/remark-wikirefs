@@ -1,15 +1,9 @@
 import { defu } from 'defu';
 import type { CompileContext, Extension as FromMarkdownExtension } from 'mdast-util-from-markdown';
 import type { Token } from 'micromark-util-types';
-import type {
-  DefaultsWikiRefs,
-  DefaultsWikiLinks,
-  WikiRefsOptions,
-  WikiLinkData,
-} from 'micromark-extension-wikirefs';
-import { defaultsWikiRefs, defaultsWikiLinks } from 'micromark-extension-wikirefs';
 import { Node } from 'mdast-util-from-markdown/lib';
 
+import * as wikirefsExtension from '@wikibonsai/micromark-extension-wikirefs';
 import * as twine from '@wikibonsai/twine-utils';
 import * as wikirefs from '@wikibonsai/wikirefs';
 
@@ -17,8 +11,8 @@ import type { WikiLinkNode } from '../util/types';
 import { WIKI } from '../util/const';
 
 
-export function fromMarkdownWikiLinks(opts?: Partial<WikiRefsOptions>): FromMarkdownExtension {
-  const fullOpts: DefaultsWikiRefs & DefaultsWikiLinks = defu(opts, defaultsWikiLinks(), defaultsWikiRefs()) as DefaultsWikiRefs & DefaultsWikiLinks;
+export function fromMarkdownWikiLinks(opts?: Partial<wikirefsExtension.WikiRefsOptions>): FromMarkdownExtension {
+  const fullOpts: wikirefsExtension.DefaultsWikiRefs & wikirefsExtension.DefaultsWikiLinks = defu(opts, wikirefsExtension.defaultsWikiLinks(), wikirefsExtension.defaultsWikiRefs()) as wikirefsExtension.DefaultsWikiRefs & wikirefsExtension.DefaultsWikiLinks;
 
   // note: enter/exit keys should match a token name
   return {
@@ -53,7 +47,7 @@ export function fromMarkdownWikiLinks(opts?: Partial<WikiRefsOptions>): FromMark
           header: undefined,
           htmlHref: '',
           htmlText: '',
-        } as WikiLinkData,
+        } as wikirefsExtension.WikiLinkData,
         hName: 'a',
         hProperties: {
           className: [],

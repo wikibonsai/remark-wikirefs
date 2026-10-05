@@ -22,8 +22,8 @@ const shared = {
     // in development these modules might be `npm link`ed
     // without actually appearing in `package.json`
     ...[
-      'mdast-util-wikirefs',
-      'micromark-extension-wikirefs'
+      '@wikibonsai/mdast-util-wikirefs',
+      '@wikibonsai/micromark-extension-wikirefs'
     ]
   ],
 };

@@ -16,7 +16,7 @@ Note that this plugin only parses the input -- it is up to you to assign appropr
 This package is [ESM only](https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c). Install [`micromark-extension-wikirefs`](https://www.npmjs.com/package/micromark-extension-wikirefs) on `npm`.
 
 ```bash
-$ npm install micromark-extension-wikirefs
+$ npm install @wikibonsai/micromark-extension-wikirefs
 ```
 
 ## Use
@@ -27,7 +27,7 @@ To use all wiki constructs, use `wikirefs`:
 
 ```javascript
 import micromark from 'micromark';
-import { syntaxWikiRefs, htmlWikiRefs } from 'micromark-extension-wikirefs';
+import { syntaxWikiRefs, htmlWikiRefs } from '@wikibonsai/micromark-extension-wikirefs';
 
 // in order to use wikiembeds, a micromark wrapper function will be required
 // see WikiEmbeds below for examples
@@ -54,7 +54,7 @@ To only use `wikiattr` constructs:
 
 ```javascript
 import micromark from 'micromark';
-import { syntaxWikiAttrs, htmlWikiAttrs } from 'micromark-extension-wikirefs';
+import { syntaxWikiAttrs, htmlWikiAttrs } from '@wikibonsai/micromark-extension-wikirefs';
 
 let content = micromark(':attrtype::[[fname]]\n', {
     extensions: [syntaxWikiAttrs()],
@@ -78,7 +78,7 @@ To only use `wikilink` constructs:
 
 ```javascript
 import micromark from 'micromark';
-import { syntaxWikiLinks, htmlWikiLinks } from 'micromark-extension-wikirefs';
+import { syntaxWikiLinks, htmlWikiLinks } from '@wikibonsai/micromark-extension-wikirefs';
 
 let content = micromark('[[fname]]', {
   extensions: [syntaxWikiLinks()],
@@ -141,7 +141,7 @@ To only use `wikiembed` constructs:
 
 ```javascript
 import micromark from 'micromark';
-import { syntaxWikiEmbeds, htmlWikiEmbeds } from 'micromark-extension-wikirefs';
+import { syntaxWikiEmbeds, htmlWikiEmbeds } from '@wikibonsai/micromark-extension-wikirefs';
 
 function wrapMicromark(content) {
   const opts = {

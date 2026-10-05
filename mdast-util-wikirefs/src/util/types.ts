@@ -1,6 +1,7 @@
 // from: https://github.com/syntax-tree/mdast-util-to-hast#types
 import * as Uni from 'unist';
-import type { AttrData, WikiLinkData, WikiEmbedData } from 'micromark-extension-wikirefs';
+
+import type * as wikirefsExtension from '@wikibonsai/micromark-extension-wikirefs';
 
 
 // Add custom data tracked to turn markdown into a tree.
@@ -30,7 +31,7 @@ declare module 'mdast-util-from-markdown' {
 export interface AttrBoxDataNode extends Uni.Data {
   type: 'attrbox-data';
   data: {
-    items: AttrData;
+    items: wikirefsExtension.AttrData;
   }
 }
 
@@ -38,7 +39,7 @@ export interface AttrBoxNode extends Uni.Parent {
   type: 'attrbox';
   children: AttrBoxListNode[];
   data: {
-    items: AttrData;
+    items: wikirefsExtension.AttrData;
     // rehype properties
     hName: 'aside';
     hProperties: any;
@@ -100,7 +101,7 @@ export interface WikiLinkNode extends Uni.Parent {
   type: 'wikilink';
   children: any[]; // text node: https://github.com/syntax-tree/mdast#text
   data: {
-    item: WikiLinkData;
+    item: wikirefsExtension.WikiLinkData;
     hName: 'a';
     hProperties: any | null;
   };
@@ -121,7 +122,7 @@ export interface WikiEmbedNode extends Uni.Parent {
   type: 'wikiembed',
   children: any[];
   data: {
-    item: WikiEmbedData;
+    item: wikirefsExtension.WikiEmbedData;
     midText?: boolean;
     // set at exit: 'article' (note) | 'figure' (media)
     hName?: 'article' | 'figure';

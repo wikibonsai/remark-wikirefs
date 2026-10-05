@@ -1,4 +1,5 @@
-import type { WikiRefsOptions } from 'micromark-extension-wikirefs';
+import type * as wikirefsExtension from '@wikibonsai/micromark-extension-wikirefs';
+
 import { run } from './config.js';
 
 
@@ -8,9 +9,9 @@ import { run } from './config.js';
 // under any other toggle it falls through as inert paragraph text (except the attr line under
 // links-on, which is re-read as a typed link since the `:type::` prefix supplies the reftype).
 
-const attrsOnly  = { attrs: { enable: true },  links: { enable: false }, embeds: { enable: false } } as unknown as Partial<WikiRefsOptions>;
-const linksOnly  = { attrs: { enable: false }, links: { enable: true },  embeds: { enable: false } } as unknown as Partial<WikiRefsOptions>;
-const embedsOnly = { attrs: { enable: false }, links: { enable: false }, embeds: { enable: true }  } as unknown as Partial<WikiRefsOptions>;
+const attrsOnly  = { attrs: { enable: true },  links: { enable: false }, embeds: { enable: false } } as unknown as Partial<wikirefsExtension.WikiRefsOptions>;
+const linksOnly  = { attrs: { enable: false }, links: { enable: true },  embeds: { enable: false } } as unknown as Partial<wikirefsExtension.WikiRefsOptions>;
+const embedsOnly = { attrs: { enable: false }, links: { enable: false }, embeds: { enable: true }  } as unknown as Partial<wikirefsExtension.WikiRefsOptions>;
 
 describe('config; construct toggling', () => {
 

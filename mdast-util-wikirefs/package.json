@@ -1,5 +1,5 @@
 {
-  "name": "mdast-util-wikirefs",
+  "name": "@wikibonsai/mdast-util-wikirefs",
   "version": "0.0.11-md",
   "description": "Converts a `micromark` token stream into an `mdast` syntax tree.",
   "license": "GPL-3.0",
@@ -26,14 +26,14 @@
     "lint": "eslint ./src ./test --ext .ts",
     "pretest": "yarn rebuild",
     "test": "mocha",
-    "dev:fix-links": "yarn link micromark-extension-wikirefs"
+    "dev:fix-links": "yarn link @wikibonsai/micromark-extension-wikirefs"
   },
   "dependencies": {
     "@wikibonsai/twine-utils": "^0.0.0",
     "defu": "^6.1.7",
     "mdast-util-from-markdown": "^1.3.0",
     "mdast-util-to-markdown": "^1.5.0",
-    "micromark-extension-wikirefs": "^0.0.10-mm",
+    "@wikibonsai/micromark-extension-wikirefs": "file:../micromark-extension-wikirefs",
     "micromark-util-types": "^1.0.2",
     "unist-util-select": "^5.0.0",
     "@wikibonsai/wikirefs": "^0.0.14"

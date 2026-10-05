@@ -3,24 +3,18 @@ import type {
   Options as ToMarkdownExtension,
 } from 'mdast-util-to-markdown';
 import type { ConstructName, Context, Handle, SafeOptions } from 'mdast-util-to-markdown';
-import type {
-  DefaultsWikiRefs,
-  DefaultsWikiAttrs,
-  WikiAttrData,
-  WikiRefsOptions,
-} from 'micromark-extension-wikirefs';
 import { defu } from 'defu';
 import * as Uni from 'unist';
 import { safe } from 'mdast-util-to-markdown/lib/util/safe.js';
-import { defaultsWikiRefs, defaultsWikiAttrs } from 'micromark-extension-wikirefs';
 
+import * as wikirefsExtension from '@wikibonsai/micromark-extension-wikirefs';
 import * as wikirefs from '@wikibonsai/wikirefs';
 
 import type { AttrBoxDataNode, AttrBoxNode } from '../util/types';
 
 
-export function toMarkdownWikiAttrs(opts: Partial<WikiRefsOptions> = {}): ToMarkdownExtension {
-  const fullOpts: DefaultsWikiRefs & DefaultsWikiAttrs = defu(opts, defaultsWikiAttrs(), defaultsWikiRefs()) as DefaultsWikiRefs & DefaultsWikiAttrs;
+export function toMarkdownWikiAttrs(opts: Partial<wikirefsExtension.WikiRefsOptions> = {}): ToMarkdownExtension {
+  const fullOpts: wikirefsExtension.DefaultsWikiRefs & wikirefsExtension.DefaultsWikiAttrs = defu(opts, wikirefsExtension.defaultsWikiAttrs(), wikirefsExtension.defaultsWikiRefs()) as wikirefsExtension.DefaultsWikiRefs & wikirefsExtension.DefaultsWikiAttrs;
   // 'defaults' ensure 'fullOpts.attrs' will be populated above
   const format: string = fullOpts.attrs.toMarkdown.format;
   const listKind: string = fullOpts.attrs.toMarkdown.listKind;
@@ -84,7 +78,7 @@ export function toMarkdownWikiAttrs(opts: Partial<WikiRefsOptions> = {}): ToMark
     let value: string = '';
 
     for (const [attrtype, wikiattr] of Object.entries(wikiattrs)) {
-      const wikiAttrPayLoad: WikiAttrData[] = wikiattr as WikiAttrData[];
+      const wikiAttrPayLoad: wikirefsExtension.WikiAttrData[] = wikiattr as wikirefsExtension.WikiAttrData[];
       // attrtype / key
       /* eslint-disable indent */
       const nodeAttrType: string = safe(

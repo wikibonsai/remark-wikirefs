@@ -1,5 +1,5 @@
 {
-  "name": "micromark-extension-wikirefs",
+  "name": "@wikibonsai/micromark-extension-wikirefs",
   "version": "0.0.10-mm",
   "description": "Micromark syntax extension for wikirefs (including [[wikilinks]]).",
   "license": "GPL-3.0",

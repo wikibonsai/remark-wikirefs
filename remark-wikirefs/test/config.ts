@@ -5,8 +5,8 @@ import remarkParse from 'remark-parse';
 import remarkRehype from 'remark-rehype';
 import rehypeStringify from 'rehype-stringify';
 import remarkGfm from 'remark-gfm';
-import type { WikiRefsOptions } from 'micromark-extension-wikirefs';
 
+import type * as wikirefsExtension from '@wikibonsai/micromark-extension-wikirefs';
 import * as twine from '@wikibonsai/twine-utils';
 import * as wikirefs from '@wikibonsai/wikirefs';
 import type { TestFileData } from '@wikibonsai/wikirefs-spec';
@@ -24,7 +24,7 @@ import { remarkWikiRefs } from '../dist/index.js';
 export interface ConfigCase {
   descr: string;
   reason?: string;                    // assert message — surfaced on mismatch
-  opts: Partial<WikiRefsOptions>;     // layered over the base embed resolver via defu
+  opts: Partial<wikirefsExtension.WikiRefsOptions>;     // layered over the base embed resolver via defu
   mkdn: string;                       // markdown input
   html: string;                       // expected html (compared newline-insensitively)
 }
@@ -33,7 +33,7 @@ export interface ConfigCase {
 // transcludes fixture bodies from wikirefs-spec's fileDataMap, with cycle detection), render
 // `mkdn`, and return the html normalized the SAME way the existing config suite compares:
 // strip newlines + drop empty <div>s (rehype emits an empty content div for a body-less embed).
-export function render(opts: Partial<WikiRefsOptions>): (mkdn: string) => string {
+export function render(opts: Partial<wikirefsExtension.WikiRefsOptions>): (mkdn: string) => string {
   let cycleStack: string[];
   // eslint-disable-next-line prefer-const -- forward-referenced by the embed resolver closure below
   let processor: Processor;

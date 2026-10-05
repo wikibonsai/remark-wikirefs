@@ -5,8 +5,8 @@ import remarkParse from 'remark-parse';
 import remarkRehype from 'remark-rehype';
 import rehypeStringify from 'rehype-stringify';
 import remarkGfm from 'remark-gfm';
-import type { WikiRefsOptions } from 'micromark-extension-wikirefs';
 
+import type * as wikirefsExtension from '@wikibonsai/micromark-extension-wikirefs';
 import { makeMockOptsForRenderOnly } from '@wikibonsai/wikirefs-spec';
 
 import {
@@ -34,7 +34,7 @@ interface MalformedTest {
   passthrough?: string[];
 }
 
-let mockOpts: Partial<WikiRefsOptions>;
+let mockOpts: Partial<wikirefsExtension.WikiRefsOptions>;
 let i: number = 0;
 
 function runMalformed(contextMsg: string, tests: MalformedTest[]): void {

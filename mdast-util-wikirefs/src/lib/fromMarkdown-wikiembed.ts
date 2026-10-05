@@ -3,14 +3,8 @@ import { defu } from 'defu';
 import type { CompileContext, Extension as FromMarkdownExtension } from 'mdast-util-from-markdown';
 import { Node } from 'mdast-util-from-markdown/lib';
 import type { Token } from 'micromark-util-types';
-import type {
-  DefaultsWikiRefs,
-  DefaultsWikiEmbeds,
-  WikiRefsOptions,
-  WikiEmbedData,
-} from 'micromark-extension-wikirefs';
-import { defaultsWikiRefs, defaultsWikiEmbeds } from 'micromark-extension-wikirefs';
 
+import * as wikirefsExtension from '@wikibonsai/micromark-extension-wikirefs';
 import * as twine from '@wikibonsai/twine-utils';
 import * as wikirefs from '@wikibonsai/wikirefs';
 
@@ -18,8 +12,8 @@ import type { WikiEmbedNode } from '../util/types';
 import { WIKI, MEDIA } from '../util/const';
 
 
-export function fromMarkdownWikiEmbeds(opts?: Partial<WikiRefsOptions>): FromMarkdownExtension {
-  const fullOpts: DefaultsWikiRefs & DefaultsWikiEmbeds = defu(opts, defaultsWikiEmbeds(), defaultsWikiRefs()) as DefaultsWikiRefs & DefaultsWikiEmbeds;
+export function fromMarkdownWikiEmbeds(opts?: Partial<wikirefsExtension.WikiRefsOptions>): FromMarkdownExtension {
+  const fullOpts: wikirefsExtension.DefaultsWikiRefs & wikirefsExtension.DefaultsWikiEmbeds = defu(opts, wikirefsExtension.defaultsWikiEmbeds(), wikirefsExtension.defaultsWikiRefs()) as wikirefsExtension.DefaultsWikiRefs & wikirefsExtension.DefaultsWikiEmbeds;
 
   // note: enter/exit keys should match a token name.
   //
@@ -73,7 +67,7 @@ export function fromMarkdownWikiEmbeds(opts?: Partial<WikiRefsOptions>): FromMar
           doctype: '',
           filename: '',
           header: undefined,
-        } as WikiEmbedData,
+        } as wikirefsExtension.WikiEmbedData,
         // mid-text embeds are marked so the remark transformer can find + hoist them.
         // the hName is set at exit (article for note, figure for media).
         midText: midText,

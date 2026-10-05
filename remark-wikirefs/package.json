@@ -1,5 +1,5 @@
 {
-  "name": "remark-wikirefs",
+  "name": "@wikibonsai/remark-wikirefs",
   "version": "0.0.12-rm",
   "description": "A `remark` plugin for wikirefs (including [[wikilinks]]).",
   "license": "GPL-3.0",
@@ -27,12 +27,12 @@
     "lint": "eslint ./src ./test --ext .ts",
     "pretest": "yarn rebuild:spec && yarn rebuild",
     "test": "mocha",
-    "dev:fix-links": "yarn link micromark-extension-wikirefs mdast-util-wikirefs"
+    "dev:fix-links": "yarn link @wikibonsai/micromark-extension-wikirefs @wikibonsai/mdast-util-wikirefs"
   },
   "dependencies": {
     "@wikibonsai/twine-utils": "^0.0.0",
-    "mdast-util-wikirefs": "^0.0.11-md",
-    "micromark-extension-wikirefs": "^0.0.10-mm",
+    "@wikibonsai/mdast-util-wikirefs": "file:../mdast-util-wikirefs",
+    "@wikibonsai/micromark-extension-wikirefs": "file:../micromark-extension-wikirefs",
     "unist-util-visit": "^4.1.2",
     "@wikibonsai/wikirefs": "^0.0.14"
   },

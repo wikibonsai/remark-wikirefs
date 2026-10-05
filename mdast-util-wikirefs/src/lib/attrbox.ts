@@ -1,15 +1,8 @@
-import type {
-  AttrData,
-  DefaultsWikiRefs,
-  DefaultsWikiAttrs,
-  WikiAttrData,
-  WikiRefsOptions,
-} from 'micromark-extension-wikirefs';
 import { defu } from 'defu';
 import * as Uni from 'unist';
 import { selectAll } from 'unist-util-select';
-import { defaultsWikiRefs, defaultsWikiAttrs } from 'micromark-extension-wikirefs';
 
+import * as wikirefsExtension from '@wikibonsai/micromark-extension-wikirefs';
 import * as twine from '@wikibonsai/twine-utils';
 import * as wikirefs from '@wikibonsai/wikirefs';
 
@@ -24,9 +17,9 @@ import type {
 import { WIKI } from '../util/const';
 
 
-export function initWikiAttrBox(tree: Uni.Node, opts?: Partial<WikiRefsOptions>): AttrBoxNode | undefined {
+export function initWikiAttrBox(tree: Uni.Node, opts?: Partial<wikirefsExtension.WikiRefsOptions>): AttrBoxNode | undefined {
   // options
-  const fullOpts: DefaultsWikiRefs & DefaultsWikiAttrs = defu(opts, defaultsWikiAttrs(), defaultsWikiRefs()) as DefaultsWikiRefs & DefaultsWikiAttrs;
+  const fullOpts: wikirefsExtension.DefaultsWikiRefs & wikirefsExtension.DefaultsWikiAttrs = defu(opts, wikirefsExtension.defaultsWikiAttrs(), wikirefsExtension.defaultsWikiRefs()) as wikirefsExtension.DefaultsWikiRefs & wikirefsExtension.DefaultsWikiAttrs;
   // todo: should i be making node assertions...?
   //       https://github.com/syntax-tree/unist-util-is#isnode-test-index-parent-context
   // test for primitive caml attrs
@@ -111,14 +104,14 @@ export function initWikiAttrBox(tree: Uni.Node, opts?: Partial<WikiRefsOptions>)
 
 export function buildWikiAttrBox(
   attrData: any,
-  fullOpts: DefaultsWikiRefs & DefaultsWikiAttrs,
+  fullOpts: wikirefsExtension.DefaultsWikiRefs & wikirefsExtension.DefaultsWikiAttrs,
 ): AttrBoxNode | undefined {
   // init
   const attrbox: AttrBoxNode = {
     type: 'attrbox',
     children: [] as AttrBoxListNode[],
     data: {
-      items: {} as AttrData,
+      items: {} as wikirefsExtension.AttrData,
       hName: 'aside',
       hProperties: {
         className: [ fullOpts.cssNames.attrbox ],
@@ -158,7 +151,7 @@ export function buildWikiAttrBox(
 export function addWikiAttrKey(
   parent: AttrBoxNode | any,
   attrtype: string | undefined,
-  fullOpts: DefaultsWikiRefs & DefaultsWikiAttrs,
+  fullOpts: wikirefsExtension.DefaultsWikiRefs & wikirefsExtension.DefaultsWikiAttrs,
 ): void {
   const attrType: string | undefined = attrtype ? attrtype : undefined;
   // the attrtype's class rides the dt (dt = relation color, dd > a = target
@@ -240,8 +233,8 @@ export function buildWikiAttrNode(
 export function addWikiAttrVal(
   parent: AttrBoxNode | any,
   attrtype: string | undefined,
-  wikiVal: WikiAttrData,
-  fullOpts: DefaultsWikiRefs & DefaultsWikiAttrs,
+  wikiVal: wikirefsExtension.WikiAttrData,
+  fullOpts: wikirefsExtension.DefaultsWikiRefs & wikirefsExtension.DefaultsWikiAttrs,
 ): void {
   const wikiNode: WikiAttrNode = buildWikiAttrNode(
     wikiVal.filename,

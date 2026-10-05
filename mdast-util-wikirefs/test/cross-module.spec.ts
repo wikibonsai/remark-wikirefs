@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 
-import { WikiRefToken } from 'micromark-extension-wikirefs';
+import * as wikirefsExtension from '@wikibonsai/micromark-extension-wikirefs';
+
 import { fromMarkdownWikiRefs, toMarkdownWikiRefs } from '../dist/index.js';
 
 describe('cross-module', () => {
@@ -21,12 +22,12 @@ describe('cross-module', () => {
       ]);
       // wikilink
       assert.deepStrictEqual(Object.keys(wikilinks.enter), [
-        WikiRefToken.wikiLink,
+        wikirefsExtension.WikiRefToken.wikiLink,
       ]);
       // wikiembed
       assert.deepStrictEqual(Object.keys(wikiembeds.enter), [
-        WikiRefToken.wikiEmbed,
-        WikiRefToken.wikiEmbedText,
+        wikirefsExtension.WikiRefToken.wikiEmbed,
+        wikirefsExtension.WikiRefToken.wikiEmbedText,
       ]);
     });
 
@@ -45,18 +46,18 @@ describe('cross-module', () => {
         'wikiAttrBox',
       ]);
       assert.deepStrictEqual(Object.keys(wikilinks.exit), [
-        WikiRefToken.wikiLinkTypeTxt,
-        WikiRefToken.wikiLinkFileNameTxt,
-        WikiRefToken.wikiLinkHeaderTxt,
-        WikiRefToken.wikiLinkLabelTxt,
-        WikiRefToken.wikiLink,
+        wikirefsExtension.WikiRefToken.wikiLinkTypeTxt,
+        wikirefsExtension.WikiRefToken.wikiLinkFileNameTxt,
+        wikirefsExtension.WikiRefToken.wikiLinkHeaderTxt,
+        wikirefsExtension.WikiRefToken.wikiLinkLabelTxt,
+        wikirefsExtension.WikiRefToken.wikiLink,
       ]);
       assert.deepStrictEqual(Object.keys(wikiembeds.exit), [
-        WikiRefToken.wikiEmbedFileNameTxt,
-        WikiRefToken.wikiEmbedHeaderTxt,
-        WikiRefToken.wikiEmbedLabelTxt,
-        WikiRefToken.wikiEmbed,
-        WikiRefToken.wikiEmbedText,
+        wikirefsExtension.WikiRefToken.wikiEmbedFileNameTxt,
+        wikirefsExtension.WikiRefToken.wikiEmbedHeaderTxt,
+        wikirefsExtension.WikiRefToken.wikiEmbedLabelTxt,
+        wikirefsExtension.WikiRefToken.wikiEmbed,
+        wikirefsExtension.WikiRefToken.wikiEmbedText,
       ]);
     });
 

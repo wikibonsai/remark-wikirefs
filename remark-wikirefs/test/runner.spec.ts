@@ -1,5 +1,3 @@
-import type { WikiRefsOptions } from 'micromark-extension-wikirefs';
-import type { AttrBoxNode, WikiLinkNode } from 'mdast-util-wikirefs';
 import assert from 'node:assert/strict';
 import { defu } from 'defu';
 import type * as Uni from 'unist';
@@ -12,8 +10,9 @@ import remarkRehype from 'remark-rehype';
 import rehypeStringify from 'rehype-stringify';
 import remarkGfm from 'remark-gfm';
 import { VFile } from 'vfile';
-import { visitNodeType } from 'mdast-util-wikirefs';
 
+import type * as wikirefsExtension from '@wikibonsai/micromark-extension-wikirefs';
+import * as wikirefsUtil from '@wikibonsai/mdast-util-wikirefs';
 import type { TestFileData, WikiRefTestCase } from '@wikibonsai/wikirefs-spec';
 import * as twine from '@wikibonsai/twine-utils';
 import * as wikirefs from '@wikibonsai/wikirefs';
@@ -26,7 +25,7 @@ import { remarkWikiRefs } from '../dist/index.js';
 
 // setup
 
-let mockOpts: Partial<WikiRefsOptions>;
+let mockOpts: Partial<wikirefsExtension.WikiRefsOptions>;
 let i: number = 0;
 
 // entity-form equivalence:
@@ -52,7 +51,7 @@ function runMkdnToMdast(contextMsg: string, tests: TestCaseMdast[]): void {
       it(desc, () => {
         // test vars
         const mkdn: string = test.mkdn;
-        const expdNode: Partial<AttrBoxNode | WikiLinkNode> = test.node as (AttrBoxNode | WikiLinkNode);
+        const expdNode: Partial<wikirefsUtil.AttrBoxNode | wikirefsUtil.WikiLinkNode> = test.node as (wikirefsUtil.AttrBoxNode | wikirefsUtil.WikiLinkNode);
         let cycleStack: string[] = [];
         // setup
         /* eslint-disable indent */
@@ -97,7 +96,7 @@ function runMkdnToMdast(contextMsg: string, tests: TestCaseMdast[]): void {
         const actlAst: Uni.Parent = processor.parse(mkdn) as Uni.Parent;
         let visited: boolean = false;
         // assert
-        visitNodeType(actlAst, expdNode.type as string, (actlNode: any) => {
+        wikirefsUtil.visitNodeType(actlAst, expdNode.type as string, (actlNode: any) => {
           assert.strictEqual(actlNode.type, expdNode.type);
           assert.deepEqual(actlNode.data, expdNode.data);
           assert.deepEqual(actlNode.children, expdNode.children);
@@ -184,8 +183,8 @@ function runMdastToMkdn(contextMsg: string, tests: TestCaseMdast[]): void {
       it(desc, () => {
         // test vars
         // merge suite options with case options
-        const opts: WikiRefsOptions = defu(test.opts, mockOpts) as WikiRefsOptions;
-        const node: AttrBoxNode | WikiLinkNode = test.node as (AttrBoxNode | WikiLinkNode);
+        const opts: wikirefsExtension.WikiRefsOptions = defu(test.opts, mockOpts) as wikirefsExtension.WikiRefsOptions;
+        const node: wikirefsUtil.AttrBoxNode | wikirefsUtil.WikiLinkNode = test.node as (wikirefsUtil.AttrBoxNode | wikirefsUtil.WikiLinkNode);
         const expdMkdn: string = test.mkdn;
         // setup
         // build ast: ast nodes will normally appear in paragraph
@@ -193,7 +192,7 @@ function runMdastToMkdn(contextMsg: string, tests: TestCaseMdast[]): void {
         const paragraph: Uni.Parent = {
           type: 'paragraph',
           // @ts-expect-error: todo - Type 'AttrBoxNode | WikiLinkNode' is not assignable to type 'Node'.
-          children: [node as (AttrBoxNode | WikiLinkNode)],
+          children: [node as (wikirefsUtil.AttrBoxNode | wikirefsUtil.WikiLinkNode)],
         };
         // for (text) 'WikiLink' test cases, but not for 'WikiEmbed' cases
         if (expdMkdn.includes('.') && !expdMkdn.includes('!')) {
@@ -385,10 +384,10 @@ describe('remark-wikirefs', () => {
         testcase.html = '<article class="embed-wrapper"><div class="embed-title"><a class="wiki embed" href="/tests/fixtures/embed-doc-mkdn-footnote" data-href="/tests/fixtures/embed-doc-mkdn-footnote">embed doc mkdn footnote</a></div><div class="embed-link"><a class="embed-link-icon" href="/tests/fixtures/embed-doc-mkdn-footnote" data-href="/tests/fixtures/embed-doc-mkdn-footnote"><i class="link-icon"></i></a></div><div class="embed-content"><p>Body<sup><a href="#user-content-fn-1" id="user-content-fnref-1" data-footnote-ref aria-describedby="footnote-label">1</a></sup>.</p></div></article><section data-footnotes class="footnotes"><h2 class="sr-only" id="footnote-label">Footnotes</h2><ol><li id="user-content-fn-1"><p>note text <a href="#user-content-fnref-1" data-footnote-backref class="data-footnote-backref" aria-label="Back to content">↩</a></p></li></ol></section>';
       }
       if (testcase.descr === 'wikiembed; w/ other mkdn constructs; header; setext h1 (=)') {
-        testcase.html = '<article class="embed-wrapper"><div class="embed-title"><a class="wiki embed" href="/tests/fixtures/embed-doc-setext#setext-h1" data-href="/tests/fixtures/embed-doc-setext#setext-h1">embed doc setext headers</a></div><div class="embed-link"><a class="embed-link-icon" href="/tests/fixtures/embed-doc-setext#setext-h1" data-href="/tests/fixtures/embed-doc-setext#setext-h1"><i class="link-icon"></i></a></div><div class="embed-content"><p>body for setext h1.</p><h2>Setext H2</h2><p>body for setext h2.</p></div></article>';
+        testcase.html = '<article class="embed-wrapper"><div class="embed-title"><a class="wiki embed" href="/tests/fixtures/doc-setext#setext-h1" data-href="/tests/fixtures/doc-setext#setext-h1">document with setext headers</a></div><div class="embed-link"><a class="embed-link-icon" href="/tests/fixtures/doc-setext#setext-h1" data-href="/tests/fixtures/doc-setext#setext-h1"><i class="link-icon"></i></a></div><div class="embed-content"><p>body for setext h1.</p><h2>Setext H2</h2><p>body for setext h2.</p></div></article>';
       }
       if (testcase.descr === 'wikiembed; mkdn; w/ other mkdn constructs; header; gfm; section w/ footnote') {
-        testcase.html = '<article class="embed-wrapper"><div class="embed-title"><a class="wiki embed" href="/tests/fixtures/embed-doc-header-mkdn#footnote" data-href="/tests/fixtures/embed-doc-header-mkdn#footnote">embed doc header constructs</a></div><div class="embed-link"><a class="embed-link-icon" href="/tests/fixtures/embed-doc-header-mkdn#footnote" data-href="/tests/fixtures/embed-doc-header-mkdn#footnote"><i class="link-icon"></i></a></div><div class="embed-content"><p>Body<sup><a href="#user-content-fn-1" id="user-content-fnref-1" data-footnote-ref aria-describedby="footnote-label">1</a></sup>.</p></div></article><section data-footnotes class="footnotes"><h2 class="sr-only" id="footnote-label">Footnotes</h2><ol><li id="user-content-fn-1"><p>note text <a href="#user-content-fnref-1" data-footnote-backref class="data-footnote-backref" aria-label="Back to content">↩</a></p></li></ol></section>';
+        testcase.html = '<article class="embed-wrapper"><div class="embed-title"><a class="wiki embed" href="/tests/fixtures/doc-w-mkdn-constructs#footnote" data-href="/tests/fixtures/doc-w-mkdn-constructs#footnote">document with markdown constructs</a></div><div class="embed-link"><a class="embed-link-icon" href="/tests/fixtures/doc-w-mkdn-constructs#footnote" data-href="/tests/fixtures/doc-w-mkdn-constructs#footnote"><i class="link-icon"></i></a></div><div class="embed-content"><p>Body<sup><a href="#user-content-fn-1" id="user-content-fnref-1" data-footnote-ref aria-describedby="footnote-label">1</a></sup>.</p></div></article><section data-footnotes class="footnotes"><h2 class="sr-only" id="footnote-label">Footnotes</h2><ol><li id="user-content-fn-1"><p>note text <a href="#user-content-fnref-1" data-footnote-backref class="data-footnote-backref" aria-label="Back to content">↩</a></p></li></ol></section>';
       }
     });
   });

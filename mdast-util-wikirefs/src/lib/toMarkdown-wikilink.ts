@@ -8,8 +8,8 @@ import type {
   Options as ToMarkdownExtension,
 } from 'mdast-util-to-markdown';
 import { safe } from 'mdast-util-to-markdown/lib/util/safe.js';
-import type { WikiRefsOptions } from 'micromark-extension-wikirefs';
 
+import type * as wikirefsExtension from '@wikibonsai/micromark-extension-wikirefs';
 import * as wikirefs from '@wikibonsai/wikirefs';
 
 import type { WikiLinkNode } from '../util/types';
@@ -17,7 +17,7 @@ import { WIKI } from '../util/const';
 
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-export function toMarkdownWikiLinks (opts?: Partial<WikiRefsOptions>): ToMarkdownExtension {
+export function toMarkdownWikiLinks (opts?: Partial<wikirefsExtension.WikiRefsOptions>): ToMarkdownExtension {
 
   return {
     // TODO: I don't fully understand what this does, but I did my

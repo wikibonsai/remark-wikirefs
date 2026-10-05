@@ -302,10 +302,10 @@ export const embedMarkDownNodeSingleWithHeader: WikiEmbedNode = {
   data: {
     item: {
       doctype: '',
-      filename: 'embed-doc-w-header',
+      filename: 'doc-w-header',
       header: 'header-text',
       // no 'media': note-embed (markdown is not a media kind)
-      htmlHref: '/tests/fixtures/embed-doc-w-header#header-text',
+      htmlHref: '/tests/fixtures/doc-w-header#header-text',
     },
     midText: false,
     hName: 'article',
@@ -328,13 +328,13 @@ export const embedMarkDownNodeSingleWithHeader: WikiEmbedNode = {
           hName: 'a',
           hProperties: {
             className: ['wiki', 'embed'],
-            href: '/tests/fixtures/embed-doc-w-header#header-text',
-            dataHref: '/tests/fixtures/embed-doc-w-header#header-text',
+            href: '/tests/fixtures/doc-w-header#header-text',
+            dataHref: '/tests/fixtures/doc-w-header#header-text',
           }
         },
         children: [{
           type: 'text',
-          value: 'embedded document with header text',
+          value: 'document with header text',
         }]
       }],
     },
@@ -352,8 +352,8 @@ export const embedMarkDownNodeSingleWithHeader: WikiEmbedNode = {
           hName: 'a',
           hProperties: {
             className: ['embed-link-icon'],
-            href: '/tests/fixtures/embed-doc-w-header#header-text',
-            dataHref: '/tests/fixtures/embed-doc-w-header#header-text',
+            href: '/tests/fixtures/doc-w-header#header-text',
+            dataHref: '/tests/fixtures/doc-w-header#header-text',
           }
         },
         children: [{

@@ -1,4 +1,5 @@
-import type { WikiRefsOptions } from 'micromark-extension-wikirefs';
+import type * as wikirefsExtension from '@wikibonsai/micromark-extension-wikirefs';
+
 import { run } from './config.js';
 
 
@@ -49,7 +50,7 @@ describe('config; resolvers', () => {
     {
       descr: 'resolveEmbedContent',
       reason: 'custom embed body (mdast node)',
-      opts: { resolveEmbedContent: (_e: unknown, f: string): any => ({ type: 'text', value: 'Embed content for ' + f }) } as Partial<WikiRefsOptions>,
+      opts: { resolveEmbedContent: (_e: unknown, f: string): any => ({ type: 'text', value: 'Embed content for ' + f }) } as Partial<wikirefsExtension.WikiRefsOptions>,
       mkdn: '![[fname-a]]\n',
       html: '<article class="embed-wrapper"><div class="embed-title"><a class="wiki embed" href="/fname-a" data-href="/fname-a">fname a</a></div><div class="embed-link"><a class="embed-link-icon" href="/fname-a" data-href="/fname-a"><i class="link-icon"></i></a></div><div class="embed-content">Embed content for fname-a</div></article>',
     },

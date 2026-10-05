@@ -5,8 +5,8 @@ import remarkParse from 'remark-parse';
 import remarkRehype from 'remark-rehype';
 import rehypeStringify from 'rehype-stringify';
 import remarkGfm from 'remark-gfm';
-import type { WikiRefsOptions } from 'micromark-extension-wikirefs';
 
+import type * as wikirefsExtension from '@wikibonsai/micromark-extension-wikirefs';
 import * as twine from '@wikibonsai/twine-utils';
 import * as wikirefs from '@wikibonsai/wikirefs';
 import type { TestFileData, WikiRefTestCase } from '@wikibonsai/wikirefs-spec';
@@ -17,7 +17,7 @@ import { remarkWikiRefs } from '../dist/index.js';
 
 // setup
 
-let mockOpts: Partial<WikiRefsOptions>;
+let mockOpts: Partial<wikirefsExtension.WikiRefsOptions>;
 let i: number = 0;
 
 function runMkdnToHtml(contextMsg: string, tests: WikiRefTestCase[]): void {

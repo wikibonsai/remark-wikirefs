@@ -1,11 +1,10 @@
-import type { WikiRefsOptions } from 'micromark-extension-wikirefs';
 import assert from 'node:assert/strict';
 import { defu } from 'defu';
 import type * as Uni from 'unist';
 import { toMarkdown } from 'mdast-util-to-markdown';
 import { fromMarkdown } from 'mdast-util-from-markdown';
-import { syntaxWikiRefs } from 'micromark-extension-wikirefs';
 
+import * as wikirefsExtension from '@wikibonsai/micromark-extension-wikirefs';
 import type { TestFileData } from '@wikibonsai/wikirefs-spec';
 import * as twine from '@wikibonsai/twine-utils';
 import * as wikirefs from '@wikibonsai/wikirefs';
@@ -31,7 +30,7 @@ import { mdastCases, mdastBuilderCases } from './cases/index.js';
 
 // setup
 
-let mockOpts: Partial<WikiRefsOptions>;
+let mockOpts: Partial<wikirefsExtension.WikiRefsOptions>;
 let i: number = 0;
 
 function runFromMarkdown(contextMsg: string, tests: TestCaseMdast[]): void {
@@ -47,7 +46,7 @@ function runFromMarkdown(contextMsg: string, tests: TestCaseMdast[]): void {
         // note: wrap fromMarkdown context for markdown wikiembeds to work
         function fromMarkdownWrapper(content: string): any {
           // merge suite options with case options
-          const opts: Partial<WikiRefsOptions> = defu(test.opts, {
+          const opts: Partial<wikirefsExtension.WikiRefsOptions> = defu(test.opts, {
             ...mockOpts,
             resolveEmbedContent: (_env: unknown, filename: string, hText?: string | undefined): (string | undefined) => {
               const fname: string = filename ?? '';
@@ -84,7 +83,7 @@ function runFromMarkdown(contextMsg: string, tests: TestCaseMdast[]): void {
             }
           });
           return fromMarkdown(content, {
-            extensions: [syntaxWikiRefs()],
+            extensions: [wikirefsExtension.syntaxWikiRefs()],
             mdastExtensions: [
               fromMarkdownWikiRefs(opts),
             ],
@@ -112,7 +111,7 @@ function runToMarkdown(contextMsg: string, tests: TestCaseMdast[]): void {
       it(desc, () => {
         // test vars
         // merge suite options with case options
-        const opts: WikiRefsOptions = defu(test.opts, mockOpts) as WikiRefsOptions;
+        const opts: wikirefsExtension.WikiRefsOptions = defu(test.opts, mockOpts) as wikirefsExtension.WikiRefsOptions;
         const node: AttrBoxDataNode | WikiLinkNode | WikiEmbedNode = test.node as (AttrBoxDataNode | WikiLinkNode | WikiEmbedNode);
         const expdMkdn: string = test.mkdn;
         // setup
@@ -159,7 +158,7 @@ function runInitWikiAttrBox(contextMsg: string, tests: TestCaseMdastBuilder[]): 
       it(desc, () => {
         // test vars
         // merge suite options with case options
-        const opts: WikiRefsOptions = defu(test.opts, mockOpts) as WikiRefsOptions;
+        const opts: wikirefsExtension.WikiRefsOptions = defu(test.opts, mockOpts) as wikirefsExtension.WikiRefsOptions;
         const inNodes: AttrBoxDataNode[] = test.inNodes as AttrBoxDataNode[];
         const expdOutNode: AttrBoxNode = test.outNode as AttrBoxNode;
         // setup
