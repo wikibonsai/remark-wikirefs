@@ -170,6 +170,25 @@ export function fromMarkdownWikiLinks(opts?: Partial<wikirefsExtension.WikiRefsO
       type: 'text',
       value: htmlText,
     }];
+    // valid file, invalid header: the dead fragment materializes as an invalid
+    // span (a label replaces a healthy link's display, but a dead fragment
+    // still renders after it)
+    if ((htmlHref.length > 0) && (header !== undefined) && (header.length > 0)
+      && fullOpts.resolveMkdnHeader && (fullOpts.resolveMkdnHeader(filename, header) === false)) {
+      wikiLink.children.push({
+        type: 'wikiHeader',
+        data: {
+          hName: 'span',
+          hProperties: {
+            className: [fullOpts.cssNames.wiki, fullOpts.cssNames.header ?? 'header', fullOpts.cssNames.invalid],
+          },
+        },
+        children: [{
+          type: 'text',
+          value: '#' + header,
+        }],
+      } as unknown as (typeof wikiLink.children)[number]);
+    }
   }
 
   // util
