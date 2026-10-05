@@ -539,6 +539,10 @@ A boolean property that toggles parsing/rendering wikilinks on/off.
 
 A function which takes in the `fname` extracted from a wikilink `[[fname]]`. It should return a string which is the name of the file's document type or `undefined` if no document type exists.
 
+#### `resolveMkdnHeader?: (fname: string, header: string) => boolean | undefined`
+
+A function which takes in the `fname` and `header` extracted from a wikilink `[[fname#header]]` and answers whether the target file actually contains that markdown heading (match by slug, so `#header-text` and `#Header Text` both resolve). Return `false` for a valid file with an invalid header: the ref renders as two anchors -- a fragment-less valid file anchor plus an `<a class="wiki header invalid">` carrying the full `file#fragment` href (a consumer may intercept it for click-to-create). Return `true` or `undefined` (or omit the option) to render the single valid anchor unchanged -- `undefined` means "no index to ask"; never guess invalid.
+
 #### `resolveHtmlHref: (fname: string) => string | undefined`
 
 A function which takes in the `fname` extracted from a wikilink `[[fname]]`. It should return the url of the wikilink-ed file or `undefined` if no such file exists. If no such file exists, the wikilink will render as a disabled and marked invalid.
