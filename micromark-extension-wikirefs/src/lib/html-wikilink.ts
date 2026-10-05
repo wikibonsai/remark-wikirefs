@@ -82,8 +82,19 @@ export function htmlWikiLinks(opts: Partial<WikiRefsOptions>): HtmlExtension {
     const linktype: string | undefined = wikiLink.linktype;
     // resolvers
     let htmlHref: string | undefined = fullOpts.resolveHtmlHref(filename);
+    // valid file, invalid header: TWO anchors — the file anchor stays
+    // fragment-less (navigate); the second anchor carries the full
+    // file#fragment href (the consumer's creation trigger)
+    const invalidHeader: boolean = (htmlHref !== undefined)
+      && (header !== undefined) && (header.length > 0)
+      && (fullOpts.resolveMkdnHeader !== undefined)
+      && (fullOpts.resolveMkdnHeader(filename, header) === false);
+    let fullHref: string | undefined = htmlHref;
     if (htmlHref !== undefined && header !== undefined && header.length > 0) {
-      htmlHref = htmlHref + '#' + twine.slugify(header);
+      fullHref = htmlHref + '#' + twine.slugify(header);
+      if (!invalidHeader) {
+        htmlHref = fullHref;
+      }
     }
     let   htmlText: string             = (fullOpts.resolveHtmlText(filename) !== undefined) ? fullOpts.resolveHtmlText(filename) : filename;
     const doctype : string             = (fullOpts.resolveDocType && (fullOpts.resolveDocType(filename) !== undefined))          ? fullOpts.resolveDocType(filename)  : '';
@@ -157,14 +168,6 @@ export function htmlWikiLinks(opts: Partial<WikiRefsOptions>): HtmlExtension {
         }
       }
     }
-    // valid file, invalid header: the dead fragment materializes as an invalid
-    // span (a label replaces a healthy link's display, but a dead fragment
-    // still renders after it)
-    let invalidHeader: boolean = false;
-    if ((htmlHref !== undefined) && (header !== undefined) && (header.length > 0)
-      && fullOpts.resolveMkdnHeader && (fullOpts.resolveMkdnHeader(filename, header) === false)) {
-      invalidHeader = true;
-    }
     // close
     const htmlClose: string = '</a>';
 
@@ -172,12 +175,13 @@ export function htmlWikiLinks(opts: Partial<WikiRefsOptions>): HtmlExtension {
     // note-derived display text (label/title/filename — or the reconstructed raw
     // wikitext in the invalid branch) is escapeHTML()'d at this render boundary
     this.raw(twine.escapeHTML(htmlText));
-    if (invalidHeader) {
-      this.tag(`<span class="${fullOpts.cssNames.wiki} ${fullOpts.cssNames.header ?? 'header'} ${fullOpts.cssNames.invalid}">`);
-      this.raw(twine.escapeHTML('#' + header));
-      this.tag('</span>');
-    }
     this.tag(htmlClose);
+    if (invalidHeader) {
+      const safeFullHref: string = twine.escapeHTML(fullOpts.baseUrl + fullHref);
+      this.tag(`<a class="${fullOpts.cssNames.wiki} ${fullOpts.cssNames.header ?? 'header'} ${fullOpts.cssNames.invalid}" href="${safeFullHref}" data-href="${safeFullHref}">`);
+      this.raw(twine.escapeHTML('#' + header));
+      this.tag('</a>');
+    }
   }
 
   // util

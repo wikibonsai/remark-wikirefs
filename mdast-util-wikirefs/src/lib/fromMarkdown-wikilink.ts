@@ -161,33 +161,40 @@ export function fromMarkdownWikiLinks(opts?: Partial<wikirefsExtension.WikiRefsO
     // rehype properties:
     // https://github.com/rehypejs/rehype
     // https://github.com/syntax-tree/mdast-util-to-hast
+    // valid file, invalid header: TWO anchors — this node becomes the
+    // fragment-less valid file anchor (navigate); a SIBLING 'wikiHeaderInvalid'
+    // anchor carries the full file#fragment href (the consumer's creation trigger)
+    const invalidHeader: boolean = (htmlHref.length > 0)
+      && (header !== undefined) && (header.length > 0)
+      && (fullOpts.resolveMkdnHeader !== undefined)
+      && (fullOpts.resolveMkdnHeader(filename, header) === false);
     wikiLink.data.hProperties.className = cssClassArray;
     if ((htmlHref !== undefined) && (htmlHref.length > 0)) {
-      wikiLink.data.hProperties.href     = fullOpts.baseUrl + htmlHref;
-      wikiLink.data.hProperties.dataHref = fullOpts.baseUrl + htmlHref;
+      const fileHref: string = invalidHeader ? baseHref : htmlHref;
+      wikiLink.data.hProperties.href     = fullOpts.baseUrl + fileHref;
+      wikiLink.data.hProperties.dataHref = fullOpts.baseUrl + fileHref;
     }
     wikiLink.children = [{
       type: 'text',
       value: htmlText,
     }];
-    // valid file, invalid header: the dead fragment materializes as an invalid
-    // span (a label replaces a healthy link's display, but a dead fragment
-    // still renders after it)
-    if ((htmlHref.length > 0) && (header !== undefined) && (header.length > 0)
-      && fullOpts.resolveMkdnHeader && (fullOpts.resolveMkdnHeader(filename, header) === false)) {
-      wikiLink.children.push({
-        type: 'wikiHeader',
+    if (invalidHeader) {
+      const parent: { children: unknown[] } = top(this.stack as unknown as { children: unknown[] }[]);
+      parent.children.push({
+        type: 'wikiHeaderInvalid',
         data: {
-          hName: 'span',
+          hName: 'a',
           hProperties: {
             className: [fullOpts.cssNames.wiki, fullOpts.cssNames.header ?? 'header', fullOpts.cssNames.invalid],
+            href: fullOpts.baseUrl + htmlHref,
+            dataHref: fullOpts.baseUrl + htmlHref,
           },
         },
         children: [{
           type: 'text',
           value: '#' + header,
         }],
-      } as unknown as (typeof wikiLink.children)[number]);
+      });
     }
   }
 

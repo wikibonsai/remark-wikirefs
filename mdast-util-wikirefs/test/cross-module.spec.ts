@@ -84,6 +84,9 @@ describe('cross-module', () => {
       assert.deepStrictEqual(Object.keys(wikilinks.handlers), [
         // see 'startWikiLinkNode.type'
         'wikilink',
+        // render-only sibling anchor for a valid-file/invalid-header ref —
+        // serializes to '' (the wikilink node carries the full raw text)
+        'wikiHeaderInvalid',
       ]);
       assert.deepStrictEqual(Object.keys(wikiembeds.handlers), [
         // see 'startWikiEmbedNode.type'

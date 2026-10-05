@@ -36,6 +36,9 @@ export function toMarkdownWikiLinks (opts?: Partial<wikirefsExtension.WikiRefsOp
 
       // note: name should match 'Node.type'
       [WIKI.LINK]: handler as Handle,
+      // the invalid-header sibling anchor is RENDER-only — the wikilink node
+      // itself serializes the full [[file#header]] text
+      wikiHeaderInvalid: ((): string => '') as unknown as Handle,
     } as Partial<Handlers>,
   };
 
