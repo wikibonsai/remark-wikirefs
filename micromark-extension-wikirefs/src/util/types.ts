@@ -9,6 +9,7 @@ export interface OptCssNames {
   link: string;
   type: string;
   embed: string;
+  header: string;
   // types
   reftype: string;
   doctype: string;
@@ -63,6 +64,9 @@ export interface WikiRefsOptions {
   resolveHtmlHref: (fname: string) => string | undefined;
   resolveHtmlText: (fname: string) => string | undefined;
   resolveDocType?: (fname: string) => string | undefined;
+  // header-level existence: false = valid file, invalid header (render the invalid
+  // header span); true/undefined = render unchanged (no index truth — never guess).
+  resolveMkdnHeader?: (fname: string, header: string) => boolean | undefined;
   // embed-only -- micromark returns html string; mdast + remark returns a string or mdast node
   resolveEmbedContent?: (env: any, fname: string, hText?: string | undefined) => string | any | undefined;
   baseUrl: string;

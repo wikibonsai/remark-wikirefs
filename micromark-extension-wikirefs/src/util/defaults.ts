@@ -32,11 +32,13 @@ export interface DefaultsWikiRefs {
   resolveHtmlText: (fname: string) => string;
   resolveHtmlHref: (fname: string) => string;
   resolveDocType?: (fname: string) => string;
+  resolveMkdnHeader?: (fname: string, header: string) => boolean | undefined;
   baseUrl: string;
   cssNames: {
     // wiki
     wiki: string;
     invalid: string;
+    header: string;
     // types
     doctype: string;
   };
@@ -61,6 +63,7 @@ export function defaultsWikiRefs(): DefaultsWikiRefs {
       // wiki
       wiki: 'wiki',
       invalid: 'invalid',
+      header: 'header',
       // types
       doctype: 'doctype__',
     },

@@ -157,6 +157,14 @@ export function htmlWikiLinks(opts: Partial<WikiRefsOptions>): HtmlExtension {
         }
       }
     }
+    // valid file, invalid header: the dead fragment materializes as an invalid
+    // span (a label replaces a healthy link's display, but a dead fragment
+    // still renders after it)
+    let invalidHeader: boolean = false;
+    if ((htmlHref !== undefined) && (header !== undefined) && (header.length > 0)
+      && fullOpts.resolveMkdnHeader && (fullOpts.resolveMkdnHeader(filename, header) === false)) {
+      invalidHeader = true;
+    }
     // close
     const htmlClose: string = '</a>';
 
@@ -164,6 +172,11 @@ export function htmlWikiLinks(opts: Partial<WikiRefsOptions>): HtmlExtension {
     // note-derived display text (label/title/filename — or the reconstructed raw
     // wikitext in the invalid branch) is escapeHTML()'d at this render boundary
     this.raw(twine.escapeHTML(htmlText));
+    if (invalidHeader) {
+      this.tag(`<span class="${fullOpts.cssNames.wiki} ${fullOpts.cssNames.header ?? 'header'} ${fullOpts.cssNames.invalid}">`);
+      this.raw(twine.escapeHTML('#' + header));
+      this.tag('</span>');
+    }
     this.tag(htmlClose);
   }
 
