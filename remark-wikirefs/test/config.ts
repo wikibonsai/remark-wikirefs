@@ -35,8 +35,8 @@ export interface ConfigCase {
 // strip newlines + drop empty <div>s (rehype emits an empty content div for a body-less embed).
 export function render(opts: Partial<wikirefsExtension.WikiRefsOptions>): (mkdn: string) => string {
   let cycleStack: string[];
-  // eslint-disable-next-line prefer-const -- forward-referenced by the embed resolver closure below
   let processor: Processor;
+  // eslint-disable-next-line prefer-const -- forward-referenced by the embed resolver closure below
   processor = unified().use(remarkParse).use(remarkGfm)
     .use(remarkWikiRefs, defu(opts, {
       resolveEmbedContent: (_env: unknown, filename: string, hText?: string | undefined): any => {

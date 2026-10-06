@@ -154,6 +154,7 @@ describe('micromark-wikirefs', () => {
   });
 
   beforeEach(() => {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars -- stripped so main suites run doctype-resolver-free
     const { resolveDocType, ...mockBase } = makeMockOptsForRenderOnly();
     mockOpts = mockBase;
   });
