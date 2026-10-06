@@ -47,7 +47,7 @@ export function initWikiAttrBox(tree: Uni.Node, opts?: Partial<wikirefsExtension
           ? fullOpts.resolveHtmlText(fname)
           : undefined;
         const doctype: string | undefined = fullOpts.resolveDocType
-          ? fullOpts.resolveDocType(fname)
+          ? (fullOpts.resolveDocType(fname) ?? '')
           : '';
         // attrtype: the key slug is the last css class on the existing wiki span
         const classes: string[] = child.data?.hProperties?.className || [];

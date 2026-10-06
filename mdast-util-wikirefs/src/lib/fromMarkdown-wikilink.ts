@@ -119,7 +119,7 @@ export function fromMarkdownWikiLinks(opts?: Partial<wikirefsExtension.WikiRefsO
         }
       }
     }
-    const doctype: string = (fullOpts.resolveDocType) ? fullOpts.resolveDocType(filename) : '';
+    const doctype: string = (fullOpts.resolveDocType) ? (fullOpts.resolveDocType(filename) ?? '') : '';
     // finish populating data
     wikiLink.data.item.htmlHref = htmlHref;
     wikiLink.data.item.htmlText = htmlText;

@@ -125,7 +125,7 @@ export function fromMarkdownWikiEmbeds(opts?: Partial<wikirefsExtension.WikiRefs
       ? baseHref + '#' + twine.slugify(header)
       : baseHref;
     const htmlText: string | undefined = fullOpts.resolveHtmlText(filename) ? fullOpts.resolveHtmlText(filename) : filename;
-    const doctype : string | undefined = fullOpts.resolveDocType            ? fullOpts.resolveDocType(filename)  : '';
+    const doctype : string | undefined = fullOpts.resolveDocType            ? (fullOpts.resolveDocType(filename) ?? '') : '';
     // finish populating data
     wikiEmbed.data.item.htmlHref = htmlHref;
     wikiEmbed.data.item.doctype = doctype;
