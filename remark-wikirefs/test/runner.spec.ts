@@ -16,7 +16,7 @@ import * as wikirefsUtil from '@wikibonsai/mdast-util-wikirefs';
 import type { TestFileData, WikiRefTestCase } from '@wikibonsai/wikirefs-spec';
 import * as twine from '@wikibonsai/twine-utils';
 import * as wikirefs from '@wikibonsai/wikirefs';
-import { wikiRefCases, fileDataMap, makeMockOptsForRenderOnly } from '@wikibonsai/wikirefs-spec';
+import { wikiRefCases, wikiDocTypeCases, fileDataMap, makeMockOptsForRenderOnly } from '@wikibonsai/wikirefs-spec';
 
 import type { TestCaseMdast } from './types.js';
 import { mdastCases } from '../../mdast-util-wikirefs/test/cases/index.js';
@@ -393,7 +393,8 @@ describe('remark-wikirefs', () => {
   });
 
   beforeEach(() => {
-    mockOpts = makeMockOptsForRenderOnly();
+    const { resolveDocType, ...mockBase } = makeMockOptsForRenderOnly();
+    mockOpts = mockBase;
   });
 
   describe('mdast', () => {
@@ -419,6 +420,17 @@ describe('remark-wikirefs', () => {
     // matched rows that no longer exist in wikirefs-spec -- everything runs.
     runMkdnToHtmlVFile('vfile mkdn -> html', wikiRefCases);
     it.skip('vfile mkdn -> html; precision newlines');
+
+  });
+
+  describe('w/ doctypes', () => {
+
+    beforeEach(() => {
+      mockOpts = makeMockOptsForRenderOnly();
+    });
+
+    runMkdnToHtml('mkdn -> html', wikiDocTypeCases);
+    runMkdnToHtmlVFile('vfile mkdn -> html', wikiDocTypeCases);
 
   });
 

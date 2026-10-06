@@ -5,7 +5,7 @@ import { gfm, gfmHtml } from 'micromark-extension-gfm';
 import type { TestFileData, WikiRefTestCase } from '@wikibonsai/wikirefs-spec';
 import * as twine from '@wikibonsai/twine-utils';
 import * as wikirefs from '@wikibonsai/wikirefs';
-import { fileDataMap, wikiLinkCases, wikiEmbedCases, makeMockOptsForRenderOnly } from '@wikibonsai/wikirefs-spec';
+import { fileDataMap, wikiLinkCases, wikiEmbedCases, wikiDocTypeCases, makeMockOptsForRenderOnly } from '@wikibonsai/wikirefs-spec';
 
 import type { WikiRefsOptions } from '../../src/util/types';
 import { syntaxWikiRefs, htmlWikiRefs } from '../../src';
@@ -154,7 +154,8 @@ describe('micromark-wikirefs', () => {
   });
 
   beforeEach(() => {
-    mockOpts = makeMockOptsForRenderOnly();
+    const { resolveDocType, ...mockBase } = makeMockOptsForRenderOnly();
+    mockOpts = mockBase;
   });
 
   // skip wikiattrs -- requires mdast-util extension
@@ -162,6 +163,20 @@ describe('micromark-wikirefs', () => {
     testcase.descr !== 'wikilink; typed; base -- this is actually a valid wikiattr!')
   );
   run('mkdn -> html', wikiEmbedCases);
+
+  describe('w/ doctypes', () => {
+
+    beforeEach(() => {
+      mockOpts = makeMockOptsForRenderOnly();
+    });
+
+    // skip wikiattrs -- requires mdast-util extension
+    run('mkdn -> html', wikiDocTypeCases.filter((testcase) =>
+      !testcase.descr.includes('wikiattr'))
+    );
+
+  });
+
   it.skip('html -> mkdn; precision newlines -- see assert modifications');
   // see:
   // https://github.com/micromark/micromark/blob/main/packages/micromark/dev/lib/compile.js#L238
