@@ -50,7 +50,8 @@
     "remark-parse": "^10.0.1",
     "remark-rehype": "^10.1.0",
     "remark-stringify": "^9.0.1",
-    "unified": "^10.1.2"
+    "unified": "^10.1.2",
+    "vfile": "^5.3.7"
   },
   "keywords": [
     "bidirectional link",

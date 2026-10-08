@@ -1229,8 +1229,8 @@ __metadata:
     micromark-util-character: "npm:^1.1.0"
     micromark-util-chunked: "npm:^1.0.0"
     micromark-util-combine-extensions: "npm:^1.0.0"
-    micromark-util-symbol: "npm:^1.0.1"
-    micromark-util-types: "npm:^1.0.2"
+    micromark-util-symbol: "npm:^1.1.0"
+    micromark-util-types: "npm:^1.1.0"
     uvu: "npm:^0.5.6"
   languageName: node
   linkType: soft
@@ -1257,6 +1257,7 @@ __metadata:
     remark-stringify: "npm:^9.0.1"
     unified: "npm:^10.1.2"
     unist-util-visit: "npm:^4.1.2"
+    vfile: "npm:^5.3.7"
   languageName: unknown
   linkType: soft
 
@@ -4003,7 +4004,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"micromark-util-symbol@npm:^1.0.1":
+"micromark-util-symbol@npm:^1.1.0":
   version: 1.1.0
   resolution: "micromark-util-symbol@npm:1.1.0"
   checksum: 10c0/10ceaed33a90e6bfd3a5d57053dbb53f437d4809cc11430b5a09479c0ba601577059be9286df4a7eae6e350a60a2575dc9fa9d9872b5b8d058c875e075c33803
@@ -4017,7 +4018,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"micromark-util-types@npm:^1.0.2":
+"micromark-util-types@npm:^1.0.2, micromark-util-types@npm:^1.1.0":
   version: 1.1.0
   resolution: "micromark-util-types@npm:1.1.0"
   checksum: 10c0/a9749cb0a12a252ff536baabcb7012421b6fad4d91a5fdd80d7b33dc7b4c22e2d0c4637dfe5b902d00247fe6c9b01f4a24fce6b572b16ccaa4da90e6ce2a11e4
@@ -5833,7 +5834,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"vfile@npm:^5.0.0":
+"vfile@npm:^5.0.0, vfile@npm:^5.3.7":
   version: 5.3.7
   resolution: "vfile@npm:5.3.7"
   dependencies:
