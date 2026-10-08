@@ -1,7 +1,7 @@
 /*
  * these are option defaults for the remark-wikirefs plugins.
  * they apply to html plugins and mdast plugins.
- * 
+ *
  * syntax plugins retain their own local defaults since they
  * either have none or are so scant.
  */
@@ -121,7 +121,7 @@ export function defaultsWikiAttrs(): DefaultsWikiAttrs {
         format: 'none',
         listKind: 'mkdn',
         prefixed: true,
-      }
+      },
     },
   };
 }

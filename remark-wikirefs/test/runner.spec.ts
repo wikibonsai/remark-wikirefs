@@ -56,41 +56,41 @@ function runMkdnToMdast(contextMsg: string, tests: TestCaseMdast[]): void {
         // setup
         /* eslint-disable indent */
         const processor: Processor = unified().use(remarkParse)
-                                              .use(remarkWikiRefs, defu(test.opts, {
-                                                ...mockOpts,
-                                                resolveEmbedContent: (_env: unknown, filename: string, hText?: string | undefined): (string | undefined) => {
-                                                  // markdown-only
-                                                  if (wikirefs.isMedia(filename)) { return; }
-                                                  // cycle detection
-                                                  if (cycleStack.length === 0) {
-                                                    cycleStack = [];
-                                                  } else {
-                                                    if (cycleStack.includes(filename)) {
-                                                      // reset stack before leaving
-                                                      cycleStack = [];
-                                                      return 'cycle detected';
-                                                    }
-                                                  }
-                                                  cycleStack.push(filename);
-                                                  // get content
-                                                  const fakeFile: TestFileData | undefined = fileDataMap.find((fileData: TestFileData) => fileData.filename === filename);
-                                                  const content: string | undefined = fakeFile ? fakeFile.content : undefined;
-                                                  const toUse: string | undefined = (hText != null && hText !== '')
-                                                    ? (content !== undefined ? twine.getHeaderSection(content, hText) : undefined)
-                                                    : content;
-                                                  let mdastContent: any;
-                                                  if (toUse === undefined) {
-                                                    mdastContent = undefined;
-                                                  } else if (toUse.length === 0) {
-                                                    mdastContent = '';
-                                                  } else {
-                                                    mdastContent = processor.parse(toUse);
-                                                  }
-                                                  // reset stack before leaving
-                                                  cycleStack = [];
-                                                  return mdastContent;
-                                                },
-                                              }));
+          .use(remarkWikiRefs, defu(test.opts, {
+            ...mockOpts,
+            resolveEmbedContent: (_env: unknown, filename: string, hText?: string | undefined): (string | undefined) => {
+              // markdown-only
+              if (wikirefs.isMedia(filename)) { return; }
+              // cycle detection
+              if (cycleStack.length === 0) {
+                cycleStack = [];
+              } else {
+                if (cycleStack.includes(filename)) {
+                  // reset stack before leaving
+                  cycleStack = [];
+                  return 'cycle detected';
+                }
+              }
+              cycleStack.push(filename);
+              // get content
+              const fakeFile: TestFileData | undefined = fileDataMap.find((fileData: TestFileData) => fileData.filename === filename);
+              const content: string | undefined = fakeFile ? fakeFile.content : undefined;
+              const toUse: string | undefined = (hText != null && hText !== '')
+                ? (content !== undefined ? twine.getHeaderSection(content, hText) : undefined)
+                : content;
+              let mdastContent: any;
+              if (toUse === undefined) {
+                mdastContent = undefined;
+              } else if (toUse.length === 0) {
+                mdastContent = '';
+              } else {
+                mdastContent = processor.parse(toUse);
+              }
+              // reset stack before leaving
+              cycleStack = [];
+              return mdastContent;
+            },
+          }));
         /* eslint-enable indent */
         // go
         const actlAst: Uni.Parent = processor.parse(mkdn) as Uni.Parent;
@@ -120,49 +120,49 @@ function runMkdnToHtml(contextMsg: string, tests: WikiRefTestCase[]): void {
         // setup
         /* eslint-disable indent */
         const processor: Processor = unified().use(remarkParse)
-                                              .use(remarkGfm)
-                                              .use(remarkWikiRefs, defu(test.opts, {
-                                                ...mockOpts,
-                                                resolveEmbedContent: (_env: unknown, filename: string, hText?: string | undefined): (string | any | undefined) => {
-                                                  // markdown-only
-                                                  if (wikirefs.isMedia(filename)) { return; }
-                                                  // cycle detection
-                                                  if (cycleStack.length === 0) {
-                                                    cycleStack = [];
-                                                  } else {
-                                                    if (cycleStack.includes(filename)) {
-                                                      // reset stack before leaving
-                                                      cycleStack = [];
-                                                      return { type: 'text', value: 'cycle detected'};
-                                                    }
-                                                  }
-                                                  cycleStack.push(filename);
-                                                  // get content
-                                                  const fakeFile: TestFileData | undefined = fileDataMap.find((fileData: TestFileData) => fileData.filename === filename);
-                                                  const content: string | undefined = fakeFile ? fakeFile.content : undefined;
-                                                  const toUse: string | undefined = (hText != null && hText !== '')
-                                                    ? (content !== undefined ? twine.getHeaderSection(content, hText) : undefined)
-                                                    : content;
-                                                  let mdastContent: any;
-                                                  if (toUse === undefined) {
-                                                    mdastContent = undefined;
-                                                  } else if (toUse.length === 0) {
-                                                    mdastContent = '';
-                                                  } else {
-                                                    mdastContent = processor.parse(toUse);
-                                                  }
-                                                  // reset stack before leaving
-                                                  cycleStack = [];
-                                                  return mdastContent;
-                                                },
-                                              }))
-                                              // allowDangerousHtml on remark-rehype ONLY (not on the stringifier):
-                                              // raw html nodes then REACH rehype-stringify, which -- without its own
-                                              // allowDangerousHtml -- serializes them as escaped text. that is the
-                                              // spec's pinned escaped-passthrough form; the default instead DROPS
-                                              // raw html entirely (the `<b>` would vanish from malformed/unclosed rows).
-                                              .use(remarkRehype, { allowDangerousHtml: true })
-                                              .use(rehypeStringify);
+          .use(remarkGfm)
+          .use(remarkWikiRefs, defu(test.opts, {
+            ...mockOpts,
+            resolveEmbedContent: (_env: unknown, filename: string, hText?: string | undefined): (string | any | undefined) => {
+              // markdown-only
+              if (wikirefs.isMedia(filename)) { return; }
+              // cycle detection
+              if (cycleStack.length === 0) {
+                cycleStack = [];
+              } else {
+                if (cycleStack.includes(filename)) {
+                  // reset stack before leaving
+                  cycleStack = [];
+                  return { type: 'text', value: 'cycle detected'};
+                }
+              }
+              cycleStack.push(filename);
+              // get content
+              const fakeFile: TestFileData | undefined = fileDataMap.find((fileData: TestFileData) => fileData.filename === filename);
+              const content: string | undefined = fakeFile ? fakeFile.content : undefined;
+              const toUse: string | undefined = (hText != null && hText !== '')
+                ? (content !== undefined ? twine.getHeaderSection(content, hText) : undefined)
+                : content;
+              let mdastContent: any;
+              if (toUse === undefined) {
+                mdastContent = undefined;
+              } else if (toUse.length === 0) {
+                mdastContent = '';
+              } else {
+                mdastContent = processor.parse(toUse);
+              }
+              // reset stack before leaving
+              cycleStack = [];
+              return mdastContent;
+            },
+          }))
+        // allowDangerousHtml on remark-rehype ONLY (not on the stringifier):
+        // raw html nodes then REACH rehype-stringify, which -- without its own
+        // allowDangerousHtml -- serializes them as escaped text. that is the
+        // spec's pinned escaped-passthrough form; the default instead DROPS
+        // raw html entirely (the `<b>` would vanish from malformed/unclosed rows).
+          .use(remarkRehype, { allowDangerousHtml: true })
+          .use(rehypeStringify);
         /* eslint-enable indent */
         // go
         const actlHtml: string = String(processor.processSync(mkdn));
@@ -207,7 +207,7 @@ function runMdastToMkdn(contextMsg: string, tests: TestCaseMdast[]): void {
         };
         /* eslint-disable indent */
         const processor: Processor = unified().use(remarkStringify)
-                                              .use(remarkWikiRefs, opts);
+          .use(remarkWikiRefs, opts);
         /* eslint-enable indent */
         // go
         const actlMkdn: string = <string> processor.stringify(root);
@@ -265,49 +265,49 @@ function runMkdnToHtmlVFile(contextMsg: string, tests: WikiRefTestCase[]): void 
         // setup
         /* eslint-disable indent */
         const processor: Processor = unified().use(remarkParse)
-                                              .use(remarkGfm)
-                                              .use(remarkWikiRefs,  defu(test.opts, {
-                                                ...mockOpts,
-                                                resolveEmbedContent: (_env: unknown, filename: string, hText?: string | undefined): (string | any | undefined) => {
-                                                  // markdown-only
-                                                  if (wikirefs.isMedia(filename)) { return; }
-                                                  // cycle detection
-                                                  if (cycleStack.length === 0) {
-                                                    cycleStack = [];
-                                                  } else {
-                                                    if (cycleStack.includes(filename)) {
-                                                      // reset stack before leaving
-                                                      cycleStack = [];
-                                                      return { type: 'text', value: 'cycle detected'};
-                                                    }
-                                                  }
-                                                  cycleStack.push(filename);
-                                                  // get content
-                                                  const fakeFile: TestFileData | undefined = fileDataMap.find((fileData: TestFileData) => fileData.filename === filename);
-                                                  const content: string | undefined = fakeFile ? fakeFile.content : undefined;
-                                                  const toUse: string | undefined = (hText != null && hText !== '')
-                                                    ? (content !== undefined ? twine.getHeaderSection(content, hText) : undefined)
-                                                    : content;
-                                                  let mdastContent: any;
-                                                  if (toUse === undefined) {
-                                                    mdastContent = undefined;
-                                                  } else if (toUse.length === 0) {
-                                                    mdastContent = '';
-                                                  } else {
-                                                    mdastContent = processor.parse(toUse);
-                                                  }
-                                                  // reset stack before leaving
-                                                  cycleStack = [];
-                                                  return mdastContent;
-                                                },
-                                              }))
-                                              // allowDangerousHtml on remark-rehype ONLY (not on the stringifier):
-                                              // raw html nodes then REACH rehype-stringify, which -- without its own
-                                              // allowDangerousHtml -- serializes them as escaped text. that is the
-                                              // spec's pinned escaped-passthrough form; the default instead DROPS
-                                              // raw html entirely (the `<b>` would vanish from malformed/unclosed rows).
-                                              .use(remarkRehype, { allowDangerousHtml: true })
-                                              .use(rehypeStringify);
+          .use(remarkGfm)
+          .use(remarkWikiRefs,  defu(test.opts, {
+            ...mockOpts,
+            resolveEmbedContent: (_env: unknown, filename: string, hText?: string | undefined): (string | any | undefined) => {
+              // markdown-only
+              if (wikirefs.isMedia(filename)) { return; }
+              // cycle detection
+              if (cycleStack.length === 0) {
+                cycleStack = [];
+              } else {
+                if (cycleStack.includes(filename)) {
+                  // reset stack before leaving
+                  cycleStack = [];
+                  return { type: 'text', value: 'cycle detected'};
+                }
+              }
+              cycleStack.push(filename);
+              // get content
+              const fakeFile: TestFileData | undefined = fileDataMap.find((fileData: TestFileData) => fileData.filename === filename);
+              const content: string | undefined = fakeFile ? fakeFile.content : undefined;
+              const toUse: string | undefined = (hText != null && hText !== '')
+                ? (content !== undefined ? twine.getHeaderSection(content, hText) : undefined)
+                : content;
+              let mdastContent: any;
+              if (toUse === undefined) {
+                mdastContent = undefined;
+              } else if (toUse.length === 0) {
+                mdastContent = '';
+              } else {
+                mdastContent = processor.parse(toUse);
+              }
+              // reset stack before leaving
+              cycleStack = [];
+              return mdastContent;
+            },
+          }))
+        // allowDangerousHtml on remark-rehype ONLY (not on the stringifier):
+        // raw html nodes then REACH rehype-stringify, which -- without its own
+        // allowDangerousHtml -- serializes them as escaped text. that is the
+        // spec's pinned escaped-passthrough form; the default instead DROPS
+        // raw html entirely (the `<b>` would vanish from malformed/unclosed rows).
+          .use(remarkRehype, { allowDangerousHtml: true })
+          .use(rehypeStringify);
         /* eslint-enable indent */
         // go
         const actlHtml: string = String(processor.processSync(input));

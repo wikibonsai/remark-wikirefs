@@ -16,10 +16,10 @@ declare module 'mdast-util-from-markdown' {
 }
 
 // a note on duplicate node data:
-// 
+//
 // it might feel like some data properties commit data duplicatation
 // (because they do), but this is intentional.
-// 
+//
 // the 'item' data property provides the end-user with a more direct means of
 // inspecting the shape of the wikiref data, as opposed to sifting through
 // html properties (hName, hProperties, hChildren...) to figure it out.

@@ -1,7 +1,7 @@
 // patch visit-related dependencies in order to add 'visitNodeType'.
-// 
+//
 // from: https://github.com/benrbray/remark-cite/blob/master/mdast-util-cite/test/test.ts#L17-L87
-// 
+//
 // https://github.com/syntax-tree/unist-util-visit
 // https://github.com/syntax-tree/unist-util-visit-parents
 
@@ -16,7 +16,7 @@ export enum VisitorAction {
   /** Do not traverse this node's children. */
   SKIP     = 2,
   /** Stop traversal immediately. */
-  EXIT     = 3
+  EXIT     = 3,
 }
 
 function unistIsParent(node: Uni.Node): node is Uni.Parent {

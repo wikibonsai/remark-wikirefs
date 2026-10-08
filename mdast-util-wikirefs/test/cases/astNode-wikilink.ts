@@ -26,7 +26,7 @@ export function validNode(linktype: string = ''): WikiLinkNode {
         dataHref: '/tests/fixtures/fname-a',
         href: '/tests/fixtures/fname-a',
       },
-    }
+    },
   };
 }
 
@@ -51,7 +51,7 @@ export function invalidNode(linktype: string = ''): WikiLinkNode {
       hProperties: {
         className: ['wiki', 'link', 'invalid'],
       },
-    }
+    },
   };
 }
 
@@ -81,7 +81,7 @@ export function labelNode(linktype: string = ''): WikiLinkNode {
         dataHref: '/tests/fixtures/fname-a',
         href: '/tests/fixtures/fname-a',
       },
-    }
+    },
   };
 }
 
@@ -112,7 +112,7 @@ export function headerNode(linktype: string = '', headerVal: string = 'header'):
         dataHref: href,
         href,
       },
-    }
+    },
   };
 }
 

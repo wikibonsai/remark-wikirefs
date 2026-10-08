@@ -7,7 +7,6 @@ import { syntaxWikiRefs, htmlWikiRefs } from '../../src';
 import type { WikiRefsOptions } from '../../src/util/types';
 
 
-
 let mockOpts: Partial<WikiRefsOptions>;
 
 function run(contextMsg: string, tests: WikiRefTestCase[]): void {

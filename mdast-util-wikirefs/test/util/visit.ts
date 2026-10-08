@@ -13,7 +13,7 @@ import {
 export function visitNodeType<S extends string, N extends Uni.Node & { type: S }>(
   tree: Uni.Node,
   type: S,
-  visitor: Visitor<N>
+  visitor: Visitor<N>,
 ): void {
   // filter nodes by type
   function predicate(node: Uni.Node): node is N {

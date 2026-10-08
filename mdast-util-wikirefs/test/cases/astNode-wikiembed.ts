@@ -31,8 +31,8 @@ export const embedMarkDownNodeSingle: WikiEmbedNode = {
       data: {
         hName: 'div',
         hProperties: {
-          className: ['embed-title']
-        }
+          className: ['embed-title'],
+        },
       },
       children: [{
         type: 'a',
@@ -42,12 +42,12 @@ export const embedMarkDownNodeSingle: WikiEmbedNode = {
             className: ['wiki', 'embed'],
             href: '/tests/fixtures/embed-doc',
             dataHref: '/tests/fixtures/embed-doc',
-          }
+          },
         },
         children: [{
           type: 'text',
           value: 'embedded document',
-        }]
+        }],
       }],
     },
     {
@@ -55,8 +55,8 @@ export const embedMarkDownNodeSingle: WikiEmbedNode = {
       data: {
         hName: 'div',
         hProperties: {
-          className: ['embed-link']
-        }
+          className: ['embed-link'],
+        },
       },
       children: [{
         type: 'a',
@@ -66,7 +66,7 @@ export const embedMarkDownNodeSingle: WikiEmbedNode = {
             className: ['embed-link-icon'],
             href: '/tests/fixtures/embed-doc',
             dataHref: '/tests/fixtures/embed-doc',
-          }
+          },
         },
         children: [{
           type: 'i',
@@ -74,8 +74,8 @@ export const embedMarkDownNodeSingle: WikiEmbedNode = {
             hName: 'i',
             hProperties: {
               className: ['link-icon'],
-            }
-          }
+            },
+          },
         }],
       }],
     },
@@ -84,8 +84,8 @@ export const embedMarkDownNodeSingle: WikiEmbedNode = {
       data: {
         hName: 'div',
         hProperties: {
-          className: ['embed-content']
-        }
+          className: ['embed-content'],
+        },
       },
       children: [{
         type: 'root',
@@ -106,7 +106,7 @@ export const embedMarkDownNodeSingle: WikiEmbedNode = {
               start: { column: 1, line: 1, offset: 0 },
               end: { column: 22, line: 1, offset: 21 },
             },
-          }]
+          }],
         }],
       }],
     },
@@ -135,8 +135,8 @@ export const embedInvalidMarkDownNodeSingle: WikiEmbedNode = {
       data: {
         hName: 'div',
         hProperties: {
-          className: ['embed-title']
-        }
+          className: ['embed-title'],
+        },
       },
       children: [{
         type: 'a',
@@ -146,12 +146,12 @@ export const embedInvalidMarkDownNodeSingle: WikiEmbedNode = {
             className: ['wiki', 'embed'],
             href: '/tests/fixtures/invalid.abc',
             dataHref: '/tests/fixtures/invalid.abc',
-          }
+          },
         },
         children: [{
           type: 'text',
           value: 'invalid.abc',
-        }]
+        }],
       }],
     },
     {
@@ -159,8 +159,8 @@ export const embedInvalidMarkDownNodeSingle: WikiEmbedNode = {
       data: {
         hName: 'div',
         hProperties: {
-          className: ['embed-link']
-        }
+          className: ['embed-link'],
+        },
       },
       children: [{
         type: 'a',
@@ -170,7 +170,7 @@ export const embedInvalidMarkDownNodeSingle: WikiEmbedNode = {
             className: ['embed-link-icon'],
             href: '/tests/fixtures/invalid.abc',
             dataHref: '/tests/fixtures/invalid.abc',
-          }
+          },
         },
         children: [{
           type: 'i',
@@ -178,7 +178,7 @@ export const embedInvalidMarkDownNodeSingle: WikiEmbedNode = {
             hName: 'i',
             hProperties: {
               className: ['link-icon'],
-            }
+            },
           },
         }],
       }],
@@ -188,8 +188,8 @@ export const embedInvalidMarkDownNodeSingle: WikiEmbedNode = {
       data: {
         hName: 'div',
         hProperties: {
-          className: ['embed-content']
-        }
+          className: ['embed-content'],
+        },
       },
       children: [{
         type: 'text',
@@ -228,8 +228,8 @@ export const embedMediaAudioNodeSingle: WikiEmbedNode = {
         controls: true,
         type: 'audio/mp3',
         src: '/tests/fixtures/audio.mp3',
-      }
-    }
+      },
+    },
   }],
 };
 
@@ -259,8 +259,8 @@ export const embedMediaImageNodeSingle: WikiEmbedNode = {
         className: ['embed-image'],
         alt: 'image.png',
         src: '/tests/fixtures/image.png',
-      }
-    }
+      },
+    },
   }],
 };
 
@@ -291,8 +291,8 @@ export const embedMediaVideoNodeSingle: WikiEmbedNode = {
         controls: true,
         type: 'video/mp4',
         src: '/tests/fixtures/video.mp4',
-      }
-    }
+      },
+    },
   }],
 };
 
@@ -319,8 +319,8 @@ export const embedMarkDownNodeSingleWithHeader: WikiEmbedNode = {
       data: {
         hName: 'div',
         hProperties: {
-          className: ['embed-title']
-        }
+          className: ['embed-title'],
+        },
       },
       children: [{
         type: 'a',
@@ -330,12 +330,12 @@ export const embedMarkDownNodeSingleWithHeader: WikiEmbedNode = {
             className: ['wiki', 'embed'],
             href: '/tests/fixtures/doc-w-header#header-text',
             dataHref: '/tests/fixtures/doc-w-header#header-text',
-          }
+          },
         },
         children: [{
           type: 'text',
           value: 'document with header text',
-        }]
+        }],
       }],
     },
     {
@@ -343,8 +343,8 @@ export const embedMarkDownNodeSingleWithHeader: WikiEmbedNode = {
       data: {
         hName: 'div',
         hProperties: {
-          className: ['embed-link']
-        }
+          className: ['embed-link'],
+        },
       },
       children: [{
         type: 'a',
@@ -354,7 +354,7 @@ export const embedMarkDownNodeSingleWithHeader: WikiEmbedNode = {
             className: ['embed-link-icon'],
             href: '/tests/fixtures/doc-w-header#header-text',
             dataHref: '/tests/fixtures/doc-w-header#header-text',
-          }
+          },
         },
         children: [{
           type: 'i',
@@ -362,8 +362,8 @@ export const embedMarkDownNodeSingleWithHeader: WikiEmbedNode = {
             hName: 'i',
             hProperties: {
               className: ['link-icon'],
-            }
-          }
+            },
+          },
         }],
       }],
     },
@@ -372,8 +372,8 @@ export const embedMarkDownNodeSingleWithHeader: WikiEmbedNode = {
       data: {
         hName: 'div',
         hProperties: {
-          className: ['embed-content']
-        }
+          className: ['embed-content'],
+        },
       },
       children: [{
         type: 'root',
@@ -394,7 +394,7 @@ export const embedMarkDownNodeSingleWithHeader: WikiEmbedNode = {
               start: { column: 1, line: 1, offset: 0 },
               end: { column: 16, line: 1, offset: 15 },
             },
-          }]
+          }],
         }],
       }],
     },

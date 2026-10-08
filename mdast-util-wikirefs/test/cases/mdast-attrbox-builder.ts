@@ -20,7 +20,7 @@ export const mdastAttrBoxCases: TestCaseMdastBuilder[] = [
     inNodes: [
       attrboxDataNode['merge-1a'],
       attrboxDataNode['merge-1b'],
-      attrboxDataNode['merge-2c']
+      attrboxDataNode['merge-2c'],
     ],
     outNode: attrboxNode['merged'],
   },

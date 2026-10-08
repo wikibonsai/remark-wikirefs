@@ -27,7 +27,7 @@ export function syntaxWikiRefs(opts?: Partial<WikiRefsOptions>): Extension {
   const wikiRefsPlugins: Extension[] = [] as Extension[];
   if (fullOpts.attrs && fullOpts.attrs.enable) {
     wikiRefsPlugins.push(syntaxWikiAttrs(fullOpts as Partial<WikiRefsOptions>));
-  } 
+  }
   if (fullOpts.links && fullOpts.links.enable) {
     wikiRefsPlugins.push(syntaxWikiLinks(fullOpts as Partial<WikiRefsOptions>));
   }

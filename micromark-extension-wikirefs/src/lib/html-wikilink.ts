@@ -25,7 +25,7 @@ export function htmlWikiLinks(opts: Partial<WikiRefsOptions>): HtmlExtension {
       wikiLinkHeaderTxt: exitHeaderTxt,
       wikiLinkLabelTxt: exitLabelTxt,
       wikiLink: exitWikiLink,
-    }
+    },
   };
 
   function enterWikiLink (this: CompileContext): void {
@@ -63,13 +63,13 @@ export function htmlWikiLinks(opts: Partial<WikiRefsOptions>): HtmlExtension {
   }
 
   // an element like this should be built:
-  // 
+  //
   // typed
-  // 
+  //
   // <a class="wiki link reftype__linktype doctype__doctype" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>
-  // 
+  //
   // untyped
-  // 
+  //
   // <a class="wiki link doctype__doctype" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>
 
   function exitWikiLink (this: CompileContext): void {

@@ -26,7 +26,7 @@ export interface TestCaseMdastBuilder {
   error?: boolean;  // test reflects an error state
   opts?: any;       // options
   inNodes:          // ast nodes
-    (Partial<AttrBoxDataNode>
+  (Partial<AttrBoxDataNode>
     | {             // base expected properties
       type: string,
       data: any,

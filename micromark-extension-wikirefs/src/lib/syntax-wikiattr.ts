@@ -57,8 +57,8 @@ export function syntaxWikiAttrs(opts?: Partial<WikiRefsOptions>): Extension {
   /* eslint-disable indent */
   // hooks                            // w/ prefix
   const hooks: Code[] = ([] as Code[]).concat([codes.colon])
-                                      // w/out prefix
-                                      .concat(Object.values(refTypeUsableCharCodes));
+  // w/out prefix
+    .concat(Object.values(refTypeUsableCharCodes));
   /* eslint-enable indent */
   // a document construct must NOT share a hook code with a core container, or it
   // hijacks / corrupts the container stack: '>' (blockquote) and the list bullets
@@ -95,29 +95,29 @@ export function syntaxWikiAttrs(opts?: Partial<WikiRefsOptions>): Extension {
       // convert wikiattr token types to caml-friendly token types
       if (events[index][1].type.indexOf(WikiRefToken.wikiAttr) === 0) {
         switch (events[index][1].type as string) {
-        case WikiRefToken.wikiAttr:
-          if (events[index][0] === 'enter') {
-            if (useCaml) {
-              events[index][1].type = 'attrBox';
-            } else {
-              events[index][1].type = 'wikiAttrBox';
+          case WikiRefToken.wikiAttr:
+            if (events[index][0] === 'enter') {
+              if (useCaml) {
+                events[index][1].type = 'attrBox';
+              } else {
+                events[index][1].type = 'wikiAttrBox';
+              }
             }
-          }
-          if (events[index][0] === 'exit') {
-            if (useCaml) {
-              events[index][1].type = 'attrBox';
-            } else {
-              events[index][1].type = 'wikiAttrBox';
+            if (events[index][0] === 'exit') {
+              if (useCaml) {
+                events[index][1].type = 'attrBox';
+              } else {
+                events[index][1].type = 'wikiAttrBox';
+              }
             }
-          }
-          break;
-        case WikiRefToken.wikiAttrTypeTxt:
-          events[index][1].type = 'wikiAttrKey';
-          break;
-        case WikiRefToken.wikiAttrFileNameTxt:
-          events[index][1].type = 'wikiAttrVal';
-          break;
-        default: { break; }
+            break;
+          case WikiRefToken.wikiAttrTypeTxt:
+            events[index][1].type = 'wikiAttrKey';
+            break;
+          case WikiRefToken.wikiAttrFileNameTxt:
+            events[index][1].type = 'wikiAttrVal';
+            break;
+          default: { break; }
         }
       }
     }

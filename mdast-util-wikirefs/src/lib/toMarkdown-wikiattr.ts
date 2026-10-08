@@ -82,10 +82,10 @@ export function toMarkdownWikiAttrs(opts: Partial<wikirefsExtension.WikiRefsOpti
       // attrtype / key
       /* eslint-disable indent */
       const nodeAttrType: string = safe(
-                                          context, // todo: 'context' -> 'state' (see: https://github.com/syntax-tree/mdast-util-to-markdown/commit/e812c7954f8b8ea5dd68476c856cbfd7cc4c442b)
-                                          attrtype,
-                                          { before: ':', after: ':' } as SafeOptions,
-                                        );
+        context, // todo: 'context' -> 'state' (see: https://github.com/syntax-tree/mdast-util-to-markdown/commit/e812c7954f8b8ea5dd68476c856cbfd7cc4c442b)
+        attrtype,
+        { before: ':', after: ':' } as SafeOptions,
+      );
       /* eslint-enable indent */
       if (nodeAttrType) {
         if (prefixed) {
@@ -102,10 +102,10 @@ export function toMarkdownWikiAttrs(opts: Partial<wikirefsExtension.WikiRefsOpti
         const isLastItem: boolean = (i === (wikiAttrPayLoad.length - 1));
         /* eslint-disable indent */
         const nodeFileName: string = safe(
-                                            context,
-                                            wikiAttrPayLoad[i].filename,
-                                            { before: '[', after: ']' } as SafeOptions,
-                                          );
+          context,
+          wikiAttrPayLoad[i].filename,
+          { before: '[', after: ']' } as SafeOptions,
+        );
         /* eslint-enable indent */
         // single item or list comma-separated
         if ((wikiAttrPayLoad.length === 1) || (listKind === 'comma')) {

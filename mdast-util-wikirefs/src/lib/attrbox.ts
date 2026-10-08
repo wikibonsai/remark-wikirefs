@@ -87,7 +87,7 @@ export function initWikiAttrBox(tree: Uni.Node, opts?: Partial<wikirefsExtension
 }
 
 // hProperties are meant to build an element like this:
-// 
+//
 // <aside class="attrbox">
 //    <dl>
 //      <dt>attrtype</dt>

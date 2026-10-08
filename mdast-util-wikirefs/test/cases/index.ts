@@ -13,12 +13,12 @@ import { mdastAttrBoxCases } from './mdast-attrbox-builder.js';
 
 /* eslint-disable indent */
 const mdastWikiAttrCases : TestCaseMdast[] = ([] as TestCaseMdast[]).concat(mdastWikiAttrUnprefixedCases)
-                                                                    .concat(mdastWikiAttrPrefixedCases);
+  .concat(mdastWikiAttrPrefixedCases);
 const mdastWikiLinkCases : TestCaseMdast[] = ([] as TestCaseMdast[]).concat(mdastWikiLinkTypedCases)
-                                                                    .concat(mdastWikiLinkUntypedCases);
+  .concat(mdastWikiLinkUntypedCases);
 const mdastCases         : TestCaseMdast[] = ([] as TestCaseMdast[]).concat(mdastWikiAttrCases)
-                                                                    .concat(mdastWikiLinkCases)
-                                                                    .concat(mdastWikiEmbedCases);
+  .concat(mdastWikiLinkCases)
+  .concat(mdastWikiEmbedCases);
 const mdastBuilderCases  : TestCaseMdastBuilder[] = ([] as TestCaseMdastBuilder[]).concat(mdastAttrBoxCases);
 /* eslint-enable indent */
 

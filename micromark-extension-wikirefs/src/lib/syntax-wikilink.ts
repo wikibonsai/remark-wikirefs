@@ -82,7 +82,7 @@ export function syntaxWikiLinks(opts?: Partial<WikiRefsOptions>): Extension {
 
     // each function is given an 'end', 'invalid', and 'continue' comment
     // to help guide the eye more quickly to the desired line...:
-    // 
+    //
     // 'end'     : is the condition by which to kick out of this function.
     // 'invalid' : are checks on whether or not to kick out and invalidate the current token ('nok')
     // 'continue': continue on to the next function ('ok')
@@ -201,7 +201,7 @@ export function syntaxWikiLinks(opts?: Partial<WikiRefsOptions>): Extension {
       // continue
       // one whitespace is allowed for padding between
       // linktype marker '::' and left marker '[['
-      // todo: 
+      // todo:
       // 	- padding? https://github.com/micromark/micromark-extension-math/blob/main/dev/lib/math-text.js#L169
       // 	- factorySpace? https://github.com/micromark/micromark-extension-math/blob/main/dev/lib/math-flow.js#L162
       if (!consumedLinkTypeWhiteSpace && (cursorLeftMarker === 0) && markdownSpace(code)) {

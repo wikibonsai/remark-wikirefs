@@ -12,7 +12,7 @@ export function remarkV13Warning(context: any): boolean {
   ) {
     warningIssued = true;
     console.warn(
-      '[remark-wikirefs] Warning: please upgrade to remark 13 to use this plugin'
+      '[remark-wikirefs] Warning: please upgrade to remark 13 to use this plugin',
     );
   }
   return warningIssued;

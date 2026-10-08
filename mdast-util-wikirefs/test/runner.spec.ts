@@ -80,7 +80,7 @@ function runFromMarkdown(contextMsg: string, tests: TestCaseMdast[]): void {
                 cycleStack = [];
                 return mdastContent;
               }
-            }
+            },
           });
           return fromMarkdown(content, {
             extensions: [wikirefsExtension.syntaxWikiRefs()],

@@ -48,17 +48,17 @@ export function toMarkdownWikiEmbeds (opts?: Partial<wikirefsExtension.WikiRefsO
     // init vars
     /* eslint-disable indent */
     const nodeFileName: string = safe(
-                                        context,
-                                        node.data.item.filename,
-                                        { before: '[', after: ']' } as SafeOptions,
-                                     );
+      context,
+      node.data.item.filename,
+      { before: '[', after: ']' } as SafeOptions,
+    );
     const nodeHeader: string | undefined = (node.data.item.header != null && node.data.item.header !== '')
-                                            ? safe(
-                                                    context,
-                                                    node.data.item.header,
-                                                    { before: '#', after: ']' } as SafeOptions,
-                                                   )
-                                            : undefined;
+      ? safe(
+        context,
+        node.data.item.header,
+        { before: '#', after: ']' } as SafeOptions,
+      )
+      : undefined;
     /* eslint-enable indent */
     let value: string = wikirefs.CONST.MARKER.EMBED + wikirefs.CONST.MARKER.OPEN + nodeFileName;
     if (nodeHeader) {

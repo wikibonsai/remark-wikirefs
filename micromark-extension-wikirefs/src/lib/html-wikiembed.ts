@@ -28,7 +28,7 @@ export function htmlWikiEmbeds(opts: Partial<WikiRefsOptions>): HtmlExtension {
       wikiEmbedLabelTxt: exitLabelTxt,
       wikiEmbed: exitWikiEmbed,
       wikiEmbedText: exitWikiEmbed,
-    }
+    },
   };
 
   function enterWikiEmbed (this: CompileContext): void {

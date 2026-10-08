@@ -25,7 +25,7 @@ export function fromMarkdownWikiLinks(opts?: Partial<wikirefsExtension.WikiRefsO
       wikiLinkHeaderTxt: exitHeaderTxt,
       wikiLinkLabelTxt: exitLabelTxt,
       wikiLink: exitWikiLink,
-    }
+    },
   } as FromMarkdownExtension;
 
   function exitHeaderTxt (this: CompileContext, token: Token): void {
@@ -77,13 +77,13 @@ export function fromMarkdownWikiLinks(opts?: Partial<wikirefsExtension.WikiRefsO
   }
 
   // hProperties are meant to build an element like this:
-  // 
+  //
   // typed
-  // 
+  //
   // <a class="wiki link type reftype__linktype doctype__doctype" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>
-  // 
+  //
   // untyped
-  // 
+  //
   // <a class="wiki link doctype__doctype" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>
 
   function exitWikiLink (this: CompileContext, token: Token): void {
@@ -140,8 +140,8 @@ export function fromMarkdownWikiLinks(opts?: Partial<wikirefsExtension.WikiRefsO
       // linktype
       /* eslint-disable indent */
       const linktype: string | undefined = wikiLink.data.item.linktype
-                                            ? wikiLink.data.item.linktype
-                                            : undefined;
+        ? wikiLink.data.item.linktype
+        : undefined;
       /* eslint-enable indent */
       if (linktype !== undefined && linktype.length !== 0) {
         const type: string = fullOpts.cssNames.type;

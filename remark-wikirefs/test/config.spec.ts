@@ -32,44 +32,44 @@ function runMkdnToHtml(contextMsg: string, tests: WikiRefTestCase[]): void {
         // setup
         /* eslint-disable indent */
         const processor: Processor = unified().use(remarkParse)
-                                              .use(remarkGfm)
-                                              .use(remarkWikiRefs, defu(test.opts, {
-                                                ...mockOpts,
-                                                resolveEmbedContent: (_env: unknown, filename: string, hText?: string | undefined): (string | any | undefined) => {
-                                                  // markdown-only
-                                                  if (wikirefs.isMedia(filename)) { return; }
-                                                  // cycle detection
-                                                  if (!cycleStack) {
-                                                    cycleStack = [];
-                                                  } else {
-                                                    if (cycleStack.includes(filename)) {
-                                                      // reset stack before leaving
-                                                      cycleStack = [];
-                                                      return { type: 'text', value: 'cycle detected'};
-                                                    }
-                                                  }
-                                                  // get content
-                                                  const fakeFile: TestFileData | undefined = fileDataMap.find((fileData: TestFileData) => fileData.filename === filename);
-                                                  const content: string | undefined = fakeFile ? fakeFile.content : undefined;
-                                                  const toUse: string | undefined = (hText != null && hText !== '')
-                                                    ? (content !== undefined ? twine.getHeaderSection(content, hText) : undefined)
-                                                    : content;
-                                                  let mdastContent: any;
-                                                  cycleStack.push(filename);
-                                                  if (toUse === undefined) {
-                                                    mdastContent = undefined;
-                                                  } else if (toUse.length === 0) {
-                                                    mdastContent = '';
-                                                  } else {
-                                                    mdastContent = processor.parse(toUse);
-                                                  }
-                                                  // reset stack before leaving
-                                                  cycleStack = [];
-                                                  return mdastContent;
-                                                },
-                                              }))
-                                              .use(remarkRehype)
-                                              .use(rehypeStringify);
+          .use(remarkGfm)
+          .use(remarkWikiRefs, defu(test.opts, {
+            ...mockOpts,
+            resolveEmbedContent: (_env: unknown, filename: string, hText?: string | undefined): (string | any | undefined) => {
+              // markdown-only
+              if (wikirefs.isMedia(filename)) { return; }
+              // cycle detection
+              if (!cycleStack) {
+                cycleStack = [];
+              } else {
+                if (cycleStack.includes(filename)) {
+                  // reset stack before leaving
+                  cycleStack = [];
+                  return { type: 'text', value: 'cycle detected'};
+                }
+              }
+              // get content
+              const fakeFile: TestFileData | undefined = fileDataMap.find((fileData: TestFileData) => fileData.filename === filename);
+              const content: string | undefined = fakeFile ? fakeFile.content : undefined;
+              const toUse: string | undefined = (hText != null && hText !== '')
+                ? (content !== undefined ? twine.getHeaderSection(content, hText) : undefined)
+                : content;
+              let mdastContent: any;
+              cycleStack.push(filename);
+              if (toUse === undefined) {
+                mdastContent = undefined;
+              } else if (toUse.length === 0) {
+                mdastContent = '';
+              } else {
+                mdastContent = processor.parse(toUse);
+              }
+              // reset stack before leaving
+              cycleStack = [];
+              return mdastContent;
+            },
+          }))
+          .use(remarkRehype)
+          .use(rehypeStringify);
         /* eslint-enable indent */
         // go
         const actlHtml: string = String(processor.processSync(mkdn));

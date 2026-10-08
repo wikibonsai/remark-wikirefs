@@ -51,29 +51,29 @@ export function toMarkdownWikiLinks (opts?: Partial<wikirefsExtension.WikiRefsOp
     // init vars
     /* eslint-disable indent */
     const nodeFileName: string = safe(
-                                        context,
-                                        node.data.item.filename,
-                                        { before: '[', after: ']' } as SafeOptions,
-                                     );
+      context,
+      node.data.item.filename,
+      { before: '[', after: ']' } as SafeOptions,
+    );
     const nodeLinkType: string = safe(
-                                        context,
-                                        node.data.item.linktype,
-                                        { before: ':', after: ':' } as SafeOptions,
-                                     );
+      context,
+      node.data.item.linktype,
+      { before: ':', after: ':' } as SafeOptions,
+    );
     const nodeLabel: string | undefined = (node.data.item.label && node.data.item.label !== '')
-                                            ? safe(
-                                                    context,
-                                                    node.data.item.label,
-                                                    { before: '|', after: ']' } as SafeOptions,
-                                                   )
-                                            : undefined;
+      ? safe(
+        context,
+        node.data.item.label,
+        { before: '|', after: ']' } as SafeOptions,
+      )
+      : undefined;
     const nodeHeader: string | undefined = (node.data.item.header != null && node.data.item.header !== '')
-                                            ? safe(
-                                                    context,
-                                                    node.data.item.header,
-                                                    { before: '#', after: ']' } as SafeOptions,
-                                                   )
-                                            : undefined;
+      ? safe(
+        context,
+        node.data.item.header,
+        { before: '#', after: ']' } as SafeOptions,
+      )
+      : undefined;
     /* eslint-enable indent */
     // build string value
     let value: string = '';

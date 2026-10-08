@@ -58,7 +58,7 @@ export const attrboxNodeSingle: AttrBoxNode = {
                       dataHref: '/tests/fixtures/fname-a',
                       href: '/tests/fixtures/fname-a',
                     },
-                  }
+                  },
                 },
               ],
             },
@@ -139,8 +139,8 @@ export const attrboxNodeList: AttrBoxNode = {
                       dataHref: '/tests/fixtures/fname-a',
                       href: '/tests/fixtures/fname-a',
                     },
-                  }
-                }
+                  },
+                },
               ],
             },
             {
@@ -161,7 +161,7 @@ export const attrboxNodeList: AttrBoxNode = {
                     type: 'text',
                     value: 'title b',
                   }],
-                }
+                },
               ],
             },
             {
@@ -182,14 +182,14 @@ export const attrboxNodeList: AttrBoxNode = {
                     type: 'text',
                     value: 'title c',
                   }],
-                }
+                },
               ],
             },
           ],
         },
       ],
     } as AttrBoxListNode,
-  ]
+  ],
 };
 
 export const attrboxNodeMerged: AttrBoxNode = {
@@ -223,7 +223,7 @@ export const attrboxNodeMerged: AttrBoxNode = {
           htmlText: 'title c',
           baseUrl: '',
         },
-      ]
+      ],
     },
     hName: 'aside',
     hProperties: {
@@ -264,8 +264,8 @@ export const attrboxNodeMerged: AttrBoxNode = {
                       dataHref: '/tests/fixtures/fname-a',
                       href: '/tests/fixtures/fname-a',
                     },
-                  }
-                }
+                  },
+                },
               ],
             },
             {
@@ -286,7 +286,7 @@ export const attrboxNodeMerged: AttrBoxNode = {
                     type: 'text',
                     value: 'title b',
                   }],
-                }
+                },
               ],
             },
           ],
@@ -321,14 +321,14 @@ export const attrboxNodeMerged: AttrBoxNode = {
                     type: 'text',
                     value: 'title c',
                   }],
-                }
+                },
               ],
             },
           ],
         },
       ],
     } as AttrBoxListNode,
-  ]
+  ],
 };
 
 export const attrboxNode = {

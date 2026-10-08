@@ -16,7 +16,7 @@ export function toMarkdownWikiRefs(opts?: Partial<wikirefsExtension.WikiRefsOpti
   const wikiRefsPlugins: ToMarkdownExtension[] = [] as ToMarkdownExtension[];
   if (fullOpts.attrs && fullOpts.attrs.enable) {
     wikiRefsPlugins.push(toMarkdownWikiAttrs(fullOpts as Partial<wikirefsExtension.WikiRefsOptions>));
-  } 
+  }
   if (fullOpts.links && fullOpts.links.enable) {
     wikiRefsPlugins.push(toMarkdownWikiLinks(fullOpts as Partial<wikirefsExtension.WikiRefsOptions>));
   }

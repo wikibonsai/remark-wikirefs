@@ -35,7 +35,7 @@ export function fromMarkdownWikiEmbeds(opts?: Partial<wikirefsExtension.WikiRefs
       wikiEmbedLabelTxt: exitLabelTxt,
       wikiEmbed: exitWikiEmbed,
       wikiEmbedText: exitWikiEmbed,
-    }
+    },
   } as FromMarkdownExtension;
 
   function exitHeaderTxt (this: CompileContext, token: Token): void {
@@ -178,7 +178,7 @@ export function fromMarkdownWikiEmbeds(opts?: Partial<wikirefsExtension.WikiRefs
               type: `audio/${mime}`,
               // src: if 'htmlHref' exists, add below...
             },
-          }
+          },
         });
       // image
       } else if (twine.IMAGE_EXTS.has(mediaExt)) {
@@ -192,7 +192,7 @@ export function fromMarkdownWikiEmbeds(opts?: Partial<wikirefsExtension.WikiRefs
               // src (if 'htmlHref') then alt are added below, IN THAT ORDER (spec:
               // `<img class="embed-image" src="..." alt="...">`).
             },
-          }
+          },
         });
       // video
       } else if (twine.VIDEO_EXTS.has(mediaExt)) {
@@ -207,7 +207,7 @@ export function fromMarkdownWikiEmbeds(opts?: Partial<wikirefsExtension.WikiRefs
               type: `video/${mime}`,
               // src: if 'htmlHref' exists, add below...
             },
-          }
+          },
         });
       // invalid ()
       // note: this is probably not technically possible (due to 'wikirefs.isMedia()' check)
@@ -254,7 +254,7 @@ export function fromMarkdownWikiEmbeds(opts?: Partial<wikirefsExtension.WikiRefs
           hProperties: {
             className: [fullOpts.cssNames.embedTitle],
           },
-        }
+        },
       });
       wikiEmbed.children[0].children.push({
         type: 'a',
@@ -299,7 +299,7 @@ export function fromMarkdownWikiEmbeds(opts?: Partial<wikirefsExtension.WikiRefs
           hProperties: {
             className: [fullOpts.cssNames.embedLink],
           },
-        }
+        },
       });
       wikiEmbed.children[1].children.push({
         type: 'a',
@@ -309,8 +309,8 @@ export function fromMarkdownWikiEmbeds(opts?: Partial<wikirefsExtension.WikiRefs
             hName: 'i',
             hProperties: {
               className: [fullOpts.cssNames.linkIcon],
-            }
-          }
+            },
+          },
         }],
         data: {
           hName: 'a',
@@ -334,7 +334,7 @@ export function fromMarkdownWikiEmbeds(opts?: Partial<wikirefsExtension.WikiRefs
           hProperties: {
             className: [fullOpts.cssNames.embedContent],
           },
-        }
+        },
       });
       // embed content
       if (fullOpts.resolveEmbedContent) {

@@ -48,10 +48,10 @@ function runMalformed(contextMsg: string, tests: MalformedTest[]): void {
         // setup
         /* eslint-disable indent */
         const processor: Processor = unified().use(remarkParse)
-                                              .use(remarkGfm)
-                                              .use(plugin, defu({}, mockOpts))
-                                              .use(remarkRehype)
-                                              .use(rehypeStringify);
+          .use(remarkGfm)
+          .use(plugin, defu({}, mockOpts))
+          .use(remarkRehype)
+          .use(rehypeStringify);
         /* eslint-enable indent */
         // go -- (a) processing does not throw
         let actlHtml: string = '';

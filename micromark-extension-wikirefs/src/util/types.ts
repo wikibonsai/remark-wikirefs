@@ -82,7 +82,7 @@ export interface WikiRefsOptions {
 
 export type AttrData = {
   [key: string]: WikiAttrData[];
-}
+};
 
 // same in remark-caml
 // todo: link
@@ -107,7 +107,7 @@ export type WikiLinkData = {
   label: string | undefined;
   htmlHref: string;
   htmlText: string;
-}
+};
 
 export type WikiEmbedData = {
   doctype: string;
@@ -115,7 +115,7 @@ export type WikiEmbedData = {
   header: string | undefined;
   media?: string;   // absent = note-embed (markdown is not a media kind)
   htmlHref: string;
-}
+};
 
 // micromark-util-types >=1.1 narrowed 'getData'/'setData' to 'keyof CompileData',
 // so the compile-data keys this extension stashes must be declared via module
