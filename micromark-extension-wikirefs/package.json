@@ -20,52 +20,34 @@
   "module": "./dist/index.js",
   "browser": "./dist/index.js",
   "scripts": {
-    "build": "rollup -c",
-    "clean": "npx del dist",
+    "build": "rollup -c && tsc -p tsconfig.build.json",
+    "clean": "del dist",
     "rebuild": "yarn clean && yarn build",
-    "lint": "eslint ./src ./test --ext .ts",
+    "lint": "eslint ./src ./test -f ./eslint.formatter.mjs",
+    "format": "eslint --config eslint.config.stylistic.mjs -f ./eslint.format.formatter.mjs ./src ./test",
+    "format:fix": "eslint --config eslint.config.stylistic.mjs -f ./eslint.format.formatter.mjs --fix ./src ./test",
     "pretest": "yarn rebuild",
-    "test": "mocha",
-    "test:cli-conf": "mocha -r ts-node/register -n experimental-specifier-resolution=node,loader=ts-node/esm 'test/**/*.spec.ts'"
+    "test": "nyc mocha",
+    "ci": "yarn test && yarn lint && yarn format"
   },
   "dependencies": {
     "@wikibonsai/twine-utils": "^0.0.0",
+    "@wikibonsai/wikirefs": "^0.0.14",
     "defu": "^6.1.7",
     "micromark-factory-space": "^1.0.0",
     "micromark-util-character": "^1.1.0",
     "micromark-util-chunked": "^1.0.0",
     "micromark-util-combine-extensions": "^1.0.0",
     "micromark-util-symbol": "^1.0.1",
-    "micromark-util-types": "^1.0.2",
-    "uvu": "^0.5.6",
-    "@wikibonsai/wikirefs": "^0.0.14"
+    "micromark-util-types": "^1.1.0",
+    "uvu": "^0.5.6"
   },
   "devDependencies": {
-    "@babel/core": "^7.19.3",
-    "@babel/plugin-transform-runtime": "^7.19.1",
-    "@babel/preset-env": "^7.19.4",
-    "@babel/preset-typescript": "^7.18.6",
-    "@babel/runtime": "^7.19.4",
-    "@rollup/plugin-babel": "^5.3.0",
-    "@types/mocha": "^8.2.2",
-    "@types/sinon": "^10.0.13",
-    "@typescript-eslint/eslint-plugin": "^5.42.1",
-    "@typescript-eslint/parser": "^5.42.1",
-    "@wikibonsai/kernel-contract": "^0.0.1",
-    "del-cli": "^3.0.1",
-    "eslint": "^8.27.0",
+    "@wikibonsai/kernel-contract": "portal:../../../base/kernel-contract",
+    "@wikibonsai/soil-kit": "portal:../../../base/soil-kit",
+    "@wikibonsai/wikirefs-spec": "portal:../../../base/wikirefs/spec",
     "micromark": "^3.1.0",
-    "micromark-extension-gfm": "^2.0.1",
-    "mocha": "^10.0.0",
-    "rollup": "^2.47.0",
-    "rollup-plugin-ts": "^3.0.2",
-    "sinon": "^14.0.0",
-    "ts-node": "^10.9.1",
-    "tsx": "^3.10.1",
-    "typescript": "4.7.4",
-    "unified": "^10.1.2",
-    "vfile": "^5.3.5",
-    "@wikibonsai/wikirefs-spec": "^0.0.10-spec"
+    "micromark-extension-gfm": "^2.0.1"
   },
   "keywords": [
     "bidirectional link",
@@ -95,6 +77,12 @@
     "wikiref",
     "wikirefs"
   ],
-  "private": false,
-  "type": "module"
+  "type": "module",
+  "packageManager": "yarn@4.18.1",
+  "types": "./dist/index.d.ts",
+  "resolutions": {
+    "@wikibonsai/twine-utils": "portal:../../../base/twine-utils",
+    "@wikibonsai/wikirefs": "portal:../../../base/wikirefs",
+    "@wikibonsai/kernel-contract": "portal:../../../base/kernel-contract"
+  }
 }
