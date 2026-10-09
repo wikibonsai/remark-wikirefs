@@ -17,3 +17,7 @@ releases/
 
 # vscode
 .vscode/
+
+# Yarn (Berry): provisioned by Corepack from packageManager; nothing under .yarn (any depth: per-subpackage installs)
+.yarn/
+.pnp.*
