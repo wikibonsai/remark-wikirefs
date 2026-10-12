@@ -26,6 +26,7 @@
     "lint": "eslint ./src ./test -f ./eslint.formatter.mjs",
     "format": "eslint --config eslint.config.stylistic.mjs -f ./eslint.format.formatter.mjs ./src ./test",
     "format:fix": "eslint --config eslint.config.stylistic.mjs -f ./eslint.format.formatter.mjs --fix ./src ./test",
+    "doc": "doc",
     "pretest": "yarn rebuild",
     "test": "nyc mocha",
     "ci": "yarn test && yarn lint && yarn format"

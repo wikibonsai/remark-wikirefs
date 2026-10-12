@@ -1284,13 +1284,22 @@ __metadata:
     typescript: "npm:^5.0.0"
     typescript-eslint: "npm:^8.15.0"
   bin:
-    del: ./bin/del.mjs
-    eslint: ./bin/eslint.mjs
-    mocha: ./bin/mocha.mjs
-    nyc: ./bin/nyc.mjs
-    rollup: ./bin/rollup.mjs
-    ts-node: ./bin/ts-node.mjs
-    tsc: ./bin/tsc.mjs
+    before-spec: ./scripts/custom/before-spec.mjs
+    check-strings: ./scripts/custom/strings.mjs
+    complexity: ./scripts/custom/complexity.mjs
+    contrib: ./scripts/custom/contrib.mjs
+    del: ./scripts/bin/del.mjs
+    doc: ./scripts/custom/doc.mjs
+    eslint: ./scripts/bin/eslint.mjs
+    feat: ./scripts/custom/feat.mjs
+    mocha: ./scripts/bin/mocha.mjs
+    nyc: ./scripts/bin/nyc.mjs
+    readme: ./scripts/custom/readme.mjs
+    ref: ./scripts/custom/ref.mjs
+    rollup: ./scripts/bin/rollup.mjs
+    ts-node: ./scripts/bin/ts-node.mjs
+    tsc: ./scripts/bin/tsc.mjs
+    type-placement: ./scripts/custom/type-placement.mjs
   languageName: node
   linkType: soft
 
