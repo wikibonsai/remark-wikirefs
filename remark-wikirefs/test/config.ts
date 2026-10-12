@@ -71,6 +71,7 @@ export function render(opts: Partial<wikirefsExtension.WikiRefsOptions>): (mkdn:
 // (newline-insensitive). `reason` surfaces on mismatch.
 export function run(contextMsg: string, tests: ConfigCase[]): void {
   context(contextMsg, () => {
+
     let i: number = 0;
     for (const test of tests) {
       const desc: string = `[${('00' + (++i)).slice(-3)}] ` + (test.descr || '');
@@ -79,5 +80,6 @@ export function run(contextMsg: string, tests: ConfigCase[]): void {
         assert.strictEqual(actlHtml, test.html.replace(/\n/g, ''), test.reason);
       });
     }
+
   });
 }

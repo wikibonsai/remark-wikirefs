@@ -17,6 +17,7 @@ let i: number = 0;
 
 function run(contextMsg: string, tests: WikiRefTestCase[]): void {
   context(contextMsg, () => {
+
     for(const test of tests) {
       const desc: string = `[${('00' + (++i)).slice(-3)}] ` + (test.descr || '');
       it(desc, () => {
@@ -76,6 +77,7 @@ function run(contextMsg: string, tests: WikiRefTestCase[]): void {
         );
       });
     }
+
   });
 }
 

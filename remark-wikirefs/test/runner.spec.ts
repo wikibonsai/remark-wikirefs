@@ -46,6 +46,7 @@ function normalizeEntityForm(html: string): string {
 
 function runMkdnToMdast(contextMsg: string, tests: TestCaseMdast[]): void {
   context(contextMsg, () => {
+
     for(const test of tests) {
       const desc: string = `[${('00' + (++i)).slice(-3)}] ` + (test.descr || '');
       it(desc, () => {
@@ -105,11 +106,13 @@ function runMkdnToMdast(contextMsg: string, tests: TestCaseMdast[]): void {
         assert.strictEqual(visited, true);
       });
     }
+
   });
 }
 
 function runMkdnToHtml(contextMsg: string, tests: WikiRefTestCase[]): void {
   context(contextMsg, () => {
+
     for(const test of tests) {
       const desc: string = `[${('00' + (++i)).slice(-3)}] ` + (test.descr || '');
       it(desc, () => {
@@ -173,11 +176,13 @@ function runMkdnToHtml(contextMsg: string, tests: WikiRefTestCase[]): void {
         );
       });
     }
+
   });
 }
 
 function runMdastToMkdn(contextMsg: string, tests: TestCaseMdast[]): void {
   context(contextMsg, () => {
+
     for(const test of tests) {
       const desc: string = `[${('00' + (++i)).slice(-3)}] ` + (test.descr || '');
       it(desc, () => {
@@ -219,6 +224,7 @@ function runMdastToMkdn(contextMsg: string, tests: TestCaseMdast[]): void {
         );
       });
     }
+
   });
 }
 
@@ -254,6 +260,7 @@ function runMdastToMkdn(contextMsg: string, tests: TestCaseMdast[]): void {
 
 function runMkdnToHtmlVFile(contextMsg: string, tests: WikiRefTestCase[]): void {
   context(contextMsg, () => {
+
     for(const test of tests) {
       const desc: string = `[${('00' + (++i)).slice(-3)}] ` + (test.descr || '');
       it(desc, () => {
@@ -318,6 +325,7 @@ function runMkdnToHtmlVFile(contextMsg: string, tests: WikiRefTestCase[]): void 
         );
       });
     }
+
   });
 }
 

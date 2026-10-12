@@ -32,6 +32,7 @@ let i: number = 0;
 
 function runMkdnToHtml(contextMsg: string, tests: APITest[]): void {
   context(contextMsg, () => {
+
     for(const test of tests) {
       const desc: string = `[${('00' + (++i)).slice(-3)}] ` + (test.descr || '');
       it(desc, () => {
@@ -91,6 +92,7 @@ function runMkdnToHtml(contextMsg: string, tests: APITest[]): void {
         );
       });
     }
+
   });
 }
 
