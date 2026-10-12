@@ -44,9 +44,12 @@
     "uvu": "^0.5.6"
   },
   "devDependencies": {
+    "@babel/core": "^7.26.0",
+    "@babel/preset-typescript": "^7.26.0",
     "@wikibonsai/kernel-contract": "portal:../../../base/kernel-contract",
     "@wikibonsai/soil-kit": "portal:../../../base/soil-kit",
     "@wikibonsai/wikirefs-spec": "portal:../../../base/wikirefs/spec",
+    "babel-plugin-istanbul": "^6.1.1",
     "micromark": "^3.1.0",
     "micromark-extension-gfm": "^2.0.1"
   },
@@ -85,5 +88,8 @@
     "@wikibonsai/twine-utils": "portal:../../../base/twine-utils",
     "@wikibonsai/wikirefs": "portal:../../../base/wikirefs",
     "@wikibonsai/kernel-contract": "portal:../../../base/kernel-contract"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

@@ -1,0 +1,7 @@
+{
+  "//": "babel-plugin-istanbul instruments the TS at transpile time (see babel-loader.mjs); nyc only collects global.__coverage__ on exit and reports it. so: no re-instrumentation, no sourcemap remap.",
+  "instrument": false,
+  "sourceMap": false,
+  "reporter": ["text", "text-summary"],
+  "skip-full": true
+}
