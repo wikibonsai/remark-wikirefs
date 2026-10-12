@@ -17,5 +17,6 @@
     "test:remark-wikirefs": "cd remark-wikirefs && yarn test",
     "test:mdast-util-wikirefs": "cd mdast-util-wikirefs && yarn test",
     "test": "yarn test:micromark-extension-wikirefs; yarn test:mdast-util-wikirefs; yarn test:remark-wikirefs"
-  }
+  },
+  "packageManager": "yarn@4.18.1"
 }
