@@ -1,6 +1,13 @@
+#! soil-deps
+
 # Dependency directories
 node_modules/
 jspm_packages/
+
+# Yarn (Berry): provisioned by Corepack from packageManager; nothing under .yarn
+# is committed (no binary blob, no cache, no state).
+.yarn/*
+.pnp.*
 
 # Distribution
 dist/
@@ -8,7 +15,6 @@ releases/
 
 # Test output
 .nyc_output/
-coverage/
 
 # Optional npm cache directory
 .npm
@@ -16,9 +22,20 @@ coverage/
 # vim
 *.swp
 
+# macos
+.DS_Store
+
 # vscode
 .vscode/
 
-# Yarn (Berry): provisioned by Corepack from packageManager; nothing under .yarn (any depth: per-subpackage installs)
-.yarn/
-.pnp.*
+# intellij
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+#! /soil-deps
+
+# coverage
+coverage/
