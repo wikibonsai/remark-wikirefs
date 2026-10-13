@@ -43,7 +43,7 @@
     "@babel/preset-typescript": "^7.26.0",
     "@types/unist": "2.0.3",
     "@wikibonsai/kernel-contract": "portal:../../../base/kernel-contract",
-    "@wikibonsai/soil-kit": "portal:../../../base/soil-kit",
+    "@wikibonsai/soil-kit": "portal:../../../base/soil-kit/ts",
     "@wikibonsai/wikirefs-spec": "portal:../../../base/wikirefs/spec",
     "babel-plugin-istanbul": "^6.1.1",
     "defu": "^6.1.7",

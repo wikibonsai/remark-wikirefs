@@ -969,12 +969,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/node@npm:^18.11.0":
-  version: 18.19.130
-  resolution: "@types/node@npm:18.19.130"
+"@types/node@npm:^22.0.0":
+  version: 22.20.5
+  resolution: "@types/node@npm:22.20.5"
   dependencies:
-    undici-types: "npm:~5.26.4"
-  checksum: 10c0/22ba2bc9f8863101a7e90a56aaeba1eb3ebdc51e847cef4a6d188967ab1acbce9b4f92251372fd0329ecb924bbf610509e122c3dfe346c04dbad04013d4ad7d0
+    undici-types: "npm:~6.21.0"
+  checksum: 10c0/0cf61a89c6a69917ab49f976a6bb11a29e3b348a6ae19f5827ceb91d3ade781faab58dcf3b8fa625f975f5d7536b9166ff94e8250c29272c667164f77c28fa88
   languageName: node
   linkType: hard
 
@@ -1289,7 +1289,7 @@ __metadata:
     "@babel/core": "npm:^7.26.0"
     "@babel/preset-typescript": "npm:^7.26.0"
     "@wikibonsai/kernel-contract": "portal:../../../base/kernel-contract"
-    "@wikibonsai/soil-kit": "portal:../../../base/soil-kit"
+    "@wikibonsai/soil-kit": "portal:../../../base/soil-kit/ts"
     "@wikibonsai/twine-utils": "npm:^0.0.0"
     "@wikibonsai/wikirefs": "npm:^0.0.14"
     "@wikibonsai/wikirefs-spec": "portal:../../../base/wikirefs/spec"
@@ -1307,16 +1307,16 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@wikibonsai/soil-kit@portal:../../../base/soil-kit::locator=%40wikibonsai%2Fmicromark-extension-wikirefs%40workspace%3A.":
+"@wikibonsai/soil-kit@portal:../../../base/soil-kit/ts::locator=%40wikibonsai%2Fmicromark-extension-wikirefs%40workspace%3A.":
   version: 0.0.0-use.local
-  resolution: "@wikibonsai/soil-kit@portal:../../../base/soil-kit::locator=%40wikibonsai%2Fmicromark-extension-wikirefs%40workspace%3A."
+  resolution: "@wikibonsai/soil-kit@portal:../../../base/soil-kit/ts::locator=%40wikibonsai%2Fmicromark-extension-wikirefs%40workspace%3A."
   dependencies:
     "@eslint/js": "npm:^9.15.0"
     "@rollup/plugin-commonjs": "npm:^28.0.0"
     "@rollup/plugin-typescript": "npm:^12.1.0"
     "@stylistic/eslint-plugin": "npm:^2.11.0"
     "@types/mocha": "npm:^10.0.0"
-    "@types/node": "npm:^18.11.0"
+    "@types/node": "npm:^22.0.0"
     "@types/sinon": "npm:^17.0.3"
     del-cli: "npm:^5.0.0"
     eslint: "npm:^9.15.0"
@@ -1333,7 +1333,6 @@ __metadata:
     before-spec: ./scripts/custom/before-spec.mjs
     check-strings: ./scripts/custom/strings.mjs
     complexity: ./scripts/custom/complexity.mjs
-    contrib: ./scripts/custom/contrib.mjs
     del: ./scripts/bin/del.mjs
     doc: ./scripts/custom/doc.mjs
     eslint: ./scripts/bin/eslint.mjs
@@ -1343,6 +1342,7 @@ __metadata:
     readme: ./scripts/custom/readme.mjs
     ref: ./scripts/custom/ref.mjs
     rollup: ./scripts/bin/rollup.mjs
+    rulebook: ./scripts/custom/rulebook.mjs
     ts-node: ./scripts/bin/ts-node.mjs
     tsc: ./scripts/bin/tsc.mjs
     type-placement: ./scripts/custom/type-placement.mjs
@@ -4969,10 +4969,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"undici-types@npm:~5.26.4":
-  version: 5.26.5
-  resolution: "undici-types@npm:5.26.5"
-  checksum: 10c0/bb673d7876c2d411b6eb6c560e0c571eef4a01c1c19925175d16e3a30c4c428181fb8d7ae802a261f283e4166a0ac435e2f505743aa9e45d893f9a3df017b501
+"undici-types@npm:~6.21.0":
+  version: 6.21.0
+  resolution: "undici-types@npm:6.21.0"
+  checksum: 10c0/c01ed51829b10aa72fc3ce64b747f8e74ae9b60eafa19a7b46ef624403508a54c526ffab06a14a26b3120d055e1104d7abe7c9017e83ced038ea5cf52f8d5e04
   languageName: node
   linkType: hard
 
