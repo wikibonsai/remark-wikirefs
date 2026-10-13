@@ -39,3 +39,6 @@ out/
 
 # coverage
 coverage/
+
+# nested-package yarn state (root .yarn/* is anchored; cover nested dirs too)
+**/.yarn/
