@@ -123,9 +123,9 @@ export function markdownBullet (code: Code): boolean {
   );
 }
 
-// "const enums are inlined at compile time"
-// https://www.typescriptlang.org/docs/handbook/enums.html#const-enums
-export const enum WikiRefToken {
+// a plain enum, not `const enum`: it must exist at runtime, because consumers that compile
+// one file at a time (babel, esbuild) cannot inline a const enum from another package
+export enum WikiRefToken {
   //                 markers for all                     //
 
   // reftype
@@ -182,7 +182,7 @@ export const enum WikiRefToken {
 // register wikirefs' custom token names with micromark's `TokenTypeMap` so the strict
 // `TokenType = keyof TokenTypeMap` accepts them at `effects.enter()`/`effects.exit()`
 // call sites and in html `Handles` objects. micromark extensions are expected to augment
-// this map; a string `const enum` member is assignable to its own literal type, so passing
+// this map; a string enum member is assignable to its own literal type, so passing
 // `WikiRefToken.X` type-checks against these keys. (the four un-prefixed / renamed tokens
 // below are produced by the wikiattr post-tokenization rename in syntax-wikiattr.ts.)
 declare module 'micromark-util-types' {
