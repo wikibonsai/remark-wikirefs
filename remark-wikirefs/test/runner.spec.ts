@@ -360,7 +360,7 @@ describe('remark-wikirefs', () => {
                         + '</section>\n';
         }
         // wikiattrs not allowed inside
-        if (testcase.descr === 'wikiattr; prefixed; w/ other mkdn constructs; nested; gfm; footnote') {
+        if (testcase.descr === 'mixed; fall-through; wikiattr -> wikilink; prefixed; w/ other mkdn constructs; nested; gfm; footnote') {
           testcase.html = '<p><sup><a href="#user-content-fn-fn" id="user-content-fnref-fn" data-footnote-ref aria-describedby="footnote-label">1</a></sup></p>\n'
                         + '<section data-footnotes class="footnotes"><h2 class="sr-only" id="footnote-label">Footnotes</h2>\n'
                         + '<ol>\n'
@@ -370,7 +370,7 @@ describe('remark-wikirefs', () => {
                         + '</ol>\n'
                         + '</section>\n';
         }
-        if (testcase.descr === 'wikiattr; unprefixed; w/ other mkdn constructs; nested; gfm; footnote') {
+        if (testcase.descr === 'mixed; fall-through; wikiattr -> wikilink; unprefixed; w/ other mkdn constructs; nested; gfm; footnote') {
           testcase.html = '<p><sup><a href="#user-content-fn-fn" id="user-content-fnref-fn" data-footnote-ref aria-describedby="footnote-label">1</a></sup></p>\n'
                         + '<section data-footnotes class="footnotes"><h2 class="sr-only" id="footnote-label">Footnotes</h2>\n'
                         + '<ol>\n'
@@ -416,8 +416,6 @@ describe('remark-wikirefs', () => {
 
   describe('render from content string', () => {
 
-    // full spec set: the old known-fail filter ('mkdn-separated list' / 'mixed caml' descrs)
-    // matched rows that no longer exist in wikirefs-spec -- everything runs.
     runMkdnToHtml('mkdn -> html', wikiRefCases);
     it.skip('mkdn -> html; precision newlines');
 
@@ -425,8 +423,6 @@ describe('remark-wikirefs', () => {
 
   describe('render from vfile', () => {
 
-    // full spec set: the old known-fail filter ('mkdn-separated list' / 'mixed caml' descrs)
-    // matched rows that no longer exist in wikirefs-spec -- everything runs.
     runMkdnToHtmlVFile('vfile mkdn -> html', wikiRefCases);
     it.skip('vfile mkdn -> html; precision newlines');
 
