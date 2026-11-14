@@ -130,18 +130,6 @@ export interface WikiEmbedNode extends Uni.Parent {
   }
 }
 
-export interface EmbedMkdnWrapperNode extends Uni.Parent {
-  type: 'embed-mkdn-wrapper',
-  children: (EmbedMkdnTitleNode |
-             EmbedMkdnLinkNode |
-             EmbedMkdnContentNode)[];
-  data: {
-    // rehype properties
-    hName: 'div',
-    hProperties: any | null;
-  }
-}
-
 export interface EmbedMkdnTitleNode extends Uni.Parent {
   type: 'embed-mkdn-title',
   children: any[]; // <a>
@@ -171,19 +159,7 @@ export interface EmbedMkdnContentNode extends Uni.Parent {
 
 // media
 
-export interface EmbedMediaSpanNode extends Uni.Parent {
-  type: 'embed-media-span',
-  children: (EmbedMediaAudioNode |
-             EmbedMediaImageNode |
-             EmbedMediaVideoNode)[];
-  data: {
-    // rehype properties
-    hName: 'span',
-    hProperties: any | null;
-  }
-}
-
-export interface EmbedMediaAudioNode extends Uni.Parent {
+export interface EmbedMediaAudioNode extends Uni.Node {
   type: 'embed-media-audio',
   data: {
     hName: 'audio',
@@ -191,7 +167,7 @@ export interface EmbedMediaAudioNode extends Uni.Parent {
   }
 }
 
-export interface EmbedMediaImageNode extends Uni.Parent {
+export interface EmbedMediaImageNode extends Uni.Node {
   type: 'embed-media-image',
   data: {
     hName: 'img',
@@ -199,7 +175,7 @@ export interface EmbedMediaImageNode extends Uni.Parent {
   }
 }
 
-export interface EmbedMediaVideoNode extends Uni.Parent {
+export interface EmbedMediaVideoNode extends Uni.Node {
   type: 'embed-media-video',
   data: {
     hName: 'video',

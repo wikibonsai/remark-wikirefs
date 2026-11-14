@@ -36,3 +36,4 @@ export { visitNodeType } from '../test/util/visit';
 // (not sure why...)
 
 export * from './util/types';
+export type { WikiAttrCssNames } from './lib/attrbox';

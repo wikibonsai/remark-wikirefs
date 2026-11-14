@@ -13,8 +13,6 @@ import { fileDataMap, makeMockOptsForRenderOnly } from '@wikibonsai/wikirefs-spe
 import type {
   AttrBoxNode,
   AttrBoxDataNode,
-  EmbedMkdnWrapperNode,
-  EmbedMediaSpanNode,
   WikiLinkNode,
   WikiEmbedNode,
 } from '../src/util/types.js';
@@ -41,7 +39,7 @@ function runFromMarkdown(contextMsg: string, tests: TestCaseMdast[]): void {
       it(desc, () => {
         // test vars
         const mkdn: string = test.mkdn;
-        const expdNode: Partial<AttrBoxDataNode | WikiLinkNode | EmbedMediaSpanNode | EmbedMkdnWrapperNode> = test.node as (AttrBoxDataNode | WikiLinkNode | EmbedMediaSpanNode | EmbedMkdnWrapperNode);
+        const expdNode: Partial<AttrBoxDataNode | WikiLinkNode | WikiEmbedNode> = test.node as (AttrBoxDataNode | WikiLinkNode | WikiEmbedNode);
         let cycleStack: string[] = [];
         // setup / go
         // note: wrap fromMarkdown context for markdown wikiembeds to work
