@@ -162,9 +162,14 @@ export function remarkWikiRefs(this: Processor, opts?: Partial<wikirefsExtension
     // build our own attrbox only if caml hasn't claimed/placed one (stand-down)
     if (doRenderAttrBox && !hasAttrBox(tree)) {
       const attrbox: wikirefsUtil.AttrBoxNode | undefined = wikirefsUtil.initWikiAttrBox(tree, opts);
-      // place attrbox at the beginning of the tree content
-      // @ts-expect-error: placing AttrBoxNode where Node type expected
-      if (attrbox !== undefined) { tree.children.unshift(attrbox); }
+      if (attrbox !== undefined) {
+        // the attrbox now holds every attr: drop the in-place data nodes
+        // (html renders them as empty divs)
+        removeAttrBoxData(tree);
+        // place attrbox at the beginning of the tree content
+        // @ts-expect-error: placing AttrBoxNode where Node type expected
+        tree.children.unshift(attrbox);
+      }
     }
   };
 }
@@ -190,9 +195,14 @@ export function remarkWikiAttrs(this: Processor, opts?: Partial<wikirefsExtensio
     unravelWikiEmbeds(tree);
     if (doRenderAttrBox) {
       const attrbox: wikirefsUtil.AttrBoxNode | undefined = wikirefsUtil.initWikiAttrBox(tree, opts);
-      // place attrbox at the beginning of the tree content
-      // @ts-expect-error: placing AttrBoxNode where Node type expected
-      if (attrbox !== undefined) { tree.children.unshift(attrbox); }
+      if (attrbox !== undefined) {
+        // the attrbox now holds every attr: drop the in-place data nodes
+        // (html renders them as empty divs)
+        removeAttrBoxData(tree);
+        // place attrbox at the beginning of the tree content
+        // @ts-expect-error: placing AttrBoxNode where Node type expected
+        tree.children.unshift(attrbox);
+      }
       // todo: test to ensure no existence of caml tokens either...?
     }
   };
@@ -233,4 +243,11 @@ export function remarkWikiEmbeds(this: Processor, opts?: Partial<wikirefsExtensi
   return function (tree: Uni.Parent): void {
     unravelWikiEmbeds(tree);
   };
+}
+
+function removeAttrBoxData(parent: Uni.Parent): void {
+  parent.children = parent.children.filter((child: Uni.Node) => child.type !== 'attrbox-data');
+  for (const child of parent.children) {
+    if ('children' in child) { removeAttrBoxData(child as Uni.Parent); }
+  }
 }
