@@ -1,14 +1,14 @@
 # `mdast-util-wikirefs`
 
 [![A WikiBonsai Project](https://img.shields.io/badge/%F0%9F%8E%8B-A%20WikiBonsai%20Project-brightgreen)](https://github.com/wikibonsai/wikibonsai)
+[![underhood: no magic](https://underhood-badge.netlify.app/badges/code-only.svg)](https://underhood-badge.netlify.app)
 [![NPM package](https://img.shields.io/npm/v/mdast-util-wikirefs)](https://npmjs.org/package/mdast-util-wikirefs)
 
-Extension for [`mdast-util-from-markdown`](https://github.com/syntax-tree/mdast-util-from-markdown) and
-[`mdast-util-to-markdown`](https://github.com/syntax-tree/mdast-util-to-markdown) to support [wikirefs](https://github.com/wikibonsai/wikirefs) (including `[[wikilinks]]`). Converts the token stream produced by [`micromark-extension-wikirefs`](https://github.com/wikibonsai/remark-wikirefs/tree/master/micromark-extension-wikirefs) into an abstract syntax tree.
+Extension for [`mdast-util-from-markdown`](https://github.com/syntax-tree/mdast-util-from-markdown) and [`mdast-util-to-markdown`](https://github.com/syntax-tree/mdast-util-to-markdown) to support [wikirefs](https://github.com/wikibonsai/wikirefs) (including `[[wikilinks]]`). Converts the token stream produced by [`micromark-extension-wikirefs`](https://github.com/wikibonsai/remark-wikirefs/tree/master/micromark-extension-wikirefs) into an abstract syntax tree.
 
 Note that this plugin only parses the input -- it is up to you to assign appropriate linking information and/or index relationships between files.
 
-Using [`remark`](https://github.com/remarkjs/remark)?  You probably shouldn’t use this package directly, but instead use [`remark-wikirefs`](https://github.com/wikibonsai/remark-wikirefs/tree/master/remark-wikirefs).  See [`wikirefs-spec`](https://github.com/wikibonsai/wikirefs/blob/main/wikirefs/spec) for a full description of the supported syntax.
+Using [`remark`](https://github.com/remarkjs/remark)? You probably shouldn't use this package directly, but instead use [`remark-wikirefs`](https://github.com/wikibonsai/remark-wikirefs/tree/master/remark-wikirefs). See [`wikirefs-spec`](https://github.com/wikibonsai/wikirefs/blob/main/wikirefs/spec) for a full description of the supported syntax.
 
 🕸 Weave a semantic web in your [🎋 WikiBonsai](https://github.com/wikibonsai/wikibonsai) digital garden.
 
@@ -34,8 +34,8 @@ import { syntaxWikiRefs } from '@wikibonsai/micromark-extension-wikirefs'
 import { fromMarkdownWikiRefs } from '@wikibonsai/mdast-util-wikirefs'
 
 let ast = fromMarkdown('[[fname]]', {
-  extensions: [syntaxWikiRefs],
-  mdastExtensions: [fromMarkdownWikiRefs]
+  extensions: [syntaxWikiRefs()],
+  mdastExtensions: [fromMarkdownWikiRefs()]
 })
 ```
 
@@ -71,9 +71,10 @@ The corresponding `wikiattr` node for...
 }
 ```
 
-Data nodes like this are then extracted after render, are merged, and a single attrbox node is generated and inserted at the top of the document in the abstract syntax tree. It has the form below, where:
+Data nodes like this are then extracted after render, are merged, and a single attrbox node is generated and inserted at the top of the document in the abstract syntax tree (see `initWikiAttrBox` below). It has the form below, where:
 
 * `data.items` contains the original markdown source parsed into the individual components of the wikiattr.
+* each attrtype gets an `attr-group` (`<div class="attr-item">`) holding its `attr-key` (`<dt>`) and `attr-val` (`<dd>`) nodes; the attrtype's `reftype__` class rides the `<dt>`, the `wikiattr` anchor carries structure and doctype classes only.
 
 ```json
 {
@@ -97,12 +98,21 @@ Data nodes like this are then extracted after render, are merged, and a single a
     },
   },
   "children": [{
-      "type": "attrbox-list",
-      "data": { "hName": "dl" },
+    "type": "attrbox-list",
+    "data": { "hName": "dl" },
+    "children": [{
+      "type": "attr-group",
+      "data": {
+        "hName": "div",
+        "hProperties": { "className": ["attr-item"] },
+      },
       "children": [
         {
           "type": "attr-key",
-          "data": { "hName": "dt" },
+          "data": {
+            "hName": "dt",
+            "hProperties": { "className": ["reftype__attrtype"] },
+          },
           "children": [{
             "type": "text",
             "value": "attrtype",
@@ -110,27 +120,25 @@ Data nodes like this are then extracted after render, are merged, and a single a
         }, {
           "type": "attr-val",
           "data": { "hName": "dd" },
-          "children": [
-            {
-              "type": "wikiattr",
-              "children": [{
-                "type": "text",
-                "value": "title",
-              }],
-              "data": {
-                "hName": "a",
-                "hProperties": {
-                  "className": ["attr", "wiki", "reftype__attrtype"],
-                  "dataHref": "/fname-url",
-                  "href": "/fname-url",
-                },
-              }
-            },
-          ],
+          "children": [{
+            "type": "wikiattr",
+            "children": [{
+              "type": "text",
+              "value": "title",
+            }],
+            "data": {
+              "hName": "a",
+              "hProperties": {
+                "className": ["attr", "wiki"],
+                "href": "/fname-url",
+                "dataHref": "/fname-url",
+              },
+            }
+          }],
         },
       ],
-    },
-  ],
+    }],
+  }],
 }
 ```
 
@@ -142,8 +150,8 @@ import { syntaxWikiAttrs } from '@wikibonsai/micromark-extension-wikirefs';
 import { fromMarkdownWikiAttrs } from '@wikibonsai/mdast-util-wikirefs';
 
 let ast = fromMarkdown(':attrtype::[[fname]]\n', {
-  extensions: [syntaxWikiAttrs],
-  mdastExtensions: [fromMarkdownWikiAttrs]
+  extensions: [syntaxWikiAttrs()],
+  mdastExtensions: [fromMarkdownWikiAttrs()]
 });
 ```
 
@@ -157,7 +165,7 @@ The corresponding `wikilink` node for...
 
 ...in the abstract syntax tree has the form below, where:
 
-* `data.item` contains the original markdown source parsed into the individual components of the wikilink. 
+* `data.item` contains the original markdown source parsed into the individual components of the wikilink: `filename` and the optional `linktype`, `header`, and `label` as written, plus the resolved `htmlHref`, `htmlText`, and `doctype`.
 
 ```json
 {
@@ -185,9 +193,7 @@ The corresponding `wikilink` node for...
 }
 ```
 
-#todo -- or in some succinct way, explain how the item data corresponds to the different parts of the wikilink...
-
-Typed wikilinks, fill in the 'linktype' `data.item` value:
+Typed wikilinks fill in the `linktype` `data.item` value and add the `type` and `reftype__<linktype>` classes:
 
 ```markdown
 :linktype::[[fname]]
@@ -200,9 +206,13 @@ Typed wikilinks, fill in the 'linktype' `data.item` value:
   "data": {
     "item": {
       // ...
-      "linktype": "reftype__linktype",
+      "linktype": "linktype",
     },
-    // ...
+    "hName": "a",
+    "hProperties": {
+      "className": ["wiki", "link", "type", "reftype__linktype"],
+      // ...
+    },
   }
 }
 ```
@@ -215,8 +225,8 @@ import { syntaxWikiLinks } from '@wikibonsai/micromark-extension-wikirefs';
 import { fromMarkdownWikiLinks } from '@wikibonsai/mdast-util-wikirefs';
 
 let ast = fromMarkdown('[[fname]]', {
-  extensions: [syntaxWikiLinks],
-  mdastExtensions: [fromMarkdownWikiLinks]
+  extensions: [syntaxWikiLinks()],
+  mdastExtensions: [fromMarkdownWikiLinks()]
 });
 ```
 
@@ -233,7 +243,9 @@ The corresponding `wikiembed` node for...
 
 ...in the abstract syntax tree has the form below, where:
 
-* `data.item` contains the original markdown source parsed into the individual components of the wikilink.
+* `data.item` contains the original markdown source parsed into the individual components of the wikiembed, plus the resolved `htmlHref`, `doctype`, and (for media) `media` kind.
+* the `wikiembed` node is the block element itself: an `<article class="embed-wrapper">` for a markdown (note) embed, or a `<figure class="embed-media">` for a media embed.
+* `data.midText` is `true` for an embed that appeared mid-paragraph; `remark-wikirefs` hoists such nodes out of their paragraph.
 
 ```json
 {
@@ -242,101 +254,83 @@ The corresponding `wikiembed` node for...
     "item": {
       "doctype": "",
       "filename": "embed-doc",
-      "media": "markdown",
       "htmlHref": "/fname-url",
     },
-    "hName": "p",
+    "midText": false,
+    "hName": "article",
+    "hProperties": {
+      "className": ["embed-wrapper"],
+    },
   },
   "children": [{
-    "type": "embed-mkdn-wrapper",
+    "type": "embed-mkdn-title",
     "data": {
       "hName": "div",
       "hProperties": {
-        "className": ["embed-wrapper"]
+        "className": ["embed-title"]
       }
     },
     "children": [{
-      "type": "embed-mkdn-title",
+      "type": "a",
       "data": {
-        "hName": "div",
+        "hName": "a",
         "hProperties": {
-          "className": ["embed-title"]
+          "className": ["wiki", "embed"],
+          "dataHref": "/tests/fixtures/embed-doc",
+          "href": "/tests/fixtures/embed-doc",
         }
       },
       "children": [{
-        "type": "a",
+        "type": "text",
+        "value": "embedded document",
+      }]
+    }],
+  }, {
+    "type": "embed-mkdn-link",
+    "data": {
+      "hName": "div",
+      "hProperties": {
+        "className": ["embed-link"]
+      }
+    },
+    "children": [{
+      "type": "a",
+      "data": {
+        "hName": "a",
+        "hProperties": {
+          "className": ["embed-link-icon"],
+          "dataHref": "/tests/fixtures/embed-doc",
+          "href": "/tests/fixtures/embed-doc",
+        }
+      },
+      "children": [{
+        "type": "i",
         "data": {
-          "hName": "a",
+          "hName": "i",
           "hProperties": {
-            "className": ["wiki", "embed"],
-            "dataHref": "/tests/fixtures/embed-doc",
-            "href": "/tests/fixtures/embed-doc",
+            "className": ["link-icon"],
           }
-        },
+        }
+      }],
+    }],
+  }, {
+    "type": "embed-mkdn-content",
+    "data": {
+      "hName": "div",
+      "hProperties": {
+        "className": ["embed-content"]
+      }
+    },
+    "children": [{
+      "type": "root",
+      "children": [{
+        "type": "paragraph",
         "children": [{
           "type": "text",
-          "value": "embedded document",
+          "value": "Here is some content.",
         }]
       }],
-    }, {
-      "type": "embed-mkdn-link",
-      "data": {
-        "hName": "div",
-        "hProperties": {
-          "className": ["embed-link"]
-        }
-      },
-      "children": [{
-        "type": "a",
-        "data": {
-          "hName": "a",
-          "hProperties": {
-            "className": ["embed-link-icon"],
-            "dataHref": "/tests/fixtures/embed-doc",
-            "href": "/tests/fixtures/embed-doc",
-          }
-        },
-        "children": [{
-          "type": "i",
-          "data": {
-            "hName": "i",
-            "hProperties": {
-              "className": ["link-icon"],
-            }
-          }
-        }],
-      }],
-    }, {
-      "type": "embed-mkdn-content",
-      "data": {
-        "hName": "div",
-        "hProperties": {
-          "className": ["embed-content"]
-        }
-      },
-      "children": [{
-        "type": "root",
-        "position": {
-          "start": { "column": 1, "line": 1, "offset": 0 },
-          "end": { "column": 22, "line": 1, "offset": 21 },
-        },
-        "children": [{
-          "type": "paragraph",
-          "position": {
-            "start": { "column": 1, "line": 1, "offset": 0 },
-            "end": { "column": 22, "line": 1, "offset": 21 },
-          },
-          "children": [{
-            "type": "text",
-            "value": "Here is some content.",
-            "position": {
-              "start": { "column": 1, "line": 1, "offset": 0 },
-              "end": { "column": 22, "line": 1, "offset": 21 },
-            },
-          }]
-        }],
-      }],
-    },],
+    }],
   }],
 },
 {
@@ -348,30 +342,25 @@ The corresponding `wikiembed` node for...
       "media": "audio",
       "htmlHref": "/fname-url",
     },
-    "hName": "p",
+    "midText": false,
+    "hName": "figure",
+    "hProperties": {
+      "className": ["embed-media"],
+      "src": "audio.mp3",
+      "alt": "audio.mp3",
+    },
   },
   "children": [{
-    "type": "embed-media-span",
+    "type": "embed-media-audio",
     "data": {
-      "hName": "span",
+      "hName": "audio",
       "hProperties": {
-        "className": ["embed-media"],
-        "src": "audio.mp3",
-        "alt": "audio.mp3",
+        "controls": true,
+        "className": ["embed-audio"],
+        "src": "/tests/fixtures/audio.mp3",
+        "type": "audio/mp3",
       }
-    },
-    "children": [{
-      "type": "embed-media-audio",
-      "data": {
-        "hName": "audio",
-        "hProperties": {
-          "controls": true,
-          "className": ["embed-audio"],
-          "src": "/tests/fixtures/audio.mp3",
-          "type": "audio/mp3",
-        }
-      }
-    }],
+    }
   }],
 },
 {
@@ -383,28 +372,24 @@ The corresponding `wikiembed` node for...
       "media": "image",
       "htmlHref": "/fname-url",
     },
-    "hName": "p",
+    "midText": false,
+    "hName": "figure",
+    "hProperties": {
+      "className": ["embed-media"],
+      "src": "image.png",
+      "alt": "image.png",
+    },
   },
   "children": [{
-    "type": "embed-media-span",
+    "type": "embed-media-image",
     "data": {
-      "hName": "span",
+      "hName": "img",
       "hProperties": {
-        "className": ["embed-media"],
-        "src": "image.png",
+        "className": ["embed-image"],
+        "src": "/tests/fixtures/image.png",
         "alt": "image.png",
       }
-    },
-    "children": [{
-      "type": "embed-media-image",
-      "data": {
-        "hName": "img",
-        "hProperties": {
-          "className": ["embed-image"],
-          "src": "/tests/fixtures/image.png",
-        }
-      }
-    }]
+    }
   }],
 },
 {
@@ -416,30 +401,25 @@ The corresponding `wikiembed` node for...
       "media": "video",
       "htmlHref": "/fname-url",
     },
-    "hName": "p",
+    "midText": false,
+    "hName": "figure",
+    "hProperties": {
+      "className": ["embed-media"],
+      "src": "video.mp4",
+      "alt": "video.mp4",
+    },
   },
   "children": [{
-    "type": "embed-media-span",
+    "type": "embed-media-video",
     "data": {
-      "hName": "span",
+      "hName": "video",
       "hProperties": {
-        "className": ["embed-media"],
-        "src": "video.mp4",
-        "alt": "video.mp4",
+        "controls": true,
+        "className": ["embed-video"],
+        "src": "/tests/fixtures/video.mp4",
+        "type": "video/mp4",
       }
-    },
-    "children": [{
-      "type": "embed-media-video",
-      "data": {
-        "hName": "video",
-        "hProperties": {
-          "controls": true,
-          "className": ["embed-video"],
-          "src": "/tests/fixtures/video.mp4",
-          "type": "video/mp4",
-        }
-      }
-    }],
+    }
   }],
 }
 ```
@@ -451,9 +431,9 @@ import fromMarkdown from 'mdast-util-from-markdown';
 import { syntaxWikiEmbeds } from '@wikibonsai/micromark-extension-wikirefs';
 import { fromMarkdownWikiEmbeds } from '@wikibonsai/mdast-util-wikirefs';
 
-let ast = fromMarkdown('[[fname]]', {
-  extensions: [syntaxWikiEmbeds],
-  mdastExtensions: [fromMarkdownWikiEmbeds]
+let ast = fromMarkdown('![[fname]]', {
+  extensions: [syntaxWikiEmbeds()],
+  mdastExtensions: [fromMarkdownWikiEmbeds()]
 });
 ```
 
@@ -464,11 +444,11 @@ Taking the `ast`s from the previous example...
 #### WikiRefs (AST -> MKDN)
 
 ```javascript
-import fromMarkdown from 'mdast-util-from-markdown'
+import { toMarkdown } from 'mdast-util-to-markdown'
 import { toMarkdownWikiRefs } from '@wikibonsai/mdast-util-wikirefs'
 
 let markdownString = toMarkdown(ast, {
-  extensions: [toMarkdownWikiRefs]
+  extensions: [toMarkdownWikiRefs()]
 }).trim();
 ```
 
@@ -483,11 +463,11 @@ let markdownString = toMarkdown(ast, {
 To use only the wikiattr construct:
 
 ```javascript
-import fromMarkdown from 'mdast-util-from-markdown'
+import { toMarkdown } from 'mdast-util-to-markdown'
 import { toMarkdownWikiAttrs } from '@wikibonsai/mdast-util-wikirefs'
 
 let markdownString = toMarkdown(ast, {
-  extensions: [toMarkdownWikiAttrs]
+  extensions: [toMarkdownWikiAttrs()]
 }).trim();
 ```
 
@@ -502,11 +482,11 @@ let markdownString = toMarkdown(ast, {
 To use only the wikilink construct:
 
 ```javascript
-import fromMarkdown from 'mdast-util-from-markdown'
+import { toMarkdown } from 'mdast-util-to-markdown'
 import { toMarkdownWikiLinks } from '@wikibonsai/mdast-util-wikirefs'
 
 let markdownString = toMarkdown(ast, {
-  extensions: [toMarkdownWikiLinks]
+  extensions: [toMarkdownWikiLinks()]
 }).trim();
 ```
 
@@ -516,6 +496,26 @@ let markdownString = toMarkdown(ast, {
 
 ```markdown
 ![[fname]]
+![[audio.mp3]]
+![[image.png]]
+![[video.mp4]]
+```
+
+To use only the wikiembed construct:
+
+```javascript
+import { toMarkdown } from 'mdast-util-to-markdown'
+import { toMarkdownWikiEmbeds } from '@wikibonsai/mdast-util-wikirefs'
+
+let markdownString = toMarkdown(ast, {
+  extensions: [toMarkdownWikiEmbeds()]
+}).trim();
+```
+
+## Syntax
+
+For syntax specifications, see the [wikirefs-spec](https://github.com/wikibonsai/wikirefs/tree/main/spec) repo.
+
 ## System
 
 Each construct is a pair of mdast extensions: a fromMarkdown extension that turns the token events of [micromark-extension-wikirefs](https://github.com/wikibonsai/remark-wikirefs/tree/main/micromark-extension-wikirefs) into mdast nodes, and a toMarkdown extension that serializes those nodes back to wikiref text. `initWikiAttrBox()` runs over a finished tree and folds its `attrbox-data` nodes into one `attrbox` node. Wikiref markers come from [wikirefs](https://github.com/wikibonsai/wikirefs), slugs from [twine-utils](https://github.com/wikibonsai/twine-utils).
@@ -566,26 +566,6 @@ flowchart BT
     style wikirefs stroke-dasharray:6 4,fill:none
     style twine stroke-dasharray:6 4,fill:none
 ```
-
-![[audio.mp3]]
-![[image.png]]
-![[video.mp4]]
-```
-
-To use only the wikiembed construct:
-
-```javascript
-import fromMarkdown from 'mdast-util-from-markdown'
-import { toMarkdownWikiEmbeds } from '@wikibonsai/mdast-util-wikirefs'
-
-let markdownString = toMarkdown(ast, {
-  extensions: [toMarkdownWikiEmbeds]
-}).trim();
-```
-
-## Syntax
-
-For syntax specifications, see the [wikirefs-spec](https://github.com/wikibonsai/wikirefs/tree/main/spec) repo.
 
 ## Options
 

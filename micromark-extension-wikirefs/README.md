@@ -1,6 +1,7 @@
 # `micromark-extension-wikirefs`
 
 [![A WikiBonsai Project](https://img.shields.io/badge/%F0%9F%8E%8B-A%20WikiBonsai%20Project-brightgreen)](https://github.com/wikibonsai/wikibonsai)
+[![underhood: no magic](https://underhood-badge.netlify.app/badges/code-only.svg)](https://underhood-badge.netlify.app)
 [![NPM package](https://img.shields.io/npm/v/micromark-extension-wikirefs)](https://npmjs.org/package/micromark-extension-wikirefs)
 
 A **[`micromark`](https://github.com/micromark/micromark)** syntax extension for [wikirefs](https://github.com/wikibonsai/wikirefs) (including `[[wikilinks]]`), providing the low-level modules for integrating with the micromark tokenizer and the micromark HTML compiler.
@@ -162,7 +163,6 @@ let content = wrapMicromark('![[fname]]');
 
 For syntax specifications, see the [wikirefs-spec](https://github.com/wikibonsai/wikirefs/tree/main/spec) repo.
 
-## Options
 ## System
 
 Each construct is a pair of micromark extensions: a syntax extension that tokenizes the markdown and an html extension that compiles those tokens to html. The combined `syntaxWikiRefs()` and `htmlWikiRefs()` include each construct whose `enable` option is on. Wikiref markers and the media check come from [wikirefs](https://github.com/wikibonsai/wikirefs), slugs from [twine-utils](https://github.com/wikibonsai/twine-utils).
@@ -224,6 +224,7 @@ flowchart BT
     style twine stroke-dasharray:6 4,fill:none
 ```
 
+## Options
 
 It is strongly recommended to provide the following options for best linking results:
 - `resolveHtmlText`
@@ -317,3 +318,11 @@ let htmlOpts = {
 ### Options Descriptions
 
 See [`remark-wikirefs` readme](https://github.com/wikibonsai/remark-wikirefs#options-descriptions) for option descriptions.
+
+### Option Defaults
+
+The defaults each extension layers under its `opts` are exported as functions, so a consumer can start from them: `defaultsWikiRefs()` (resolvers, `baseUrl`, css names, kind toggles), `defaultsWikiAttrs()`, `defaultsWikiLinks()`, and `defaultsWikiEmbeds()`, plus the default resolvers `resolveHtmlText`, `resolveHtmlHref`, and `resolveEmbedContent`.
+
+## Tokens
+
+`WikiRefToken` enumerates the micromark token names this extension emits: the outer construct tokens (`wikiAttr`, `wikiLink`, `wikiEmbed`, `wikiEmbedText`) and the inner data tokens (filename, header, label, ...). `mdast-util-wikirefs` keys its `fromMarkdown` enter/exit handlers on these names.

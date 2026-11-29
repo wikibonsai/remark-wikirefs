@@ -1,6 +1,7 @@
 # `remark-wikirefs`
 
 [![A WikiBonsai Project](https://img.shields.io/badge/%F0%9F%8E%8B-A%20WikiBonsai%20Project-brightgreen)](https://github.com/wikibonsai/wikibonsai)
+[![underhood: no magic](https://underhood-badge.netlify.app/badges/code-only.svg)](https://underhood-badge.netlify.app)
 
 Following [convention](https://github.com/micromark/micromark/discussions/56), this repository contains **three separate `npm` packages** related to support [wikirefs](https://github.com/wikibonsai/wikirefs) (including [[wikilinks]]) for the `remark` Markdown parser.
 
@@ -12,7 +13,6 @@ For more information, see the individual folders for each package.
 
 🕸 Weave a semantic web in your [🎋 WikiBonsai](https://github.com/wikibonsai/wikibonsai) digital garden.
 
-## Contributing
 ## System
 
 Markdown flows through the three packages in order: the micromark syntax extension tokenizes wikirefs, the mdast utilities turn those tokens into nodes and nodes back into text, and the remark plugin wires both into a unified processor and finishes the tree. The micromark html extension is the shortcut for callers that want html without a tree. All three build on the [wikirefs](https://github.com/wikibonsai/wikirefs) grammar and [twine-utils](https://github.com/wikibonsai/twine-utils) slugs.
@@ -66,5 +66,6 @@ flowchart BT
     style twine stroke-dasharray:6 4,fill:none
 ```
 
+## Contributing
 
 Pull requests for bugfixes or new features / options are welcome.  Be aware that changes to the syntax extension `micromark-extension-wikirefs` may also have an impact on the other two packages, and you will need to test all three.

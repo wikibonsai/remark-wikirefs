@@ -1,6 +1,7 @@
 # `remark-wikirefs`
 
 [![A WikiBonsai Project](https://img.shields.io/badge/%F0%9F%8E%8B-A%20WikiBonsai%20Project-brightgreen)](https://github.com/wikibonsai/wikibonsai)
+[![underhood: no magic](https://underhood-badge.netlify.app/badges/code-only.svg)](https://underhood-badge.netlify.app)
 [![NPM package](https://img.shields.io/npm/v/remark-wikirefs)](https://npmjs.org/package/remark-wikirefs)
 
 Plugin for [`remark`](https://github.com/remarkjs/remark) to support [wikirefs](https://github.com/wikibonsai/wikirefs) (including `[[wikilinks]]`).  Relies on [`micromark-extension-wikirefs`](https://github.com/wikibonsai/remark-wikirefs/tree/master/micromark-extension-wikirefs) for tokenization and [`mdast-util-wikirefs`](https://github.com/wikibonsai/remark-wikirefs/tree/master/mdast-util-wikirefs) for converting markdown to/from abstract syntax trees.
@@ -405,7 +406,6 @@ let processor = unified()
 
 For syntax specifications, see the [wikirefs-spec](https://github.com/wikibonsai/wikirefs/tree/main/spec) repo.
 
-## Options
 ## System
 
 Each plugin registers the matching [micromark-extension-wikirefs](https://github.com/wikibonsai/remark-wikirefs/tree/main/micromark-extension-wikirefs) syntax extension and [mdast-util-wikirefs](https://github.com/wikibonsai/remark-wikirefs/tree/main/mdast-util-wikirefs) fromMarkdown and toMarkdown extensions on the unified processor. Where the construct needs it, the plugin also returns a transform over the finished tree: it hoists mid-text embeds out of their paragraphs, resolves the wiki values of an attrbox another plugin placed, and folds the attr blocks into one attrbox at the top of the tree. Slugs come from [twine-utils](https://github.com/wikibonsai/twine-utils).
@@ -451,6 +451,7 @@ flowchart BT
     style twine stroke-dasharray:6 4,fill:none
 ```
 
+## Options
 
 ```js
 // defaults
