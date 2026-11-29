@@ -23,13 +23,12 @@
     "build": "rollup -c && tsc -p tsconfig.build.json",
     "clean": "del dist",
     "rebuild": "yarn clean && yarn build",
-    "lint": "eslint ./src ./test -f ./eslint.formatter.mjs",
-    "format": "eslint --config eslint.config.stylistic.mjs -f ./eslint.format.formatter.mjs ./src ./test",
-    "format:fix": "eslint --config eslint.config.stylistic.mjs -f ./eslint.format.formatter.mjs --fix ./src ./test",
+    "lint": "e=0; eslint \"src/**/*.ts\" \"test/**/*.ts\" || e=1; before-spec; type-placement; exit $e",
+    "format": "eslint --config eslint.format.mjs \"src/**/*.ts\" \"test/**/*.ts\"",
+    "format:fix": "eslint --config eslint.format.mjs --fix \"src/**/*.ts\" \"test/**/*.ts\"",
     "doc": "doc",
-    "pretest": "yarn rebuild",
-    "test": "nyc mocha",
-    "ci": "yarn test && yarn lint && yarn format && yarn doc"
+    "test": "yarn clean && yarn build && nyc mocha",
+    "ci": "e=0; yarn test || e=1; yarn lint || e=1; yarn format || e=1; yarn doc || e=1; exit $e"
   },
   "dependencies": {
     "@wikibonsai/mdast-util-wikirefs": "portal:../mdast-util-wikirefs",
