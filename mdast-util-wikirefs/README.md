@@ -516,6 +516,57 @@ let markdownString = toMarkdown(ast, {
 
 ```markdown
 ![[fname]]
+## System
+
+Each construct is a pair of mdast extensions: a fromMarkdown extension that turns the token events of [micromark-extension-wikirefs](https://github.com/wikibonsai/remark-wikirefs/tree/main/micromark-extension-wikirefs) into mdast nodes, and a toMarkdown extension that serializes those nodes back to wikiref text. `initWikiAttrBox()` runs over a finished tree and folds its `attrbox-data` nodes into one `attrbox` node. Wikiref markers come from [wikirefs](https://github.com/wikibonsai/wikirefs), slugs from [twine-utils](https://github.com/wikibonsai/twine-utils).
+
+```mermaid
+%% wb:diagram system
+%% wb:unbound consumers
+%% wb:pkg mmext = micromark-extension-wikirefs
+%% wb:pkg wikirefs = wikirefs
+%% wb:pkg twine = twine-utils
+%% wb:role amber = writes state
+%% wb:role blue = stateless compute
+flowchart BT
+    consumers["<b>consumers</b><br/>own the mdast tree and the fromMarkdown and toMarkdown calls"]
+
+    subgraph build[" "]
+        fromMarkdown["<b>fromMarkdown</b><br/>turns token events into attrbox-data, wikilink and wikiembed nodes with resolved href, text and embed content<br/>owns: nothing<hr/><i>src/lib/fromMarkdown-wikiref.ts, src/lib/fromMarkdown-wikiattr.ts, src/lib/fromMarkdown-wikilink.ts, src/lib/fromMarkdown-wikiembed.ts</i>"]
+        attrbox["<b>attrbox</b><br/>folds a tree's attrbox-data nodes into one attrbox node, or resolves the wiki values of an attrbox already in the tree<br/>owns: nothing<hr/><i>src/lib/attrbox.ts</i>"]
+    end
+
+    toMarkdown["<b>toMarkdown</b><br/>serializes attrbox-data, wikilink and wikiembed nodes back to wikiref text<br/>owns: nothing<hr/><i>src/lib/toMarkdown-wikiref.ts, src/lib/toMarkdown-wikiattr.ts, src/lib/toMarkdown-wikilink.ts, src/lib/toMarkdown-wikiembed.ts</i>"]
+
+    nodes["<b>nodes</b><br/>node types and node type names<br/>owns: nothing<hr/><i>src/util/types.ts, src/util/const.ts</i>"]
+
+    mmext["<b>micromark-extension-wikirefs</b><br/>token names and option defaults"]
+    wikirefs["<b>wikirefs</b><br/>the wikiref grammar"]
+    twine["<b>twine-utils</b><br/>slugs"]
+
+    consumers -->|"token events, options"| fromMarkdown
+    fromMarkdown -->|"mdast nodes"| consumers
+    consumers -->|"tree, options"| attrbox
+    attrbox -->|"attrbox node"| consumers
+    consumers -->|"mdast nodes, options"| toMarkdown
+    toMarkdown -->|"markdown"| consumers
+
+    build -.-> nodes
+    toMarkdown -.-> nodes
+    build -.-> mmext
+    toMarkdown -.-> mmext
+    build -.-> wikirefs
+    build -.-> twine
+    toMarkdown -.-> wikirefs
+
+    style build stroke:#c99a2e,stroke-width:2px,fill:none
+    style toMarkdown stroke:#5a8fd6,stroke-width:2px,fill:none
+    style consumers stroke-dasharray:6 4,fill:none
+    style mmext stroke-dasharray:6 4,fill:none
+    style wikirefs stroke-dasharray:6 4,fill:none
+    style twine stroke-dasharray:6 4,fill:none
+```
+
 ![[audio.mp3]]
 ![[image.png]]
 ![[video.mp4]]

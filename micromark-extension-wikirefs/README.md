@@ -163,6 +163,67 @@ let content = wrapMicromark('![[fname]]');
 For syntax specifications, see the [wikirefs-spec](https://github.com/wikibonsai/wikirefs/tree/main/spec) repo.
 
 ## Options
+## System
+
+Each construct is a pair of micromark extensions: a syntax extension that tokenizes the markdown and an html extension that compiles those tokens to html. The combined `syntaxWikiRefs()` and `htmlWikiRefs()` include each construct whose `enable` option is on. Wikiref markers and the media check come from [wikirefs](https://github.com/wikibonsai/wikirefs), slugs from [twine-utils](https://github.com/wikibonsai/twine-utils).
+
+```mermaid
+%% wb:diagram system
+%% wb:unbound consumers
+%% wb:pkg wikirefs = wikirefs
+%% wb:pkg twine = twine-utils
+%% wb:role blue = stateless compute
+%% wb:role amber = writes state
+flowchart BT
+    consumers["<b>consumers</b><br/>own the micromark call and its compile context"]
+
+    entry["<b>entry</b><br/>combines the constructs whose enable option is on<br/>owns: nothing<hr/><i>src/index.ts, src/lib/syntax-wikiref.ts, src/lib/html-wikiref.ts</i>"]
+
+    defaults["<b>defaults</b><br/>option defaults and the default resolvers<br/>owns: the option defaults<hr/><i>src/util/defaults.ts, src/util/types.ts</i>"]
+
+    tokens["<b>tokens</b><br/>token names, node types, media kinds<br/>owns: nothing<hr/><i>src/util/const.ts</i>"]
+
+    subgraph syntax[" "]
+        syntaxAttr["<b>syntax wikiattr</b><br/>document construct for attr blocks<br/>owns: nothing<hr/><i>src/lib/syntax-wikiattr.ts</i>"]
+        syntaxLink["<b>syntax wikilink</b><br/>text construct for inline links<br/>owns: nothing<hr/><i>src/lib/syntax-wikilink.ts</i>"]
+        syntaxEmbed["<b>syntax wikiembed</b><br/>document and text constructs for embeds<br/>owns: nothing<hr/><i>src/lib/syntax-wikiembed.ts</i>"]
+    end
+
+    subgraph html[" "]
+        htmlAttr["<b>html wikiattr</b><br/>collects attr items per key on the compile context, emits no html<br/>owns: nothing<hr/><i>src/lib/html-wikiattr.ts</i>"]
+        htmlLink["<b>html wikilink</b><br/>renders anchors from a link stack on the compile context<br/>owns: nothing<hr/><i>src/lib/html-wikilink.ts</i>"]
+        htmlEmbed["<b>html wikiembed</b><br/>renders embeds by media kind from an embed stack on the compile context<br/>owns: nothing<hr/><i>src/lib/html-wikiembed.ts</i>"]
+    end
+
+    wikirefs["<b>wikirefs</b><br/>the wikiref grammar"]
+    twine["<b>twine-utils</b><br/>slugs"]
+
+    consumers -->|"options"| entry
+    entry -->|"options"| syntax
+    entry -->|"options"| html
+    consumers -->|"markdown"| syntax
+    syntax -->|"token events"| html
+    html -->|"html"| consumers
+
+    entry -.-> defaults
+    html -.-> defaults
+    syntax -.-> tokens
+    html -.-> tokens
+    syntax -.-> wikirefs
+    html -.-> wikirefs
+    html -.-> twine
+    defaults -.-> wikirefs
+    defaults -.-> twine
+
+    style entry stroke:#5a8fd6,stroke-width:2px,fill:none
+    style defaults stroke:#5a8fd6,stroke-width:2px,fill:none
+    style syntax stroke:#5a8fd6,stroke-width:2px,fill:none
+    style html stroke:#c99a2e,stroke-width:2px,fill:none
+    style consumers stroke-dasharray:6 4,fill:none
+    style wikirefs stroke-dasharray:6 4,fill:none
+    style twine stroke-dasharray:6 4,fill:none
+```
+
 
 It is strongly recommended to provide the following options for best linking results:
 - `resolveHtmlText`

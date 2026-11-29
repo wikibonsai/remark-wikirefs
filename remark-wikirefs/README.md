@@ -406,6 +406,51 @@ let processor = unified()
 For syntax specifications, see the [wikirefs-spec](https://github.com/wikibonsai/wikirefs/tree/main/spec) repo.
 
 ## Options
+## System
+
+Each plugin registers the matching [micromark-extension-wikirefs](https://github.com/wikibonsai/remark-wikirefs/tree/main/micromark-extension-wikirefs) syntax extension and [mdast-util-wikirefs](https://github.com/wikibonsai/remark-wikirefs/tree/main/mdast-util-wikirefs) fromMarkdown and toMarkdown extensions on the unified processor. Where the construct needs it, the plugin also returns a transform over the finished tree: it hoists mid-text embeds out of their paragraphs, resolves the wiki values of an attrbox another plugin placed, and folds the attr blocks into one attrbox at the top of the tree. Slugs come from [twine-utils](https://github.com/wikibonsai/twine-utils).
+
+```mermaid
+%% wb:diagram system
+%% wb:unbound consumers
+%% wb:pkg mmext = micromark-extension-wikirefs
+%% wb:pkg mdast = mdast-util-wikirefs
+%% wb:pkg twine = twine-utils
+%% wb:role amber = writes state
+%% wb:role purple = owns state
+flowchart BT
+    consumers["<b>consumers</b><br/>own the unified processor and the tree"]
+
+    plugins["<b>plugins</b><br/>register the extensions the options enable on the processor; leave attr parsing off when another plugin has claimed the attrbox<br/>owns: nothing<hr/><i>src/index.ts</i>"]
+
+    transform["<b>transform</b><br/>hoists mid-text embeds, resolves attr wiki values, folds attr blocks into one attrbox<br/>owns: nothing<hr/><i>src/index.ts, src/const.ts</i>"]
+
+    warn["<b>warn</b><br/>warns once when the processor lacks the micromark parser<br/>owns: the warning flag<hr/><i>src/warn.ts</i>"]
+
+    mmext["<b>micromark-extension-wikirefs</b><br/>syntax extensions"]
+    mdast["<b>mdast-util-wikirefs</b><br/>fromMarkdown and toMarkdown extensions, attrbox builder"]
+    twine["<b>twine-utils</b><br/>slugs"]
+
+    consumers -->|"options"| plugins
+    plugins -->|"extensions"| consumers
+    plugins -->|"processor"| warn
+    consumers -->|"tree"| transform
+    transform -->|"tree with attrbox and hoisted embeds"| consumers
+
+    plugins -.-> mmext
+    plugins -.-> mdast
+    transform -.-> mdast
+    transform -.-> twine
+
+    style plugins stroke:#c99a2e,stroke-width:2px,fill:none
+    style transform stroke:#c99a2e,stroke-width:2px,fill:none
+    style warn stroke:#9b7fc7,stroke-width:2px,fill:none
+    style consumers stroke-dasharray:6 4,fill:none
+    style mmext stroke-dasharray:6 4,fill:none
+    style mdast stroke-dasharray:6 4,fill:none
+    style twine stroke-dasharray:6 4,fill:none
+```
+
 
 ```js
 // defaults
