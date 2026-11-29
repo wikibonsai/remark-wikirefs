@@ -11,8 +11,11 @@ import type { DefaultsWikiRefs, DefaultsWikiLinks }  from '../util/defaults';
 import { defaultsWikiRefs, defaultsWikiLinks } from '../util/defaults';
 
 
+/** The micromark html extension for wikilinks (shapes in the README under WikiLinks). */
 export function htmlWikiLinks(opts: Partial<WikiRefsOptions>): HtmlExtension {
-  const fullOpts: DefaultsWikiRefs & DefaultsWikiLinks = defu(opts, defaultsWikiLinks(), defaultsWikiRefs()) as DefaultsWikiRefs & DefaultsWikiLinks;
+  const fullOpts: DefaultsWikiRefs & DefaultsWikiLinks = defu(
+    opts, defaultsWikiLinks(), defaultsWikiRefs(),
+  ) as DefaultsWikiRefs & DefaultsWikiLinks;
 
   // note: enter/exit keys should match a token name
   return {
@@ -73,7 +76,8 @@ export function htmlWikiLinks(opts: Partial<WikiRefsOptions>): HtmlExtension {
   // <a class="wiki link doctype__doctype" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>
 
   function exitWikiLink (this: CompileContext): void {
-    const wikiLink: WikiLinkData | undefined = (this.getData('WikiLinkStack') as unknown as WikiLinkData[]).pop();
+    const stack: WikiLinkData[] = this.getData('WikiLinkStack') as unknown as WikiLinkData[];
+    const wikiLink: WikiLinkData | undefined = stack.pop();
     assert((wikiLink !== undefined), 'in exitWikiLink(): problem with \'WikiLinkData\'');
     // init vars
     const filename: string             = wikiLink.filename;
@@ -86,9 +90,9 @@ export function htmlWikiLinks(opts: Partial<WikiRefsOptions>): HtmlExtension {
     // fragment-less (navigate); the second anchor carries the full
     // file#fragment href (the consumer's creation trigger)
     const invalidHeader: boolean = (htmlHref !== undefined)
-      && (header !== undefined) && (header.length > 0)
-      && (fullOpts.resolveMkdnHeader !== undefined)
-      && (fullOpts.resolveMkdnHeader(filename, header) === false);
+                                && (header !== undefined) && (header.length > 0)
+                                && (fullOpts.resolveMkdnHeader !== undefined)
+                                && (fullOpts.resolveMkdnHeader(filename, header) === false);
     let fullHref: string | undefined = htmlHref;
     if (htmlHref !== undefined && header !== undefined && header.length > 0) {
       fullHref = htmlHref + '#' + twine.slugify(header);
@@ -96,8 +100,10 @@ export function htmlWikiLinks(opts: Partial<WikiRefsOptions>): HtmlExtension {
         htmlHref = fullHref;
       }
     }
-    let   htmlText: string             = (fullOpts.resolveHtmlText(filename) !== undefined) ? fullOpts.resolveHtmlText(filename) : filename;
-    const doctype : string             = (fullOpts.resolveDocType && (fullOpts.resolveDocType(filename) !== undefined))          ? fullOpts.resolveDocType(filename)  : '';
+    let htmlText: string = fullOpts.resolveHtmlText(filename) ?? filename;
+    const doctype: string = fullOpts.resolveDocType
+                          ? (fullOpts.resolveDocType(filename) ?? '')
+                          : '';
     // finish populating data
     wikiLink.htmlHref = htmlHref;
     wikiLink.htmlText = htmlText;
@@ -109,7 +115,9 @@ export function htmlWikiLinks(opts: Partial<WikiRefsOptions>): HtmlExtension {
     // open
     let htmlOpen: string = '';
     if (htmlHref === undefined) {
-      htmlOpen = `<a class="${fullOpts.cssNames.wiki} ${fullOpts.cssNames.link} ${fullOpts.cssNames.invalid}">`;
+      const css: string =
+        `${fullOpts.cssNames.wiki} ${fullOpts.cssNames.link} ${fullOpts.cssNames.invalid}`;
+      htmlOpen = `<a class="${css}">`;
     } else {
       // css
       const cssClassArray: string[] = [];
@@ -178,7 +186,9 @@ export function htmlWikiLinks(opts: Partial<WikiRefsOptions>): HtmlExtension {
     this.tag(htmlClose);
     if (invalidHeader) {
       const safeFullHref: string = twine.escapeHTML(fullOpts.baseUrl + fullHref);
-      this.tag(`<a class="${fullOpts.cssNames.wiki} ${fullOpts.cssNames.header ?? 'header'} ${fullOpts.cssNames.invalid}" href="${safeFullHref}" data-href="${safeFullHref}">`);
+      const headerCss: string =
+        `${fullOpts.cssNames.wiki} ${fullOpts.cssNames.header ?? 'header'} ${fullOpts.cssNames.invalid}`;
+      this.tag(`<a class="${headerCss}" href="${safeFullHref}" data-href="${safeFullHref}">`);
       this.raw(twine.escapeHTML('#' + header));
       this.tag('</a>');
     }

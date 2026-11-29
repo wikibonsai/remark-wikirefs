@@ -10,6 +10,9 @@ import { WIKI } from './const';
 import { remarkV13Warning } from './warn';
 
 
+type WikiRefsOpts = Partial<wikirefsExtension.WikiRefsOptions>;
+type WikiRefsTransformer = Transformer<Uni.Parent, Uni.Node>;
+
 // enrich hand-off (caml-wikiref-handoff): remark-caml renders wiki attr values as plain
 // string spans — <span class="attr string">[[target]]</span> (className [attr, string],
 // text [[target]]; the literal [[...]] is the only wiki signal, since caml-mkdn resolves
@@ -17,7 +20,7 @@ import { remarkV13Warning } from './warn';
 // to an <a>: valid -> href (+ doctype), zombie -> invalid + [[brackets]]. NO reftype__ on
 // the anchor: in the joint case caml owns the attrbox and the key's class rides the <dt>
 // (key__). Resolution lives on wikirefs ONLY.
-function resolveWikiAttrMarkers(tree: Uni.Parent, opts?: Partial<wikirefsExtension.WikiRefsOptions>): void {
+function resolveWikiAttrMarkers(tree: Uni.Parent, opts?: WikiRefsOpts): void {
   const cssNames: any = (opts as any)?.cssNames || {};
   const attr: string = cssNames.attr || 'attr';
   const wiki: string = cssNames.wiki || 'wiki';
@@ -28,7 +31,7 @@ function resolveWikiAttrMarkers(tree: Uni.Parent, opts?: Partial<wikirefsExtensi
     if (!(hp.className.includes(attr) && hp.className.includes('string'))) { return; }
     const textNode: any = node.children && node.children[0];
     const m: RegExpExecArray | null = (textNode && typeof textNode.value === 'string')
-      ? /^\[\[(.+)\]\]$/.exec(textNode.value) : null;
+                                    ? /^\[\[(.+)\]\]$/.exec(textNode.value) : null;
     if (!m) { return; }
     const target: string = m[1];
     node.data.hName = 'a';
@@ -50,7 +53,7 @@ function resolveWikiAttrMarkers(tree: Uni.Parent, opts?: Partial<wikirefsExtensi
 }
 
 function hasAttrBox(tree: Uni.Parent): boolean {
-  let found = false;
+  let found: boolean = false;
   visit(tree as any, (node: any) => { if (node?.type === 'attrbox') { found = true; } });
   return found;
 }
@@ -67,7 +70,7 @@ function hasAttrBox(tree: Uni.Parent): boolean {
 // document construct) and are left untouched.
 function unravelWikiEmbeds(tree: Uni.Parent): void {
   const children: any[] = tree.children as any[];
-  for (let i = 0; i < children.length; i++) {
+  for (let i: number = 0; i < children.length; i++) {
     const node: any = children[i];
     // recurse into containers (blockquotes, list items, etc.)
     if (node && Array.isArray(node.children) && node.type !== 'paragraph') {
@@ -85,7 +88,9 @@ function unravelWikiEmbeds(tree: Uni.Parent): void {
       // at an embed boundary leaves spurious leading/trailing spaces on text nodes)
       const trimmed: any[] = run.slice();
       while (trimmed.length > 0 && isWhitespaceInline(trimmed[0])) { trimmed.shift(); }
-      while (trimmed.length > 0 && isWhitespaceInline(trimmed[trimmed.length - 1])) { trimmed.pop(); }
+      while (trimmed.length > 0 && isWhitespaceInline(trimmed[trimmed.length - 1])) {
+        trimmed.pop();
+      }
       if (trimmed.length > 0 && trimmed[0].type === 'text') {
         trimmed[0] = { ...trimmed[0], value: trimmed[0].value.replace(/^\s+/, '') };
       }
@@ -123,7 +128,8 @@ function isWhitespaceInline(node: any): boolean {
 }
 
 
-export function remarkWikiRefs(this: Processor, opts?: Partial<wikirefsExtension.WikiRefsOptions>): Transformer<Uni.Parent, Uni.Node> {
+/** The full wikirefs plugin; when remark-caml owns the attrbox, only its wiki values are resolved. */
+export function remarkWikiRefs(this: Processor, opts?: WikiRefsOpts): WikiRefsTransformer {
   const data: any = this.data();
 
   // enrich hand-off auto-detect (caml-wikiref-handoff): if a co-registered plugin
@@ -134,7 +140,7 @@ export function remarkWikiRefs(this: Processor, opts?: Partial<wikirefsExtension
   // opts passed down to the extension factories (they defu with defaults internally);
   // when caml owns the attrbox we override attrs.enable off so we skip attr parsing.
   const fullOpts: Partial<wikirefsExtension.WikiRefsOptions> | undefined = camlOwnsAttrbox
-    ? { ...opts, attrs: { ...(opts?.attrs || {}), enable: false } } as Partial<wikirefsExtension.WikiRefsOptions>
+    ? { ...opts, attrs: { ...(opts?.attrs || {}), enable: false } } as WikiRefsOpts
     : opts;
   const doRenderAttrBox: boolean = (fullOpts?.attrs?.render ?? true) && !camlOwnsAttrbox;
 
@@ -145,7 +151,7 @@ export function remarkWikiRefs(this: Processor, opts?: Partial<wikirefsExtension
   add('fromMarkdownExtensions', wikirefsUtil.fromMarkdownWikiRefs(fullOpts));
   add('toMarkdownExtensions', wikirefsUtil.toMarkdownWikiRefs(fullOpts));
 
-  function add(field: string, value: any) {
+  function add(field: string, value: any): void {
     if (data[field]) { data[field].push(value); }
     else { data[field] = [value]; }
   }
@@ -174,7 +180,8 @@ export function remarkWikiRefs(this: Processor, opts?: Partial<wikirefsExtension
   };
 }
 
-export function remarkWikiAttrs(this: Processor, opts?: Partial<wikirefsExtension.WikiRefsOptions>): Transformer<Uni.Parent, Uni.Node> {
+/** The wikiattrs-only plugin: attr blocks parse and render as an attrbox. */
+export function remarkWikiAttrs(this: Processor, opts?: WikiRefsOpts): WikiRefsTransformer {
   const doRenderAttrBox: boolean = opts?.attrs?.render ?? true;
   const data: any = this.data();
 
@@ -185,7 +192,7 @@ export function remarkWikiAttrs(this: Processor, opts?: Partial<wikirefsExtensio
   add('fromMarkdownExtensions', wikirefsUtil.fromMarkdownWikiAttrs(opts));
   add('toMarkdownExtensions', wikirefsUtil.toMarkdownWikiAttrs(opts));
 
-  function add(field: string, value: any) {
+  function add(field: string, value: any): void {
     if (data[field]) { data[field].push(value); }
     else { data[field] = [value]; }
   }
@@ -208,7 +215,8 @@ export function remarkWikiAttrs(this: Processor, opts?: Partial<wikirefsExtensio
   };
 }
 
-export function remarkWikiLinks(this: Processor, opts?: Partial<wikirefsExtension.WikiRefsOptions>): void {
+/** The wikilinks-only plugin: inline `[[links]]` only, no tree transform. */
+export function remarkWikiLinks(this: Processor, opts?: WikiRefsOpts): void {
   const data: any = this.data();
 
   // warn for earlier versions
@@ -218,13 +226,14 @@ export function remarkWikiLinks(this: Processor, opts?: Partial<wikirefsExtensio
   add('fromMarkdownExtensions', wikirefsUtil.fromMarkdownWikiLinks(opts));
   add('toMarkdownExtensions', wikirefsUtil.toMarkdownWikiLinks(opts));
 
-  function add(field: string, value: any) {
+  function add(field: string, value: any): void {
     if (data[field]) { data[field].push(value); }
     else { data[field] = [value]; }
   }
 }
 
-export function remarkWikiEmbeds(this: Processor, opts?: Partial<wikirefsExtension.WikiRefsOptions>): Transformer<Uni.Parent, Uni.Node> {
+/** The wikiembeds-only plugin: `![[embeds]]`, hoisted out of their host paragraphs. */
+export function remarkWikiEmbeds(this: Processor, opts?: WikiRefsOpts): WikiRefsTransformer {
   const data: any = this.data();
 
   // warn for earlier versions
@@ -234,7 +243,7 @@ export function remarkWikiEmbeds(this: Processor, opts?: Partial<wikirefsExtensi
   add('fromMarkdownExtensions', wikirefsUtil.fromMarkdownWikiEmbeds(opts));
   add('toMarkdownExtensions', wikirefsUtil.toMarkdownWikiEmbeds(opts));
 
-  function add(field: string, value: any) {
+  function add(field: string, value: any): void {
     if (data[field]) { data[field].push(value); }
     else { data[field] = [value]; }
   }

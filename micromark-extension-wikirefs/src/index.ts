@@ -14,7 +14,21 @@ export { htmlWikiRefs } from './lib/html-wikiref';
 
 // option defaults
 
-export * from './util/defaults';
+export {
+  defaultsWikiAttrs,
+  defaultsWikiEmbeds,
+  defaultsWikiLinks,
+  defaultsWikiRefs,
+  resolveEmbedContent,
+  resolveHtmlHref,
+  resolveHtmlText,
+} from './util/defaults';
+export type {
+  DefaultsWikiAttrs,
+  DefaultsWikiEmbeds,
+  DefaultsWikiLinks,
+  DefaultsWikiRefs,
+} from './util/defaults';
 export { WikiRefToken } from './util/const';
 
 /**********************************************/
@@ -23,4 +37,17 @@ export { WikiRefToken } from './util/const';
 // ...because 'type' will be applied to other exports otherwise
 // (not sure why...)
 
-export * from './util/types';
+export type {
+  AttrData,
+  AttrDataItem,
+  OptAttr,
+  OptAttrToMkdn,
+  OptCssNames,
+  OptEmbed,
+  OptLink,
+  OptToMarkdown,
+  WikiAttrData,
+  WikiEmbedData,
+  WikiLinkData,
+  WikiRefsOptions,
+} from './util/types';

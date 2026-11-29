@@ -10,6 +10,7 @@ import { htmlWikiLinks } from './html-wikilink';
 import { htmlWikiEmbeds } from './html-wikiembed';
 
 
+/** The combined micromark html extension: each construct included when its `enable` is on. */
 export function htmlWikiRefs(opts: Partial<WikiRefsOptions> = {}): HtmlExtension {
   const fullOpts: DefaultsWikiRefs = defu(opts, defaultsWikiRefs()) as DefaultsWikiRefs;
 

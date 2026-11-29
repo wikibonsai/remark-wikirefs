@@ -1,7 +1,12 @@
 import type { Event } from 'micromark/dev/lib/compile';
 import type { Tokenizer } from 'micromark/dev/lib/initialize/document';
-import type { ConstructRecord, Effects, State, TokenizeContext } from 'micromark/dev/lib/create-tokenizer';
-import type { Code, Extension, Point, Resolver } from 'micromark-util-types';
+import type {
+  ConstructRecord,
+  Effects,
+  State,
+  TokenizeContext,
+} from 'micromark/dev/lib/create-tokenizer';
+import type { Code, Construct, Extension, Point, Resolver } from 'micromark-util-types';
 import { codes } from 'micromark-util-symbol/codes';
 import { types as UnifiedTypeToken } from 'micromark-util-symbol/types';
 import {
@@ -28,26 +33,16 @@ interface WikiAttrContainerState {
   isListMkdn?: boolean;  // this attr expects '- [[ref]]' value lines on subsequent lines
 }
 
-// PORT: wikiattr as a micromark *container* (document) construct rather than a *flow*
-// construct. the flow version needed `concrete: true` (to keep same-line + comma value
-// parsing from being pierced), but `concrete` eats the line-ending and suppresses
-// container interruption -> the MANGLE (`key::\n> quote` merges lines, destroying the
-// blockquote; `key::\n- string` glues the first item). as a container, wikiattr's
-// `continuation` is checked BEFORE new-container detection: it *claims* '- [[ref]]'
-// value lines and *releases* '> quote' / '---' / plain lines so blockquote / setext /
-// list form naturally. no `concrete` needed. (mirrors the committed caml container
-// port; see _roadmap/design--wikirefs-container-port.md.)
-//
-// line-1 (single value, comma list) is handled in `tokenize` (open). subsequent
-// '- [[ref]]' lines are handled one-per-line in `continuation`. the bare-key case
-// (`key::\n- [[ref]]`) can't be resolved on line 1 alone, so open does a non-consuming
-// lookahead for a '- [[' first item; if absent, open noks (no attr) and line 1 falls
-// back to markdown.
-
-export function syntaxWikiAttrs(opts?: Partial<WikiRefsOptions>): Extension {
+// wikiattr is a `document` (container) construct: line 1 (`key::` + value or comma list) is
+// the open tokenizer; each later `- [[ref]]` line is the continuation tokenizer, which
+// releases every other line so blockquotes, setext headings, and lists form after the attr.
+/** The micromark syntax extension for wikiattrs; `opts` is unused (parity with the others). */
+export function syntaxWikiAttrs(
+  opts?: Partial<WikiRefsOptions>, // eslint-disable-line @typescript-eslint/no-unused-vars
+): Extension {
 
   const document: ConstructRecord = {} as ConstructRecord;
-  const construct = {
+  const construct: Construct = {
     name: WIKI.ATTR,
     tokenize: tokenizeWikiAttrsOpen as Tokenizer,
     continuation: { tokenize: tokenizeWikiAttrsContinuation as Tokenizer },
@@ -75,7 +70,7 @@ export function syntaxWikiAttrs(opts?: Partial<WikiRefsOptions>): Extension {
 
   // construct functions
 
-  function resolveWikiAttrs(this: Resolver, events: Event[], context: TokenizeContext): Event[] {
+  function resolveWikiAttrs(this: Resolver, events: Event[]): Event[] {
     let useCaml: boolean = false;
     // current index
     let index: number = -1;
@@ -131,7 +126,9 @@ export function syntaxWikiAttrs(opts?: Partial<WikiRefsOptions>): Extension {
 
   // OPEN (line 1): key + same-line value / comma list, OR bare key followed
   // (lookahead) by a '- [[ref]]' list first line.
-  function tokenizeWikiAttrsOpen(this: TokenizeContext, effects: Effects, ok: State, nok: State): State {
+  function tokenizeWikiAttrsOpen(
+    this: TokenizeContext, effects: Effects, ok: State, nok: State,
+  ): State {
     // skip '@typescript-eslint/no-this-alias'
     // eslint-disable-next-line
     const self: TokenizeContext = this;
@@ -377,7 +374,9 @@ export function syntaxWikiAttrs(opts?: Partial<WikiRefsOptions>): Extension {
   // continue (claiming '- [[ref]]' value lines). everything else releases the line
   // (nok) so blockquotes / thematic breaks / paragraphs / plain lists form after the
   // attr.
-  function tokenizeWikiAttrsContinuation (this: TokenizeContext, effects: Effects, ok: State, nok: State): State {
+  function tokenizeWikiAttrsContinuation(
+    this: TokenizeContext, effects: Effects, ok: State, nok: State,
+  ): State {
     // eslint-disable-next-line
     const self: TokenizeContext = this;
     const state: WikiAttrContainerState = (self.containerState || {}) as WikiAttrContainerState;

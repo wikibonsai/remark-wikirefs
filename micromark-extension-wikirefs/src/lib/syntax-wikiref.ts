@@ -21,6 +21,7 @@ export interface ReqSyntaxOpts {
   embeds: Partial<OptEmbed>;
 }
 
+/** The combined micromark syntax extension: each construct included when its `enable` is on. */
 export function syntaxWikiRefs(opts?: Partial<WikiRefsOptions>): Extension {
   const fullOpts: DefaultsWikiRefs = defu(opts, defaultsWikiRefs()) as DefaultsWikiRefs;
 

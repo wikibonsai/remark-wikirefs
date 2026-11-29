@@ -11,8 +11,13 @@ import type { WikiLinkNode } from '../util/types';
 import { WIKI } from '../util/const';
 
 
-export function fromMarkdownWikiLinks(opts?: Partial<wikirefsExtension.WikiRefsOptions>): FromMarkdownExtension {
-  const fullOpts: wikirefsExtension.DefaultsWikiRefs & wikirefsExtension.DefaultsWikiLinks = defu(opts, wikirefsExtension.defaultsWikiLinks(), wikirefsExtension.defaultsWikiRefs()) as wikirefsExtension.DefaultsWikiRefs & wikirefsExtension.DefaultsWikiLinks;
+/** The fromMarkdown extension for wikilinks: a `wikilink` node (hName 'a') with the parts in `data.item`. */
+export function fromMarkdownWikiLinks(
+  opts?: Partial<wikirefsExtension.WikiRefsOptions>,
+): FromMarkdownExtension {
+  const fullOpts: wikirefsExtension.DefaultsWikiRefs & wikirefsExtension.DefaultsWikiLinks = defu(
+    opts, wikirefsExtension.defaultsWikiLinks(), wikirefsExtension.defaultsWikiRefs(),
+  ) as wikirefsExtension.DefaultsWikiRefs & wikirefsExtension.DefaultsWikiLinks;
 
   // note: enter/exit keys should match a token name
   return {
@@ -94,11 +99,11 @@ export function fromMarkdownWikiLinks(opts?: Partial<wikirefsExtension.WikiRefsO
     const filename: string = wikiLink.data.item.filename;
     const header: string | undefined = wikiLink.data.item.header;
     // resolvers
-    const baseHref: string = fullOpts.resolveHtmlHref(wikiLink.data.item.filename) ? fullOpts.resolveHtmlHref(wikiLink.data.item.filename) : '';
+    const baseHref: string = fullOpts.resolveHtmlHref(filename) || '';
     const htmlHref: string = (baseHref && header != null && header !== '')
-      ? baseHref + '#' + twine.slugify(header)
-      : baseHref;
-    let htmlText: string | undefined = fullOpts.resolveHtmlText(wikiLink.data.item.filename) ? fullOpts.resolveHtmlText(wikiLink.data.item.filename) : wikiLink.data.item.filename;
+                           ? baseHref + '#' + twine.slugify(header)
+                           : baseHref;
+    let htmlText: string | undefined = fullOpts.resolveHtmlText(filename) || filename;
     // invalid
     if (htmlHref.length === 0) {
       htmlText = '';
@@ -138,11 +143,9 @@ export function fromMarkdownWikiLinks(opts?: Partial<wikirefsExtension.WikiRefsO
     // valid
     } else {
       // linktype
-      /* eslint-disable indent */
       const linktype: string | undefined = wikiLink.data.item.linktype
-        ? wikiLink.data.item.linktype
-        : undefined;
-      /* eslint-enable indent */
+                                         ? wikiLink.data.item.linktype
+                                         : undefined;
       if (linktype !== undefined && linktype.length !== 0) {
         const type: string = fullOpts.cssNames.type;
         const linkTypeSlug: string = twine.slugify(linktype);
@@ -161,13 +164,13 @@ export function fromMarkdownWikiLinks(opts?: Partial<wikirefsExtension.WikiRefsO
     // rehype properties:
     // https://github.com/rehypejs/rehype
     // https://github.com/syntax-tree/mdast-util-to-hast
-    // valid file, invalid header: TWO anchors — this node becomes the
+    // valid file, invalid header: TWO anchors. this node becomes the
     // fragment-less valid file anchor (navigate); a SIBLING 'wikiHeaderInvalid'
     // anchor carries the full file#fragment href (the consumer's creation trigger)
     const invalidHeader: boolean = (htmlHref.length > 0)
-      && (header !== undefined) && (header.length > 0)
-      && (fullOpts.resolveMkdnHeader !== undefined)
-      && (fullOpts.resolveMkdnHeader(filename, header) === false);
+                                && (header !== undefined) && (header.length > 0)
+                                && (fullOpts.resolveMkdnHeader !== undefined)
+                                && (fullOpts.resolveMkdnHeader(filename, header) === false);
     wikiLink.data.hProperties.className = cssClassArray;
     if ((htmlHref !== undefined) && (htmlHref.length > 0)) {
       const fileHref: string = invalidHeader ? baseHref : htmlHref;
@@ -185,7 +188,11 @@ export function fromMarkdownWikiLinks(opts?: Partial<wikirefsExtension.WikiRefsO
         data: {
           hName: 'a',
           hProperties: {
-            className: [fullOpts.cssNames.wiki, fullOpts.cssNames.header ?? 'header', fullOpts.cssNames.invalid],
+            className: [
+              fullOpts.cssNames.wiki,
+              fullOpts.cssNames.header ?? 'header',
+              fullOpts.cssNames.invalid,
+            ],
             href: fullOpts.baseUrl + htmlHref,
             dataHref: fullOpts.baseUrl + htmlHref,
           },

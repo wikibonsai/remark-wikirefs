@@ -7,7 +7,7 @@
 
 export {
   addWikiAttrVal,     // for use in the caml plugin
-  buildWikiAttrNode,  // shared wikiattr <a> node builder — consumed by mdast-util-caml
+  buildWikiAttrNode,  // shared wikiattr <a> node builder, consumed by mdast-util-caml
   initWikiAttrBox,
 } from './lib/attrbox';
 
@@ -27,7 +27,7 @@ export { toMarkdownWikiRefs } from './lib/toMarkdown-wikiref';
 
 // test
 
-export { visitNodeType } from '../test/util/visit';
+export { visitNodeType } from './util/visit';
 
 /**********************************************/
 /*** !!! types need to be exported last !!! ***/
@@ -35,5 +35,21 @@ export { visitNodeType } from '../test/util/visit';
 // ...because 'type' will be applied to other exports otherwise
 // (not sure why...)
 
-export * from './util/types';
 export type { WikiAttrCssNames } from './lib/attrbox';
+export type {
+  AttrBoxDataNode,
+  AttrBoxListNode,
+  AttrBoxNode,
+  AttrGroupNode,
+  AttrKeyNode,
+  AttrValNode,
+  EmbedMediaAudioNode,
+  EmbedMediaImageNode,
+  EmbedMediaVideoNode,
+  EmbedMkdnContentNode,
+  EmbedMkdnLinkNode,
+  EmbedMkdnTitleNode,
+  WikiAttrNode,
+  WikiEmbedNode,
+  WikiLinkNode,
+} from './util/types';

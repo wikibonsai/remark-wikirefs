@@ -16,9 +16,11 @@ import type { WikiEmbedNode } from '../util/types';
 import { WIKI } from '../util/const';
 
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-export function toMarkdownWikiEmbeds (opts?: Partial<wikirefsExtension.WikiRefsOptions>): ToMarkdownExtension {
-
+/** The toMarkdown extension for wikiembeds: a `wikiembed` node back to `![[filename#header]]`. */
+export function toMarkdownWikiEmbeds(
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  opts?: Partial<wikirefsExtension.WikiRefsOptions>,
+): ToMarkdownExtension {
   return {
     // TODO: I don't fully understand what this does, but I did my
     // best to fill it in based on what I saw in other mdast utils
@@ -44,22 +46,21 @@ export function toMarkdownWikiEmbeds (opts?: Partial<wikirefsExtension.WikiRefsO
     _: Uni.Parent | null | undefined,
     context: Context,
   ): string {
-    const exit = context.enter('embed-mkdn-wrapper' as ConstructName);
+    const exit: () => void = context.enter('embed-mkdn-wrapper' as ConstructName);
     // init vars
-    /* eslint-disable indent */
     const nodeFileName: string = safe(
       context,
       node.data.item.filename,
       { before: '[', after: ']' } as SafeOptions,
     );
-    const nodeHeader: string | undefined = (node.data.item.header != null && node.data.item.header !== '')
-      ? safe(
-        context,
-        node.data.item.header,
-        { before: '#', after: ']' } as SafeOptions,
-      )
-      : undefined;
-    /* eslint-enable indent */
+    const hasHeader: boolean = node.data.item.header != null && node.data.item.header !== '';
+    const nodeHeader: string | undefined = hasHeader
+                                         ? safe(
+                                           context,
+                                           node.data.item.header,
+                                           { before: '#', after: ']' } as SafeOptions,
+                                         )
+                                         : undefined;
     let value: string = wikirefs.CONST.MARKER.EMBED + wikirefs.CONST.MARKER.OPEN + nodeFileName;
     if (nodeHeader) {
       value += '#' + nodeHeader;

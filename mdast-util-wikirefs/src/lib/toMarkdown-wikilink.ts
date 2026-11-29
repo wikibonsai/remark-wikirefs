@@ -16,9 +16,11 @@ import type { WikiLinkNode } from '../util/types';
 import { WIKI } from '../util/const';
 
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-export function toMarkdownWikiLinks (opts?: Partial<wikirefsExtension.WikiRefsOptions>): ToMarkdownExtension {
-
+/** The toMarkdown extension for wikilinks: a `wikilink` node back to `:linktype::[[filename#header|label]]`. */
+export function toMarkdownWikiLinks(
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  opts?: Partial<wikirefsExtension.WikiRefsOptions>,
+): ToMarkdownExtension {
   return {
     // TODO: I don't fully understand what this does, but I did my
     // best to fill it in based on what I saw in other mdast utils
@@ -36,7 +38,7 @@ export function toMarkdownWikiLinks (opts?: Partial<wikirefsExtension.WikiRefsOp
 
       // note: name should match 'Node.type'
       [WIKI.LINK]: handler as Handle,
-      // the invalid-header sibling anchor is RENDER-only — the wikilink node
+      // the invalid-header sibling anchor is RENDER-only; the wikilink node
       // itself serializes the full [[file#header]] text
       wikiHeaderInvalid: ((): string => '') as unknown as Handle,
     } as Partial<Handlers>,
@@ -47,9 +49,8 @@ export function toMarkdownWikiLinks (opts?: Partial<wikirefsExtension.WikiRefsOp
     _: Uni.Parent | null | undefined,
     context: Context,
   ): string {
-    const exit = context.enter(WIKI.LINK as ConstructName);
+    const exit: () => void = context.enter(WIKI.LINK as ConstructName);
     // init vars
-    /* eslint-disable indent */
     const nodeFileName: string = safe(
       context,
       node.data.item.filename,
@@ -61,20 +62,20 @@ export function toMarkdownWikiLinks (opts?: Partial<wikirefsExtension.WikiRefsOp
       { before: ':', after: ':' } as SafeOptions,
     );
     const nodeLabel: string | undefined = (node.data.item.label && node.data.item.label !== '')
-      ? safe(
-        context,
-        node.data.item.label,
-        { before: '|', after: ']' } as SafeOptions,
-      )
-      : undefined;
-    const nodeHeader: string | undefined = (node.data.item.header != null && node.data.item.header !== '')
-      ? safe(
-        context,
-        node.data.item.header,
-        { before: '#', after: ']' } as SafeOptions,
-      )
-      : undefined;
-    /* eslint-enable indent */
+                                        ? safe(
+                                          context,
+                                          node.data.item.label,
+                                          { before: '|', after: ']' } as SafeOptions,
+                                        )
+                                        : undefined;
+    const hasHeader: boolean = node.data.item.header != null && node.data.item.header !== '';
+    const nodeHeader: string | undefined = hasHeader
+                                         ? safe(
+                                           context,
+                                           node.data.item.header,
+                                           { before: '#', after: ']' } as SafeOptions,
+                                         )
+                                         : undefined;
     // build string value
     let value: string = '';
     if (nodeLinkType) {

@@ -1,18 +1,24 @@
-// mdast-util-wikirefs' OWN vocab consts (mdast node types + embed media kinds; toMarkdown
-// dispatches handlers on `Node.type`, which must equal these). Kept local so this package
-// needs no runtime dep on kernel-contract — test/kernel-conform (kernel-contract = devDep
-// only) asserts these align with the kernel spec.
-// NB: WIKI values are a cross-package AST contract (remark-wikirefs + downstream handlers).
+// local vocab consts (no runtime dep on kernel-contract); test/kernel-conform.spec.ts pins them.
+// WIKI values are mdast node types: toMarkdown and downstream handlers dispatch on them.
 
-export const WIKI = {
+export const WIKI: {
+  readonly ATTR: 'wikiattr';
+  readonly LINK: 'wikilink';
+  readonly EMBED: 'wikiembed';
+} = {
   ATTR  : 'wikiattr',
   LINK  : 'wikilink',
   EMBED : 'wikiembed',
-} as const;
+};
 
-export const MEDIA = {
+export const MEDIA: {
+  readonly PDF: 'pdf';
+  readonly AUDIO: 'audio';
+  readonly IMAGE: 'image';
+  readonly VIDEO: 'video';
+} = {
   PDF   : 'pdf',
   AUDIO : 'audio',
   IMAGE : 'image',
   VIDEO : 'video',
-} as const;
+};

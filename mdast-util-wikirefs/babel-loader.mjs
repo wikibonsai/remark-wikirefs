@@ -1,17 +1,6 @@
-// Babel ESM loader for istanbul-grade coverage under mocha.
-//
-// nyc instruments via CJS `require` hooks that never fire for modules pulled
-// through an ESM loader, and c8's V8-range→source remap through ts-node's
-// sourcemaps gives broken func/branch numbers for this package. So we instead
-// transpile every `.ts` file with @babel/preset-typescript AND wrap it in
-// babel-plugin-istanbul at transpile time: istanbul counts functions and
-// branches directly from the AST, then nyc (instrument: false) only collects
-// the `global.__coverage__` object babel populated and reports it on exit.
-//
-// The `resolve` hook mirrors the retired ts-node setup's
-// `experimental-specifier-resolution=node`: it turns extensionless relative
-// imports (`../src`, `./types`) into `.ts` / `/index.ts` files so the specs can
-// keep importing without extensions.
+// Babel ESM loader for mocha: transpiles each `.ts` file with @babel/preset-typescript
+// wrapped in babel-plugin-istanbul, so nyc (instrument: false) only collects the counts.
+// The `resolve` hook maps extensionless relative imports to `.ts` / `/index.ts` files.
 
 import { readFile } from 'node:fs/promises';
 import { existsSync, statSync } from 'node:fs';
@@ -21,7 +10,7 @@ import { transformAsync } from '@babel/core';
 
 const TS_EXT = /\.ts$/;
 
-// --- resolve ---------------------------------------------------------------
+// resolve
 
 // Suffixes tried for an extensionless relative specifier, in node's order
 // (mirrors node's `--experimental-specifier-resolution=node`): `.ts`/`.js`,
@@ -66,11 +55,8 @@ export async function resolve(specifier, context, nextResolve) {
       return { url: pathToFileURL(absSrc).href, shortCircuit: true };
     }
   }
-  // These specs follow the TypeScript NodeNext convention: relative imports
-  // carry an explicit `.js` extension that actually points at the `.ts` source
-  // (the retired ts-node ESM loader remapped this). A real `.js` on disk (built
-  // `dist`) still wins, so only fall back to the `.ts` sibling when the literal
-  // `.js` is absent.
+  // NodeNext-style relative imports carry a `.js` extension that points at `.ts` source:
+  // a real `.js` on disk (built `dist`) wins; otherwise fall back to the `.ts` sibling.
   if (specifier.startsWith('.') && specifier.endsWith('.js')) {
     const parentPath = context.parentURL ? fileURLToPath(context.parentURL) : process.cwd();
     const absJs = pathResolve(dirname(parentPath), specifier);
@@ -84,7 +70,7 @@ export async function resolve(specifier, context, nextResolve) {
   return nextResolve(specifier, context);
 }
 
-// --- load ------------------------------------------------------------------
+// load
 
 export async function load(url, context, nextLoad) {
   if (TS_EXT.test(url)) {

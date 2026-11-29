@@ -10,11 +10,16 @@ import { safe } from 'mdast-util-to-markdown/lib/util/safe.js';
 import * as wikirefsExtension from '@wikibonsai/micromark-extension-wikirefs';
 import * as wikirefs from '@wikibonsai/wikirefs';
 
-import type { AttrBoxDataNode, AttrBoxNode } from '../util/types';
+import type { AttrBoxDataNode } from '../util/types';
 
 
-export function toMarkdownWikiAttrs(opts: Partial<wikirefsExtension.WikiRefsOptions> = {}): ToMarkdownExtension {
-  const fullOpts: wikirefsExtension.DefaultsWikiRefs & wikirefsExtension.DefaultsWikiAttrs = defu(opts, wikirefsExtension.defaultsWikiAttrs(), wikirefsExtension.defaultsWikiRefs()) as wikirefsExtension.DefaultsWikiRefs & wikirefsExtension.DefaultsWikiAttrs;
+/** The toMarkdown extension for wikiattrs: `attrbox-data` nodes back to attr lines (`attrs.toMarkdown`). */
+export function toMarkdownWikiAttrs(
+  opts: Partial<wikirefsExtension.WikiRefsOptions> = {},
+): ToMarkdownExtension {
+  const fullOpts: wikirefsExtension.DefaultsWikiRefs & wikirefsExtension.DefaultsWikiAttrs = defu(
+    opts, wikirefsExtension.defaultsWikiAttrs(), wikirefsExtension.defaultsWikiRefs(),
+  ) as wikirefsExtension.DefaultsWikiRefs & wikirefsExtension.DefaultsWikiAttrs;
   // 'defaults' ensure 'fullOpts.attrs' will be populated above
   const format: string = fullOpts.attrs.toMarkdown.format;
   const listKind: string = fullOpts.attrs.toMarkdown.listKind;
@@ -51,7 +56,7 @@ export function toMarkdownWikiAttrs(opts: Partial<wikirefsExtension.WikiRefsOpti
     _: Uni.Parent | null | undefined,
     context: Context,
   ): string {
-    const exit = context.enter('attrbox-data' as ConstructName);
+    const exit: () => void = context.enter('attrbox-data' as ConstructName);
     const value: string = buildMkdn(node.data.items, context);
     // const value: string = (!attrboxFound) ? buildMkdn(node.data.items, context) : '';
     exit();
@@ -80,13 +85,11 @@ export function toMarkdownWikiAttrs(opts: Partial<wikirefsExtension.WikiRefsOpti
     for (const [attrtype, wikiattr] of Object.entries(wikiattrs)) {
       const wikiAttrPayLoad: wikirefsExtension.WikiAttrData[] = wikiattr as wikirefsExtension.WikiAttrData[];
       // attrtype / key
-      /* eslint-disable indent */
       const nodeAttrType: string = safe(
         context, // todo: 'context' -> 'state' (see: https://github.com/syntax-tree/mdast-util-to-markdown/commit/e812c7954f8b8ea5dd68476c856cbfd7cc4c442b)
         attrtype,
         { before: ':', after: ':' } as SafeOptions,
       );
-      /* eslint-enable indent */
       if (nodeAttrType) {
         if (prefixed) {
           value += wikirefs.CONST.MARKER.PREFIX;
@@ -98,15 +101,13 @@ export function toMarkdownWikiAttrs(opts: Partial<wikirefsExtension.WikiRefsOpti
         if (format === 'pad') { value += ' '; }
       }
       // filenames / items / values
-      for (let i = 0; i < wikiAttrPayLoad.length; i++) {
+      for (let i: number = 0; i < wikiAttrPayLoad.length; i++) {
         const isLastItem: boolean = (i === (wikiAttrPayLoad.length - 1));
-        /* eslint-disable indent */
         const nodeFileName: string = safe(
           context,
           wikiAttrPayLoad[i].filename,
           { before: '[', after: ']' } as SafeOptions,
         );
-        /* eslint-enable indent */
         // single item or list comma-separated
         if ((wikiAttrPayLoad.length === 1) || (listKind === 'comma')) {
           value += (wikirefs.CONST.MARKER.OPEN + nodeFileName + wikirefs.CONST.MARKER.CLOSE);

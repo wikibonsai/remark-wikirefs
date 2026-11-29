@@ -18,6 +18,8 @@ import type {
 import { WIKI } from '../util/const';
 
 
+type WikiAttrsDefaults = wikirefsExtension.DefaultsWikiRefs & wikirefsExtension.DefaultsWikiAttrs;
+
 /** css class names a wikiattr anchor node carries */
 export interface WikiAttrCssNames {
   attr: string;
@@ -26,9 +28,15 @@ export interface WikiAttrCssNames {
   doctype: string;
 }
 
-export function initWikiAttrBox(tree: Uni.Node, opts?: Partial<wikirefsExtension.WikiRefsOptions>): AttrBoxNode | undefined {
+/** Folds the tree's `attrbox-data` nodes into one attrbox; enriches a caml attrbox in place instead. */
+export function initWikiAttrBox(
+  tree: Uni.Node,
+  opts?: Partial<wikirefsExtension.WikiRefsOptions>,
+): AttrBoxNode | undefined {
   // options
-  const fullOpts: wikirefsExtension.DefaultsWikiRefs & wikirefsExtension.DefaultsWikiAttrs = defu(opts, wikirefsExtension.defaultsWikiAttrs(), wikirefsExtension.defaultsWikiRefs()) as wikirefsExtension.DefaultsWikiRefs & wikirefsExtension.DefaultsWikiAttrs;
+  const fullOpts: WikiAttrsDefaults = defu(
+    opts, wikirefsExtension.defaultsWikiAttrs(), wikirefsExtension.defaultsWikiRefs(),
+  ) as WikiAttrsDefaults;
   // todo: should i be making node assertions...?
   //       https://github.com/syntax-tree/unist-util-is#isnode-test-index-parent-context
   // test for primitive caml attrs
@@ -50,14 +58,14 @@ export function initWikiAttrBox(tree: Uni.Node, opts?: Partial<wikirefsExtension
         if (!fname) { continue; }
         // resolve href/text using wikirefs options
         const htmlHref: string | undefined = fullOpts.resolveHtmlHref
-          ? fullOpts.resolveHtmlHref(fname)
-          : undefined;
+                                           ? fullOpts.resolveHtmlHref(fname)
+                                           : undefined;
         const htmlText: string | undefined = fullOpts.resolveHtmlText
-          ? fullOpts.resolveHtmlText(fname)
-          : undefined;
+                                           ? fullOpts.resolveHtmlText(fname)
+                                           : undefined;
         const doctype: string | undefined = fullOpts.resolveDocType
-          ? (fullOpts.resolveDocType(fname) ?? '')
-          : '';
+                                          ? (fullOpts.resolveDocType(fname) ?? '')
+                                          : '';
         // swap the span node for a resolved wikiattr link node
         const item: wikirefsExtension.WikiAttrData = {
           type: 'wiki',
@@ -87,11 +95,13 @@ export function initWikiAttrBox(tree: Uni.Node, opts?: Partial<wikirefsExtension
     }, {});
     // build attrbox and return
     return (Object.keys(attrData).length > 0)
-      ? buildWikiAttrBox(attrData, fullOpts)
-      : undefined;
+         ? buildWikiAttrBox(attrData, fullOpts)
+         : undefined;
   }
 }
 
+// the example anchors read as one line each
+/* eslint-disable hard/max-len, @stylistic/max-len */
 // hProperties are meant to build an element like this:
 //
 // <aside class="attrbox">
@@ -103,14 +113,16 @@ export function initWikiAttrBox(tree: Uni.Node, opts?: Partial<wikirefsExtension
 //        ...
 //    </dl>
 // </aside>
+/* eslint-enable hard/max-len, @stylistic/max-len */
 
 // rehype properties:
 // https://github.com/rehypejs/rehype
 // https://github.com/syntax-tree/mdast-util-to-hast
 
+/** Builds an `attrbox` node (hName 'aside') from merged attr data. */
 export function buildWikiAttrBox(
   attrData: any,
-  fullOpts: wikirefsExtension.DefaultsWikiRefs & wikirefsExtension.DefaultsWikiAttrs,
+  fullOpts: WikiAttrsDefaults,
 ): AttrBoxNode | undefined {
   // init
   const attrbox: AttrBoxNode = {
@@ -138,7 +150,7 @@ export function buildWikiAttrBox(
     // build item hProperties from item data
     for (const [attrtype, items] of Object.entries(attrData)) {
       // create a group node (<div>) to wrap each key + its values
-      const groupNode: any = {
+      const groupNode: AttrGroupNode = {
         type: 'attr-group',
         children: [] as (AttrKeyNode | AttrValNode)[],
         data: { hName: 'div', hProperties: { className: [ fullOpts.cssNames.attrItem ] } },
@@ -154,14 +166,15 @@ export function buildWikiAttrBox(
   return attrbox;
 }
 
+/** Appends an `attr-key` node (hName 'dt') for `attrtype` to `parent`. */
 export function addWikiAttrKey(
   parent: AttrGroupNode | AttrBoxListNode,
   attrtype: string | undefined,
-  fullOpts: wikirefsExtension.DefaultsWikiRefs & wikirefsExtension.DefaultsWikiAttrs,
+  fullOpts: WikiAttrsDefaults,
 ): void {
   const attrType: string | undefined = attrtype ? attrtype : undefined;
   // the attrtype's class rides the dt (dt = relation color, dd > a = target
-  // color, mirroring the graph) -- see wikirefs-spec
+  // color, mirroring the graph); see wikirefs-spec
   const keyNode: AttrKeyNode = {
     type: 'attr-key',
     children: [{
@@ -171,25 +184,20 @@ export function addWikiAttrKey(
     data: {
       hName: 'dt',
       hProperties: attrType
-        ? { className: [fullOpts.cssNames.reftype + twine.slugify(attrType)] }
-        : undefined,
+                 ? { className: [fullOpts.cssNames.reftype + twine.slugify(attrType)] }
+                 : undefined,
     },
   };
   // add to parent (attr-group div or attrbox-list)
   parent.children.push(keyNode);
 }
 
-// Canonical wikiattr `<a>` mdast node builder — shared by wikirefs' own attrbox
-// building, wikirefs' in-place enrichment of caml attrboxes (initWikiAttrBox),
-// and (imported) by mdast-util-caml when the wikirefs plugin is installed. Given
-// one resolved attr item (WikiAttrData), returns the `wikiattr` node (hName 'a'),
-// or an invalid node (no href, brackets kept) when the item has no htmlHref.
+/** Builds the `wikiattr` anchor node (hName 'a') for one resolved attr item; shared with mdast-util-caml. */
 export function buildWikiAttrNode(
   item: wikirefsExtension.WikiAttrData,
   cssNames: WikiAttrCssNames,
 ): WikiAttrNode {
-  const slug = (s: string): string => twine.slugify(s);
-  // invalid — no href, keep the [[brackets]]
+  // invalid: no href, keep the [[brackets]]
   if (!item.htmlHref) {
     return {
       type: WIKI.ATTR,
@@ -205,14 +213,14 @@ export function buildWikiAttrNode(
       },
     } as WikiAttrNode;
   }
-  // valid — NO reftype__ on the anchor: the attrtype's class lives on the <dt>
+  // valid: NO reftype__ on the anchor, the attrtype's class lives on the <dt>
   // (see addWikiAttrKey); attr anchors carry structure + doctype only
   const className: string[] = [
     cssNames.attr,
     cssNames.wiki,
   ];
   if (item.doctype && item.doctype.length > 0) {
-    className.push(cssNames.doctype + slug(item.doctype));
+    className.push(cssNames.doctype + twine.slugify(item.doctype));
   }
   return {
     type: WIKI.ATTR,
@@ -231,11 +239,12 @@ export function buildWikiAttrNode(
   } as WikiAttrNode;
 }
 
+/** Appends an `attr-val` node (hName 'dd') wrapping the item's wikiattr anchor to `parent`. */
 export function addWikiAttrVal(
   parent: AttrGroupNode | AttrBoxListNode,
   attrtype: string | undefined,
   wikiVal: wikirefsExtension.WikiAttrData,
-  fullOpts: wikirefsExtension.DefaultsWikiRefs & wikirefsExtension.DefaultsWikiAttrs,
+  fullOpts: WikiAttrsDefaults,
 ): void {
   const wikiNode: WikiAttrNode = buildWikiAttrNode(wikiVal, fullOpts.cssNames);
   const valNode: AttrValNode = {

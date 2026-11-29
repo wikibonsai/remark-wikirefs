@@ -1,24 +1,30 @@
+// local vocab consts (no runtime dep on kernel-contract); test/kernel-conform.spec.ts pins them
 import type { Code } from 'micromark-util-types';
 
 import { codes } from 'micromark-util-symbol/codes';
 
 
-// micromark-extension-wikirefs' OWN vocab consts (micromark construct names + embed media
-// kinds). Kept local so this package needs no runtime dep on kernel-contract —
-// test/kernel-conform (kernel-contract = devDep only) asserts these align with the kernel spec.
-
-export const WIKI = {
+export const WIKI: {
+  readonly ATTR: 'wikiattr';
+  readonly LINK: 'wikilink';
+  readonly EMBED: 'wikiembed';
+} = {
   ATTR  : 'wikiattr',
   LINK  : 'wikilink',
   EMBED : 'wikiembed',
-} as const;
+};
 
-export const MEDIA = {
+export const MEDIA: {
+  readonly PDF: 'pdf';
+  readonly AUDIO: 'audio';
+  readonly IMAGE: 'image';
+  readonly VIDEO: 'video';
+} = {
   PDF   : 'pdf',
   AUDIO : 'audio',
   IMAGE : 'image',
   VIDEO : 'video',
-} as const;
+};
 
 
 // modelled from: https://github.com/micromark/micromark/blob/main/packages/micromark-util-symbol/codes.js
@@ -123,8 +129,8 @@ export function markdownBullet (code: Code): boolean {
   );
 }
 
-// a plain enum, not `const enum`: it must exist at runtime, because consumers that compile
-// one file at a time (babel, esbuild) cannot inline a const enum from another package
+// a plain enum, not `const enum`: single-file compilers (babel, esbuild) cannot inline it
+/** The micromark token names this extension emits. */
 export enum WikiRefToken {
   //                 markers for all                     //
 

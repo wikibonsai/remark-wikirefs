@@ -12,17 +12,20 @@ import * as wikirefs from '@wikibonsai/wikirefs';
 
 // default resolvers
 
-export function resolveHtmlText(fname: string) {
+/** Default display text for a target: its filename with hyphens as spaces. */
+export function resolveHtmlText(fname: string): string {
   return fname.replace(/-/g, ' ');
 }
 
-export function resolveHtmlHref(fname: string) {
+/** Default href for a target: `/` plus the slugified filename, keeping a media extension. */
+export function resolveHtmlHref(fname: string): string {
   const extname: string = wikirefs.isMedia(fname) ? path.extname(fname) : '';
   fname = fname.replace(extname, '');
   return '/' + twine.slugify(fname) + extname;
 }
 
-export function resolveEmbedContent(_env?: unknown, fname?: string, _hText?: string | undefined) {
+/** Default embed content: a placeholder string naming the embedded file. */
+export function resolveEmbedContent(_env?: unknown, fname?: string): string {
   return (fname ?? '') + ' embed content';
 }
 
@@ -54,6 +57,7 @@ export interface DefaultsWikiRefs {
   },
 }
 
+/** Defaults shared by every construct: resolvers, `baseUrl`, css names, and the kind toggles. */
 export function defaultsWikiRefs(): DefaultsWikiRefs {
   return {
     resolveHtmlHref: resolveHtmlHref,
@@ -102,6 +106,7 @@ export interface DefaultsWikiAttrs {
   },
 }
 
+/** Wikiattr defaults: attrbox css names and the `attrs` options. */
 export function defaultsWikiAttrs(): DefaultsWikiAttrs {
   return {
     cssNames: {
@@ -142,6 +147,7 @@ export interface DefaultsWikiLinks {
   };
 }
 
+/** Wikilink defaults: link css names and the `links` options. */
 export function defaultsWikiLinks(): DefaultsWikiLinks {
   return {
     cssNames: {
@@ -161,7 +167,9 @@ export function defaultsWikiLinks(): DefaultsWikiLinks {
 }
 
 export interface DefaultsWikiEmbeds {
-  resolveEmbedContent: (env?: unknown, fname?: string, hText?: string | undefined) => string | undefined;
+  resolveEmbedContent: (
+    env?: unknown, fname?: string, hText?: string | undefined,
+  ) => string | undefined;
   cssNames: {
     // kinds
     embed: string;
@@ -185,6 +193,7 @@ export interface DefaultsWikiEmbeds {
   },
 }
 
+/** Wikiembed defaults: the embed content resolver, embed css names, and the `embeds` options. */
 export function defaultsWikiEmbeds(): DefaultsWikiEmbeds {
   return {
     resolveEmbedContent: resolveEmbedContent,

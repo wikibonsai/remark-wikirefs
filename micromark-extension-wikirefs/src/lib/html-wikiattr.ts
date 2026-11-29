@@ -1,16 +1,19 @@
 // note: this plugin handles data-only -- there is no actual html rendering going on
-import type { CompileContext, HtmlExtension } from 'micromark-util-types';
-import type { AttrData, WikiAttrData, WikiRefsOptions } from '../util/types';
-import type { DefaultsWikiRefs, DefaultsWikiAttrs }  from '../util/defaults';
-
 import { ok as assert } from 'uvu/assert';
 import { defu } from 'defu';
+import type { CompileContext, HtmlExtension } from 'micromark-util-types';
 import { Token } from 'micromark/lib/create-tokenizer';
+
+import type { AttrData, WikiAttrData, WikiRefsOptions } from '../util/types';
+import type { DefaultsWikiRefs, DefaultsWikiAttrs }  from '../util/defaults';
 import { defaultsWikiRefs, defaultsWikiAttrs } from '../util/defaults';
 
 
+/** The micromark html extension for wikiattrs: collects attr data; the attrbox renders downstream. */
 export function htmlWikiAttrs(opts?: Partial<WikiRefsOptions>): HtmlExtension {
-  const fullOpts: DefaultsWikiRefs & DefaultsWikiAttrs = defu(opts, defaultsWikiAttrs(), defaultsWikiRefs()) as DefaultsWikiRefs & DefaultsWikiAttrs;
+  const fullOpts: DefaultsWikiRefs & DefaultsWikiAttrs = defu(
+    opts, defaultsWikiAttrs(), defaultsWikiRefs(),
+  ) as DefaultsWikiRefs & DefaultsWikiAttrs;
 
   // note: enter/exit keys should match a token name (see 'cross-module.spec.ts')
   return {
@@ -26,11 +29,11 @@ export function htmlWikiAttrs(opts?: Partial<WikiRefsOptions>): HtmlExtension {
 
   function enterWikiAttrBox (this: CompileContext): void {
     // attrbox
-    let stack = this.getData('attrStack') as unknown as AttrData[];
+    let stack: AttrData[] = this.getData('attrStack') as unknown as AttrData[];
     if (!stack) this.setData('attrStack', (stack = []));
     stack.push({} as AttrData);
     // current key
-    const curKey = this.getData('curKey');
+    const curKey: unknown = this.getData('curKey');
     if (!curKey) this.setData('curKey', '');
   }
 

@@ -15,15 +15,15 @@ import type { OptLink, WikiRefsOptions } from '../util/types';
 import { WIKI, WikiRefToken } from '../util/const';
 
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
+/** The micromark syntax extension for wikilinks; `links.overrideEmbeds` also claims `![[x]]`. */
 export function syntaxWikiLinks(opts?: Partial<WikiRefsOptions>): Extension {
   // default opts
-  const defaults = {
+  const defaults: { links: Partial<OptLink> } = {
     links: {
       overrideEmbeds: false,
-    } as Partial<OptLink>,
+    },
   };
-  const fullOpts = defu(opts, defaults);
+  const fullOpts: { links: Partial<OptLink> } = defu(opts, defaults) as { links: Partial<OptLink> };
 
   // hooks
   // default
@@ -393,13 +393,13 @@ export function syntaxWikiLinks(opts?: Partial<WikiRefsOptions>): Extension {
     function rightMarkerLookahead(effects: Effects, ok: State, nok: State): State {
       return start;
 
-      function start(code: Code) {
+      function start(code: Code): State | void {
         if (code !== codes.rightSquareBracket) { return nok(code); }
         effects.consume(code);
         return lookaheadAt;
       }
 
-      function lookaheadAt(code: Code) {
+      function lookaheadAt(code: Code): State | void {
         if (code !== codes.rightSquareBracket) { return nok(code); }
         effects.consume(code);
         return ok(code);

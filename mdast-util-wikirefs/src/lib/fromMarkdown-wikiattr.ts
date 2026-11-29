@@ -8,8 +8,13 @@ import * as wikirefsExtension from '@wikibonsai/micromark-extension-wikirefs';
 import type { AttrBoxDataNode } from '../util/types';
 
 
-export function fromMarkdownWikiAttrs(opts?: Partial<wikirefsExtension.WikiRefsOptions>): FromMarkdownExtension {
-  const fullOpts: wikirefsExtension.DefaultsWikiRefs & wikirefsExtension.DefaultsWikiAttrs = defu(opts, wikirefsExtension.defaultsWikiAttrs(), wikirefsExtension.defaultsWikiRefs()) as wikirefsExtension.DefaultsWikiRefs & wikirefsExtension.DefaultsWikiAttrs;
+/** The fromMarkdown extension for wikiattrs: each attr block becomes an `attrbox-data` node. */
+export function fromMarkdownWikiAttrs(
+  opts?: Partial<wikirefsExtension.WikiRefsOptions>,
+): FromMarkdownExtension {
+  const fullOpts: wikirefsExtension.DefaultsWikiRefs & wikirefsExtension.DefaultsWikiAttrs = defu(
+    opts, wikirefsExtension.defaultsWikiAttrs(), wikirefsExtension.defaultsWikiRefs(),
+  ) as wikirefsExtension.DefaultsWikiRefs & wikirefsExtension.DefaultsWikiAttrs;
 
   // note: enter/exit keys should match a token name
   return {

@@ -70,7 +70,7 @@ export interface AttrKeyNode extends Uni.Parent {
   children: any[]; // text node: https://github.com/syntax-tree/mdast#text
   data: {
     hName: 'dt';
-    // the attrtype's class (reftype__<slug>) -- the dt wears the type's color
+    // the attrtype's class (reftype__<slug>): the dt wears the type's color
     hProperties?: { className: string[] };
   }
 }
