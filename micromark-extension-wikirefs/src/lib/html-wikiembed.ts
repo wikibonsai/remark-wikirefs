@@ -116,7 +116,8 @@ export function htmlWikiEmbeds(opts: Partial<WikiRefsOptions>): HtmlExtension {
       } else if (twine.AUDIO_EXTS.has(mediaExt)) {
         wikiEmbed.media = MEDIA.AUDIO;
         this.tag(`<audio class="${fullOpts.cssNames.embedAudio}" controls`
-               +   ` type="audio/${mime}"${src}></audio>`);
+               +   ` type="audio/${mime}"${src}>`
+               + '</audio>');
       // image
       } else if (twine.IMAGE_EXTS.has(mediaExt)) {
         wikiEmbed.media = MEDIA.IMAGE;
@@ -125,7 +126,8 @@ export function htmlWikiEmbeds(opts: Partial<WikiRefsOptions>): HtmlExtension {
       } else if (twine.VIDEO_EXTS.has(mediaExt)) {
         wikiEmbed.media = MEDIA.VIDEO;
         this.tag(`<video class="${fullOpts.cssNames.embedVideo}" controls`
-               +   ` type="video/${mime}"${src}></video>`);
+               +   ` type="video/${mime}"${src}>`
+               + '</video>');
       } else {
         // note: probably not reachable (guarded by 'wikirefs.isMedia()')
         this.raw('media error');
@@ -182,7 +184,8 @@ export function htmlWikiEmbeds(opts: Partial<WikiRefsOptions>): HtmlExtension {
                +   ` href="${safeHref}" data-href="${safeHref}">`);
       }
       // inner : embed link
-      this.tag(`<i class="${fullOpts.cssNames.linkIcon}"></i>`);
+      this.tag(`<i class="${fullOpts.cssNames.linkIcon}">`
+             + '</i>');
       // close : embed link
       this.tag('</a>');
       this.tag('</div>');
