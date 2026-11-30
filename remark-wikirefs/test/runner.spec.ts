@@ -16,7 +16,12 @@ import * as wikirefsUtil from '@wikibonsai/mdast-util-wikirefs';
 import type { TestFileData, WikiRefTestCase } from '@wikibonsai/wikirefs-spec';
 import * as twine from '@wikibonsai/twine-utils';
 import * as wikirefs from '@wikibonsai/wikirefs';
-import { wikiRefCases, wikiDocTypeCases, fileDataMap, makeMockOptsForRenderOnly } from '@wikibonsai/wikirefs-spec';
+import {
+  wikiRefCases,
+  wikiDocTypeCases,
+  fileDataMap,
+  makeMockOptsForRenderOnly,
+} from '@wikibonsai/wikirefs-spec';
 
 import type { TestCaseMdast } from './types.js';
 import { mdastCases } from '../../mdast-util-wikirefs/test/cases/index.js';
@@ -36,12 +41,11 @@ let i: number = 0;
 // so normalize BOTH sides to one canonical form before asserting. a targeted
 // equivalent-forms mapping (not a decode/re-encode), so nothing else changes.
 function normalizeEntityForm(html: string): string {
-  return html
-    .replace(/&#x26;/gi, '&amp;')
-    .replace(/&#x3C;/gi, '&lt;')
-    .replace(/&#x3E;|&gt;/gi, '>')   // `>` needs no escape in html text: unify on the literal
-    .replace(/&#x22;/gi, '&quot;')
-    .replace(/&#x27;/gi, '&#39;');
+  return html.replace(/&#x26;/gi, '&amp;')
+             .replace(/&#x3C;/gi, '&lt;')
+             .replace(/&#x3E;|&gt;/gi, '>')   // `>` needs no escape in html text: unify on the literal
+             .replace(/&#x22;/gi, '&quot;')
+             .replace(/&#x27;/gi, '&#39;');
 }
 
 function runMkdnToMdast(contextMsg: string, tests: TestCaseMdast[]): void {
@@ -52,14 +56,19 @@ function runMkdnToMdast(contextMsg: string, tests: TestCaseMdast[]): void {
       it(desc, () => {
         // test vars
         const mkdn: string = test.mkdn;
-        const expdNode: Partial<wikirefsUtil.AttrBoxNode | wikirefsUtil.WikiLinkNode> = test.node as (wikirefsUtil.AttrBoxNode | wikirefsUtil.WikiLinkNode);
+        const expdNode: Partial<wikirefsUtil.AttrBoxNode | wikirefsUtil.WikiLinkNode> =
+          test.node as (wikirefsUtil.AttrBoxNode | wikirefsUtil.WikiLinkNode);
         let cycleStack: string[] = [];
         // setup
-        /* eslint-disable indent */
+        /* eslint-disable @stylistic/indent */
         const processor: Processor = unified().use(remarkParse)
           .use(remarkWikiRefs, defu(test.opts, {
             ...mockOpts,
-            resolveEmbedContent: (_env: unknown, filename: string, hText?: string | undefined): (string | undefined) => {
+            resolveEmbedContent: (
+              _env: unknown,
+              filename: string,
+              hText?: string | undefined,
+            ): (string | undefined) => {
               // markdown-only
               if (wikirefs.isMedia(filename)) { return; }
               // cycle detection
@@ -77,8 +86,8 @@ function runMkdnToMdast(contextMsg: string, tests: TestCaseMdast[]): void {
               const fakeFile: TestFileData | undefined = fileDataMap.find((fileData: TestFileData) => fileData.filename === filename);
               const content: string | undefined = fakeFile ? fakeFile.content : undefined;
               const toUse: string | undefined = (hText != null && hText !== '')
-                ? (content !== undefined ? twine.getHeaderSection(content, hText) : undefined)
-                : content;
+                                              ? (content !== undefined ? twine.getHeaderSection(hText, content) : undefined)
+                                              : content;
               let mdastContent: any;
               if (toUse === undefined) {
                 mdastContent = undefined;
@@ -92,7 +101,7 @@ function runMkdnToMdast(contextMsg: string, tests: TestCaseMdast[]): void {
               return mdastContent;
             },
           }));
-        /* eslint-enable indent */
+        /* eslint-enable @stylistic/indent */
         // go
         const actlAst: Uni.Parent = processor.parse(mkdn) as Uni.Parent;
         let visited: boolean = false;
@@ -121,12 +130,16 @@ function runMkdnToHtml(contextMsg: string, tests: WikiRefTestCase[]): void {
         const expdHtml: string = test.html;
         let cycleStack: string[] = [];
         // setup
-        /* eslint-disable indent */
+        /* eslint-disable @stylistic/indent */
         const processor: Processor = unified().use(remarkParse)
           .use(remarkGfm)
           .use(remarkWikiRefs, defu(test.opts, {
             ...mockOpts,
-            resolveEmbedContent: (_env: unknown, filename: string, hText?: string | undefined): (string | any | undefined) => {
+            resolveEmbedContent: (
+              _env: unknown,
+              filename: string,
+              hText?: string | undefined,
+            ): (string | any | undefined) => {
               // markdown-only
               if (wikirefs.isMedia(filename)) { return; }
               // cycle detection
@@ -144,8 +157,8 @@ function runMkdnToHtml(contextMsg: string, tests: WikiRefTestCase[]): void {
               const fakeFile: TestFileData | undefined = fileDataMap.find((fileData: TestFileData) => fileData.filename === filename);
               const content: string | undefined = fakeFile ? fakeFile.content : undefined;
               const toUse: string | undefined = (hText != null && hText !== '')
-                ? (content !== undefined ? twine.getHeaderSection(content, hText) : undefined)
-                : content;
+                                              ? (content !== undefined ? twine.getHeaderSection(hText, content) : undefined)
+                                              : content;
               let mdastContent: any;
               if (toUse === undefined) {
                 mdastContent = undefined;
@@ -166,7 +179,7 @@ function runMkdnToHtml(contextMsg: string, tests: WikiRefTestCase[]): void {
         // raw html entirely (the `<b>` would vanish from malformed/unclosed rows).
           .use(remarkRehype, { allowDangerousHtml: true })
           .use(rehypeStringify);
-        /* eslint-enable indent */
+        /* eslint-enable @stylistic/indent */
         // go
         const actlHtml: string = String(processor.processSync(mkdn));
         // assert
@@ -210,10 +223,10 @@ function runMdastToMkdn(contextMsg: string, tests: TestCaseMdast[]): void {
           type: 'root',
           children: [paragraph],
         };
-        /* eslint-disable indent */
+        /* eslint-disable @stylistic/indent */
         const processor: Processor = unified().use(remarkStringify)
           .use(remarkWikiRefs, opts);
-        /* eslint-enable indent */
+        /* eslint-enable @stylistic/indent */
         // go
         const actlMkdn: string = <string> processor.stringify(root);
         // assert
@@ -270,12 +283,16 @@ function runMkdnToHtmlVFile(contextMsg: string, tests: WikiRefTestCase[]): void 
         const input = new VFile({ value: mkdn, path: '/tests/fixtures/root' });
         let cycleStack: string[] = [];
         // setup
-        /* eslint-disable indent */
+        /* eslint-disable @stylistic/indent */
         const processor: Processor = unified().use(remarkParse)
           .use(remarkGfm)
           .use(remarkWikiRefs,  defu(test.opts, {
             ...mockOpts,
-            resolveEmbedContent: (_env: unknown, filename: string, hText?: string | undefined): (string | any | undefined) => {
+            resolveEmbedContent: (
+              _env: unknown,
+              filename: string,
+              hText?: string | undefined,
+            ): (string | any | undefined) => {
               // markdown-only
               if (wikirefs.isMedia(filename)) { return; }
               // cycle detection
@@ -293,8 +310,8 @@ function runMkdnToHtmlVFile(contextMsg: string, tests: WikiRefTestCase[]): void 
               const fakeFile: TestFileData | undefined = fileDataMap.find((fileData: TestFileData) => fileData.filename === filename);
               const content: string | undefined = fakeFile ? fakeFile.content : undefined;
               const toUse: string | undefined = (hText != null && hText !== '')
-                ? (content !== undefined ? twine.getHeaderSection(content, hText) : undefined)
-                : content;
+                                              ? (content !== undefined ? twine.getHeaderSection(hText, content) : undefined)
+                                              : content;
               let mdastContent: any;
               if (toUse === undefined) {
                 mdastContent = undefined;
@@ -315,7 +332,7 @@ function runMkdnToHtmlVFile(contextMsg: string, tests: WikiRefTestCase[]): void 
         // raw html entirely (the `<b>` would vanish from malformed/unclosed rows).
           .use(remarkRehype, { allowDangerousHtml: true })
           .use(rehypeStringify);
-        /* eslint-enable indent */
+        /* eslint-enable @stylistic/indent */
         // go
         const actlHtml: string = String(processor.processSync(input));
         // assert
@@ -340,44 +357,115 @@ describe('remark-wikirefs', () => {
       if (testcase.descr.includes('gfm')
       && testcase.descr.includes('footnote')) {
         if (testcase.descr.includes('; typed;')) {
-          testcase.html = '<p>Here is<sup><a href="#user-content-fn-1" id="user-content-fnref-1" data-footnote-ref aria-describedby="footnote-label">1</a></sup> <a class="wiki link type reftype__linktype1" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>.</p>\n'
+          testcase.html = '<p>'
+                        +   'Here is'
+                        +   '<sup>'
+                        +     '<a href="#user-content-fn-1" id="user-content-fnref-1" data-footnote-ref aria-describedby="footnote-label">'
+                        +       '1'
+                        +     '</a>'
+                        +   '</sup>'
+                        +   ' '
+                        +   '<a class="wiki link type reftype__linktype1" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">'
+                        +     'title a'
+                        +   '</a>'
+                        +   '.'
+                        + '</p>\n'
                         + '<section data-footnotes class="footnotes"><h2 class="sr-only" id="footnote-label">Footnotes</h2>\n'
-                        + '<ol>\n'
-                        + '<li id="user-content-fn-1">\n'
-                        + '<p>A footnote with <a class="wiki link type reftype__linktype2" href="/tests/fixtures/fname-b" data-href="/tests/fixtures/fname-b">title b</a>. <a href="#user-content-fnref-1" data-footnote-backref class="data-footnote-backref" aria-label="Back to content">\u21a9</a></p>\n'
-                        + '</li>\n'
-                        + '</ol>\n'
+                        +   '<ol>\n'
+                        +     '<li id="user-content-fn-1">\n'
+                        +       '<p>'
+                        +         'A footnote with '
+                        +         '<a class="wiki link type reftype__linktype2" href="/tests/fixtures/fname-b" data-href="/tests/fixtures/fname-b">'
+                        +           'title b'
+                        +         '</a>'
+                        +         '. '
+                        +         '<a href="#user-content-fnref-1" data-footnote-backref class="data-footnote-backref" aria-label="Back to content">'
+                        +           '↩'
+                        +         '</a>'
+                        +       '</p>\n'
+                        +     '</li>\n'
+                        +   '</ol>\n'
                         + '</section>\n';
         }
         if (testcase.descr.includes('; untyped;')) {
-          testcase.html = '<p>Here is<sup><a href="#user-content-fn-1" id="user-content-fnref-1" data-footnote-ref aria-describedby="footnote-label">1</a></sup> <a class="wiki link" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>.</p>\n'
+          testcase.html = '<p>'
+                        +   'Here is'
+                        +   '<sup>'
+                        +     '<a href="#user-content-fn-1" id="user-content-fnref-1" data-footnote-ref aria-describedby="footnote-label">'
+                        +       '1'
+                        +     '</a>'
+                        +   '</sup>'
+                        +   ' '
+                        +   '<a class="wiki link" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">'
+                        +     'title a'
+                        +   '</a>'
+                        +   '.'
+                        + '</p>\n'
                         + '<section data-footnotes class="footnotes"><h2 class="sr-only" id="footnote-label">Footnotes</h2>\n'
-                        + '<ol>\n'
-                        + '<li id="user-content-fn-1">\n'
-                        + '<p>A footnote with <a class="wiki link" href="/tests/fixtures/fname-b" data-href="/tests/fixtures/fname-b">title b</a>. <a href="#user-content-fnref-1" data-footnote-backref class="data-footnote-backref" aria-label="Back to content">\u21a9</a></p>\n'
-                        + '</li>\n'
-                        + '</ol>\n'
+                        +   '<ol>\n'
+                        +     '<li id="user-content-fn-1">\n'
+                        +       '<p>'
+                        +         'A footnote with '
+                        +         '<a class="wiki link" href="/tests/fixtures/fname-b" data-href="/tests/fixtures/fname-b">'
+                        +           'title b'
+                        +         '</a>'
+                        +         '. '
+                        +         '<a href="#user-content-fnref-1" data-footnote-backref class="data-footnote-backref" aria-label="Back to content">'
+                        +           '↩'
+                        +         '</a>'
+                        +       '</p>\n'
+                        +     '</li>\n'
+                        +   '</ol>\n'
                         + '</section>\n';
         }
         // wikiattrs not allowed inside
         if (testcase.descr === 'mixed; fall-through; wikiattr -> wikilink; prefixed; w/ other mkdn constructs; nested; gfm; footnote') {
-          testcase.html = '<p><sup><a href="#user-content-fn-fn" id="user-content-fnref-fn" data-footnote-ref aria-describedby="footnote-label">1</a></sup></p>\n'
+          testcase.html = '<p>'
+                        +   '<sup>'
+                        +     '<a href="#user-content-fn-fn" id="user-content-fnref-fn" data-footnote-ref aria-describedby="footnote-label">'
+                        +       '1'
+                        +     '</a>'
+                        +   '</sup>'
+                        + '</p>\n'
                         + '<section data-footnotes class="footnotes"><h2 class="sr-only" id="footnote-label">Footnotes</h2>\n'
-                        + '<ol>\n'
-                        + '<li id="user-content-fn-fn">\n'
-                        + '<p><a class="wiki link type reftype__attrtype" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a> <a href="#user-content-fnref-fn" data-footnote-backref class="data-footnote-backref" aria-label="Back to content">\u21a9</a></p>\n'
-                        + '</li>\n'
-                        + '</ol>\n'
+                        +   '<ol>\n'
+                        +     '<li id="user-content-fn-fn">\n'
+                        +       '<p>'
+                        +         '<a class="wiki link type reftype__attrtype" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">'
+                        +           'title a'
+                        +         '</a>'
+                        +         ' '
+                        +         '<a href="#user-content-fnref-fn" data-footnote-backref class="data-footnote-backref" aria-label="Back to content">'
+                        +           '↩'
+                        +         '</a>'
+                        +       '</p>\n'
+                        +     '</li>\n'
+                        +   '</ol>\n'
                         + '</section>\n';
         }
         if (testcase.descr === 'mixed; fall-through; wikiattr -> wikilink; unprefixed; w/ other mkdn constructs; nested; gfm; footnote') {
-          testcase.html = '<p><sup><a href="#user-content-fn-fn" id="user-content-fnref-fn" data-footnote-ref aria-describedby="footnote-label">1</a></sup></p>\n'
+          testcase.html = '<p>'
+                        +   '<sup>'
+                        +     '<a href="#user-content-fn-fn" id="user-content-fnref-fn" data-footnote-ref aria-describedby="footnote-label">'
+                        +       '1'
+                        +     '</a>'
+                        +   '</sup>'
+                        + '</p>\n'
                         + '<section data-footnotes class="footnotes"><h2 class="sr-only" id="footnote-label">Footnotes</h2>\n'
-                        + '<ol>\n'
-                        + '<li id="user-content-fn-fn">\n'
-                        + '<p>attrtype::<a class="wiki link" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a> <a href="#user-content-fnref-fn" data-footnote-backref class="data-footnote-backref" aria-label="Back to content">\u21a9</a></p>\n'
-                        + '</li>\n'
-                        + '</ol>\n'
+                        +   '<ol>\n'
+                        +     '<li id="user-content-fn-fn">\n'
+                        +       '<p>'
+                        +         'attrtype::'
+                        +         '<a class="wiki link" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">'
+                        +           'title a'
+                        +         '</a>'
+                        +         ' '
+                        +         '<a href="#user-content-fnref-fn" data-footnote-backref class="data-footnote-backref" aria-label="Back to content">'
+                        +           '↩'
+                        +         '</a>'
+                        +       '</p>\n'
+                        +     '</li>\n'
+                        +   '</ol>\n'
                         + '</section>\n';
         }
       }
@@ -389,19 +477,127 @@ describe('remark-wikirefs', () => {
     // native footnote behavior — NOT a divergence in the embed rendering.
     wikiRefCases.forEach((testcase: WikiRefTestCase) => {
       if (testcase.descr === 'wikiembed; mkdn; w/ other mkdn constructs; gfm; footnote') {
-        testcase.html = '<article class="embed-wrapper"><div class="embed-title"><a class="wiki embed" href="/tests/fixtures/embed-doc-mkdn-footnote" data-href="/tests/fixtures/embed-doc-mkdn-footnote">embed doc mkdn footnote</a></div><div class="embed-link"><a class="embed-link-icon" href="/tests/fixtures/embed-doc-mkdn-footnote" data-href="/tests/fixtures/embed-doc-mkdn-footnote"><i class="link-icon"></i></a></div><div class="embed-content"><p>Body<sup><a href="#user-content-fn-1" id="user-content-fnref-1" data-footnote-ref aria-describedby="footnote-label">1</a></sup>.</p></div></article><section data-footnotes class="footnotes"><h2 class="sr-only" id="footnote-label">Footnotes</h2><ol><li id="user-content-fn-1"><p>note text <a href="#user-content-fnref-1" data-footnote-backref class="data-footnote-backref" aria-label="Back to content">↩</a></p></li></ol></section>';
+        testcase.html = '<article class="embed-wrapper">'
+                      +   '<div class="embed-title">'
+                      +     '<a class="wiki embed"'
+                      +       ' href="/tests/fixtures/embed-doc-mkdn-footnote"'
+                      +       ' data-href="/tests/fixtures/embed-doc-mkdn-footnote">'
+                      +         'embed doc mkdn footnote'
+                      +     '</a>'
+                      +   '</div>'
+                      +   '<div class="embed-link">'
+                      +     '<a class="embed-link-icon"'
+                      +       ' href="/tests/fixtures/embed-doc-mkdn-footnote"'
+                      +       ' data-href="/tests/fixtures/embed-doc-mkdn-footnote">'
+                      +         '<i class="link-icon">'
+                      +         '</i>'
+                      +     '</a>'
+                      +   '</div>'
+                      +   '<div class="embed-content">'
+                      +     '<p>'
+                      +       'Body'
+                      +       '<sup>'
+                      +         '<a href="#user-content-fn-1" id="user-content-fnref-1" data-footnote-ref aria-describedby="footnote-label">'
+                      +           '1'
+                      +         '</a>'
+                      +       '</sup>'
+                      +       '.'
+                      +     '</p>'
+                      +   '</div>'
+                      + '</article>'
+                      + '<section data-footnotes class="footnotes">'
+                      +   '<h2 class="sr-only" id="footnote-label">'
+                      +     'Footnotes'
+                      +   '</h2>'
+                      +   '<ol>'
+                      +     '<li id="user-content-fn-1">'
+                      +       '<p>'
+                      +         'note text '
+                      +         '<a href="#user-content-fnref-1" data-footnote-backref class="data-footnote-backref" aria-label="Back to content">'
+                      +           '↩'
+                      +         '</a>'
+                      +       '</p>'
+                      +     '</li>'
+                      +   '</ol>'
+                      + '</section>';
       }
       if (testcase.descr === 'wikiembed; w/ other mkdn constructs; header; setext h1 (=)') {
-        testcase.html = '<article class="embed-wrapper"><div class="embed-title"><a class="wiki embed" href="/tests/fixtures/doc-setext#setext-h1" data-href="/tests/fixtures/doc-setext#setext-h1">document with setext headers</a></div><div class="embed-link"><a class="embed-link-icon" href="/tests/fixtures/doc-setext#setext-h1" data-href="/tests/fixtures/doc-setext#setext-h1"><i class="link-icon"></i></a></div><div class="embed-content"><p>body for setext h1.</p><h2>Setext H2</h2><p>body for setext h2.</p></div></article>';
+        testcase.html = '<article class="embed-wrapper">'
+                      +   '<div class="embed-title">'
+                      +     '<a class="wiki embed" href="/tests/fixtures/doc-setext#setext-h1" data-href="/tests/fixtures/doc-setext#setext-h1">'
+                      +       'document with setext headers'
+                      +     '</a>'
+                      +   '</div>'
+                      +   '<div class="embed-link">'
+                      +     '<a class="embed-link-icon" href="/tests/fixtures/doc-setext#setext-h1" data-href="/tests/fixtures/doc-setext#setext-h1">'
+                      +       '<i class="link-icon">'
+                      +       '</i>'
+                      +     '</a>'
+                      +   '</div>'
+                      +   '<div class="embed-content">'
+                      +     '<p>'
+                      +       'body for setext h1.'
+                      +     '</p>'
+                      +     '<h2>'
+                      +       'Setext H2'
+                      +     '</h2>'
+                      +     '<p>'
+                      +       'body for setext h2.'
+                      +     '</p>'
+                      +   '</div>'
+                      + '</article>';
       }
       if (testcase.descr === 'wikiembed; mkdn; w/ other mkdn constructs; header; gfm; section w/ footnote') {
-        testcase.html = '<article class="embed-wrapper"><div class="embed-title"><a class="wiki embed" href="/tests/fixtures/doc-w-mkdn-constructs#footnote" data-href="/tests/fixtures/doc-w-mkdn-constructs#footnote">document with markdown constructs</a></div><div class="embed-link"><a class="embed-link-icon" href="/tests/fixtures/doc-w-mkdn-constructs#footnote" data-href="/tests/fixtures/doc-w-mkdn-constructs#footnote"><i class="link-icon"></i></a></div><div class="embed-content"><p>Body<sup><a href="#user-content-fn-1" id="user-content-fnref-1" data-footnote-ref aria-describedby="footnote-label">1</a></sup>.</p></div></article><section data-footnotes class="footnotes"><h2 class="sr-only" id="footnote-label">Footnotes</h2><ol><li id="user-content-fn-1"><p>note text <a href="#user-content-fnref-1" data-footnote-backref class="data-footnote-backref" aria-label="Back to content">↩</a></p></li></ol></section>';
+        testcase.html = '<article class="embed-wrapper">'
+                      +   '<div class="embed-title">'
+                      +     '<a class="wiki embed"'
+                      +       ' href="/tests/fixtures/doc-w-mkdn-constructs#footnote"'
+                      +       ' data-href="/tests/fixtures/doc-w-mkdn-constructs#footnote">'
+                      +         'document with markdown constructs'
+                      +     '</a>'
+                      +   '</div>'
+                      +   '<div class="embed-link">'
+                      +     '<a class="embed-link-icon"'
+                      +       ' href="/tests/fixtures/doc-w-mkdn-constructs#footnote"'
+                      +       ' data-href="/tests/fixtures/doc-w-mkdn-constructs#footnote">'
+                      +         '<i class="link-icon">'
+                      +         '</i>'
+                      +     '</a>'
+                      +   '</div>'
+                      +   '<div class="embed-content">'
+                      +     '<p>'
+                      +       'Body'
+                      +       '<sup>'
+                      +         '<a href="#user-content-fn-1" id="user-content-fnref-1" data-footnote-ref aria-describedby="footnote-label">'
+                      +           '1'
+                      +         '</a>'
+                      +       '</sup>'
+                      +       '.'
+                      +     '</p>'
+                      +   '</div>'
+                      + '</article>'
+                      + '<section data-footnotes class="footnotes">'
+                      +   '<h2 class="sr-only" id="footnote-label">'
+                      +     'Footnotes'
+                      +   '</h2>'
+                      +   '<ol>'
+                      +     '<li id="user-content-fn-1">'
+                      +       '<p>'
+                      +         'note text '
+                      +         '<a href="#user-content-fnref-1" data-footnote-backref class="data-footnote-backref" aria-label="Back to content">'
+                      +           '↩'
+                      +         '</a>'
+                      +       '</p>'
+                      +     '</li>'
+                      +   '</ol>'
+                      + '</section>';
       }
     });
   });
 
   beforeEach(() => {
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars -- stripped so main suites run doctype-resolver-free
+    // the main suites run without a doctype resolver
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars -- stripped on purpose
     const { resolveDocType, ...mockBase } = makeMockOptsForRenderOnly();
     mockOpts = mockBase;
   });

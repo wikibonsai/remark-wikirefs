@@ -36,23 +36,70 @@ describe('config; resolvers', () => {
     {
       descr: 'resolveDocType',
       reason: 'appends the doctype css class',
-      opts: { resolveDocType: (f: string): string | undefined => f.startsWith('zombie') ? undefined : 'note' },
+      opts: {
+        resolveDocType: (f: string): string | undefined =>
+          f.startsWith('zombie') ? undefined : 'note',
+      },
       mkdn: ':attrtype::[[fname-a]]\n',
-      html: '<aside class="attrbox"><dl><div class="attr-item"><dt class="reftype__attrtype">attrtype</dt><dd><a class="attr wiki doctype__note" href="/fname-a" data-href="/fname-a">fname a</a></dd></div></dl></aside>',
+      html: '<aside class="attrbox">'
+          +   '<dl>'
+          +     '<div class="attr-item">'
+          +       '<dt class="reftype__attrtype">'
+          +         'attrtype'
+          +       '</dt>'
+          +       '<dd>'
+          +         '<a class="attr wiki doctype__note" href="/fname-a" data-href="/fname-a">'
+          +           'fname a'
+          +         '</a>'
+          +       '</dd>'
+          +     '</div>'
+          +   '</dl>'
+          + '</aside>',
     },
     {
       descr: 'resolveDocType; none',
       reason: 'no doctype class at all without a resolver',
       opts: {},
       mkdn: ':attrtype::[[fname-a]]\n',
-      html: '<aside class="attrbox"><dl><div class="attr-item"><dt class="reftype__attrtype">attrtype</dt><dd><a class="attr wiki" href="/fname-a" data-href="/fname-a">fname a</a></dd></div></dl></aside>',
+      html: '<aside class="attrbox">'
+          +   '<dl>'
+          +     '<div class="attr-item">'
+          +       '<dt class="reftype__attrtype">'
+          +         'attrtype'
+          +       '</dt>'
+          +       '<dd>'
+          +         '<a class="attr wiki" href="/fname-a" data-href="/fname-a">'
+          +           'fname a'
+          +         '</a>'
+          +       '</dd>'
+          +     '</div>'
+          +   '</dl>'
+          + '</aside>',
     },
     {
       descr: 'resolveEmbedContent',
       reason: 'custom embed body (mdast node)',
-      opts: { resolveEmbedContent: (_e: unknown, f: string): any => ({ type: 'text', value: 'Embed content for ' + f }) } as Partial<wikirefsExtension.WikiRefsOptions>,
+      opts: {
+        resolveEmbedContent: (_e: unknown, f: string): any =>
+          ({ type: 'text', value: 'Embed content for ' + f }),
+      } as Partial<wikirefsExtension.WikiRefsOptions>,
       mkdn: '![[fname-a]]\n',
-      html: '<article class="embed-wrapper"><div class="embed-title"><a class="wiki embed" href="/fname-a" data-href="/fname-a">fname a</a></div><div class="embed-link"><a class="embed-link-icon" href="/fname-a" data-href="/fname-a"><i class="link-icon"></i></a></div><div class="embed-content">Embed content for fname-a</div></article>',
+      html: '<article class="embed-wrapper">'
+          +   '<div class="embed-title">'
+          +     '<a class="wiki embed" href="/fname-a" data-href="/fname-a">'
+          +       'fname a'
+          +     '</a>'
+          +   '</div>'
+          +   '<div class="embed-link">'
+          +     '<a class="embed-link-icon" href="/fname-a" data-href="/fname-a">'
+          +       '<i class="link-icon">'
+          +       '</i>'
+          +     '</a>'
+          +   '</div>'
+          +   '<div class="embed-content">'
+          +     'Embed content for fname-a'
+          +   '</div>'
+          + '</article>',
     },
   ]);
 

@@ -5,7 +5,13 @@ import { gfm, gfmHtml } from 'micromark-extension-gfm';
 import type { TestFileData, WikiRefTestCase } from '@wikibonsai/wikirefs-spec';
 import * as twine from '@wikibonsai/twine-utils';
 import * as wikirefs from '@wikibonsai/wikirefs';
-import { fileDataMap, wikiLinkCases, wikiEmbedCases, wikiDocTypeCases, makeMockOptsForRenderOnly } from '@wikibonsai/wikirefs-spec';
+import {
+  fileDataMap,
+  wikiLinkCases,
+  wikiEmbedCases,
+  wikiDocTypeCases,
+  makeMockOptsForRenderOnly,
+} from '@wikibonsai/wikirefs-spec';
 
 import type { WikiRefsOptions } from '../../src/util/types';
 import { syntaxWikiRefs, htmlWikiRefs } from '../../src';
@@ -35,7 +41,11 @@ function run(contextMsg: string, tests: WikiRefTestCase[]): void {
             extensions: [gfm(), syntaxWikiRefs()],
             htmlExtensions: [gfmHtml(), htmlWikiRefs({
               ...mockOpts,
-              resolveEmbedContent: (_env: unknown, filename: string, hText?: string | undefined): string | undefined => {
+              resolveEmbedContent: (
+                _env: unknown,
+                filename: string,
+                hText?: string | undefined,
+              ): string | undefined => {
                 // markdown-only
                 if (wikirefs.isMedia(filename)) { return; }
                 // cycle detection
@@ -59,8 +69,8 @@ function run(contextMsg: string, tests: WikiRefTestCase[]): void {
                   renderedContent = '';
                 } else {
                   const toRender = (hText !== undefined && hText.length > 0)
-                    ? twine.getHeaderSection(content, hText)
-                    : content;
+                                 ? twine.getHeaderSection(hText, content)
+                                 : content;
                   renderedContent = toRender !== undefined ? micromarkWrapper(toRender) : undefined;
                 }
                 // reset stack before leaving
@@ -93,23 +103,71 @@ describe('micromark-wikirefs', () => {
       if (testcase.descr.includes('gfm')
       && testcase.descr.includes('footnote')) {
         if (testcase.descr.includes('; typed;')) {
-          testcase.html = '<p>Here is<sup><a href="#user-content-fn-1" id="user-content-fnref-1" data-footnote-ref="" aria-describedby="footnote-label">1</a></sup> <a class="wiki link type reftype__linktype1" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>.</p>\n'
+          testcase.html = '<p>'
+                        +   'Here is'
+                        +   '<sup>'
+                        +     '<a href="#user-content-fn-1" id="user-content-fnref-1" data-footnote-ref="" aria-describedby="footnote-label">'
+                        +       '1'
+                        +     '</a>'
+                        +   '</sup>'
+                        +   ' '
+                        +   '<a class="wiki link type reftype__linktype1" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">'
+                        +     'title a'
+                        +   '</a>'
+                        +   '.'
+                        + '</p>\n'
                         + '<section data-footnotes="" class="footnotes"><h2 id="footnote-label" class="sr-only">Footnotes</h2>\n'
-                        + '<ol>\n'
-                        + '<li id="user-content-fn-1">\n'
-                        + '<p>A footnote with <a class="wiki link type reftype__linktype2" href="/tests/fixtures/fname-b" data-href="/tests/fixtures/fname-b">title b</a>. <a href="#user-content-fnref-1" data-footnote-backref="" class="data-footnote-backref" aria-label="Back to content">\u21a9</a></p>\n'
-                        + '</li>\n'
-                        + '</ol>\n'
+                        +   '<ol>\n'
+                        +     '<li id="user-content-fn-1">\n'
+                        +       '<p>'
+                        +         'A footnote with '
+                        +         '<a class="wiki link type reftype__linktype2" href="/tests/fixtures/fname-b" data-href="/tests/fixtures/fname-b">'
+                        +           'title b'
+                        +         '</a>'
+                        +         '. '
+                        +         '<a href="#user-content-fnref-1"'
+                        +           ' data-footnote-backref=""'
+                        +           ' class="data-footnote-backref"'
+                        +           ' aria-label="Back to content">'
+                        +             '↩'
+                        +         '</a>'
+                        +       '</p>\n'
+                        +     '</li>\n'
+                        +   '</ol>\n'
                         + '</section>\n';
         }
         if (testcase.descr.includes('; untyped;')) {
-          testcase.html = '<p>Here is<sup><a href="#user-content-fn-1" id="user-content-fnref-1" data-footnote-ref="" aria-describedby="footnote-label">1</a></sup> <a class="wiki link" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>.</p>\n'
+          testcase.html = '<p>'
+                        +   'Here is'
+                        +   '<sup>'
+                        +     '<a href="#user-content-fn-1" id="user-content-fnref-1" data-footnote-ref="" aria-describedby="footnote-label">'
+                        +       '1'
+                        +     '</a>'
+                        +   '</sup>'
+                        +   ' '
+                        +   '<a class="wiki link" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">'
+                        +     'title a'
+                        +   '</a>'
+                        +   '.'
+                        + '</p>\n'
                         + '<section data-footnotes="" class="footnotes"><h2 id="footnote-label" class="sr-only">Footnotes</h2>\n'
-                        + '<ol>\n'
-                        + '<li id="user-content-fn-1">\n'
-                        + '<p>A footnote with <a class="wiki link" href="/tests/fixtures/fname-b" data-href="/tests/fixtures/fname-b">title b</a>. <a href="#user-content-fnref-1" data-footnote-backref="" class="data-footnote-backref" aria-label="Back to content">\u21a9</a></p>\n'
-                        + '</li>\n'
-                        + '</ol>\n'
+                        +   '<ol>\n'
+                        +     '<li id="user-content-fn-1">\n'
+                        +       '<p>'
+                        +         'A footnote with '
+                        +         '<a class="wiki link" href="/tests/fixtures/fname-b" data-href="/tests/fixtures/fname-b">'
+                        +           'title b'
+                        +         '</a>'
+                        +         '. '
+                        +         '<a href="#user-content-fnref-1"'
+                        +           ' data-footnote-backref=""'
+                        +           ' class="data-footnote-backref"'
+                        +           ' aria-label="Back to content">'
+                        +             '↩'
+                        +         '</a>'
+                        +       '</p>\n'
+                        +     '</li>\n'
+                        +   '</ol>\n'
                         + '</section>\n';
         }
       }
@@ -125,38 +183,333 @@ describe('micromark-wikirefs', () => {
       // mid-text embed: the streaming compiler cannot hoist it out of the host paragraph,
       // so it renders inline within that <p> (the remark tree path hoists to a block sibling).
       if (testcase.descr === 'wikiembed; mkdn; with inline text') {
-        testcase.html = '<p>Some text and an <article class="embed-wrapper"><div class="embed-title"><a class="wiki embed" href="/tests/fixtures/embed-doc" data-href="/tests/fixtures/embed-doc">embedded document</a></div><div class="embed-link"><a class="embed-link-icon" href="/tests/fixtures/embed-doc" data-href="/tests/fixtures/embed-doc"><i class="link-icon"></i></a></div><div class="embed-content"><p>Here is some content.</p></div></article>.</p>';
+        testcase.html = '<p>'
+                      +   'Some text and an '
+                      +   '<article class="embed-wrapper">'
+                      +     '<div class="embed-title">'
+                      +       '<a class="wiki embed" href="/tests/fixtures/embed-doc" data-href="/tests/fixtures/embed-doc">'
+                      +         'embedded document'
+                      +       '</a>'
+                      +     '</div>'
+                      +     '<div class="embed-link">'
+                      +       '<a class="embed-link-icon" href="/tests/fixtures/embed-doc" data-href="/tests/fixtures/embed-doc">'
+                      +         '<i class="link-icon">'
+                      +         '</i>'
+                      +       '</a>'
+                      +     '</div>'
+                      +     '<div class="embed-content">'
+                      +       '<p>'
+                      +         'Here is some content.'
+                      +       '</p>'
+                      +     '</div>'
+                      +   '</article>'
+                      +   '.'
+                      + '</p>';
       }
-      // gfm footnote: spec had placeholder; expect micromark’s actual footnote html (new <article> shape)
+      // gfm footnote: the spec carries a placeholder; expect micromark's own footnote html
       if (testcase.descr === 'wikiembed; mkdn; w/ other mkdn constructs; gfm; footnote') {
-        testcase.html = '<article class="embed-wrapper"><div class="embed-title"><a class="wiki embed" href="/tests/fixtures/embed-doc-mkdn-footnote" data-href="/tests/fixtures/embed-doc-mkdn-footnote">embed doc mkdn footnote</a></div><div class="embed-link"><a class="embed-link-icon" href="/tests/fixtures/embed-doc-mkdn-footnote" data-href="/tests/fixtures/embed-doc-mkdn-footnote"><i class="link-icon"></i></a></div><div class="embed-content"><p>Body<sup><a href="#user-content-fn-1" id="user-content-fnref-1" data-footnote-ref="" aria-describedby="footnote-label">1</a></sup>.</p><section data-footnotes="" class="footnotes"><h2 id="footnote-label" class="sr-only">Footnotes</h2><ol><li id="user-content-fn-1"><p>note text <a href="#user-content-fnref-1" data-footnote-backref="" class="data-footnote-backref" aria-label="Back to content">↩</a></p></li></ol></section></div></article>';
+        testcase.html = '<article class="embed-wrapper">'
+                      +   '<div class="embed-title">'
+                      +     '<a class="wiki embed"'
+                      +       ' href="/tests/fixtures/embed-doc-mkdn-footnote"'
+                      +       ' data-href="/tests/fixtures/embed-doc-mkdn-footnote">'
+                      +         'embed doc mkdn footnote'
+                      +     '</a>'
+                      +   '</div>'
+                      +   '<div class="embed-link">'
+                      +     '<a class="embed-link-icon"'
+                      +       ' href="/tests/fixtures/embed-doc-mkdn-footnote"'
+                      +       ' data-href="/tests/fixtures/embed-doc-mkdn-footnote">'
+                      +         '<i class="link-icon">'
+                      +         '</i>'
+                      +     '</a>'
+                      +   '</div>'
+                      +   '<div class="embed-content">'
+                      +     '<p>'
+                      +       'Body'
+                      +       '<sup>'
+                      +         '<a href="#user-content-fn-1" id="user-content-fnref-1" data-footnote-ref="" aria-describedby="footnote-label">'
+                      +           '1'
+                      +         '</a>'
+                      +       '</sup>'
+                      +       '.'
+                      +     '</p>'
+                      +     '<section data-footnotes="" class="footnotes">'
+                      +       '<h2 id="footnote-label" class="sr-only">'
+                      +         'Footnotes'
+                      +       '</h2>'
+                      +       '<ol>'
+                      +         '<li id="user-content-fn-1">'
+                      +           '<p>'
+                      +             'note text '
+                      +             '<a href="#user-content-fnref-1"'
+                      +               ' data-footnote-backref=""'
+                      +               ' class="data-footnote-backref"'
+                      +               ' aria-label="Back to content">'
+                      +                 '↩'
+                      +             '</a>'
+                      +           '</p>'
+                      +         '</li>'
+                      +       '</ol>'
+                      +     '</section>'
+                      +   '</div>'
+                      + '</article>';
       }
       if (testcase.descr === 'wikiembed; w/ other mkdn constructs; header; setext h1 (=)') {
         // getHeaderSection currently includes content up to next atx/setext; expect that behavior
-        testcase.html = '<article class="embed-wrapper"><div class="embed-title"><a class="wiki embed" href="/tests/fixtures/embed-doc-setext#setext-h1" data-href="/tests/fixtures/embed-doc-setext#setext-h1">embed doc setext headers</a></div><div class="embed-link"><a class="embed-link-icon" href="/tests/fixtures/embed-doc-setext#setext-h1" data-href="/tests/fixtures/embed-doc-setext#setext-h1"><i class="link-icon"></i></a></div><div class="embed-content"><p>body for setext h1.</p><h2>Setext H2</h2><p>body for setext h2.</p></div></article>';
+        testcase.html = '<article class="embed-wrapper">'
+                      +   '<div class="embed-title">'
+                      +     '<a class="wiki embed"'
+                      +       ' href="/tests/fixtures/embed-doc-setext#setext-h1"'
+                      +       ' data-href="/tests/fixtures/embed-doc-setext#setext-h1">'
+                      +         'embed doc setext headers'
+                      +     '</a>'
+                      +   '</div>'
+                      +   '<div class="embed-link">'
+                      +     '<a class="embed-link-icon"'
+                      +       ' href="/tests/fixtures/embed-doc-setext#setext-h1"'
+                      +       ' data-href="/tests/fixtures/embed-doc-setext#setext-h1">'
+                      +         '<i class="link-icon">'
+                      +         '</i>'
+                      +     '</a>'
+                      +   '</div>'
+                      +   '<div class="embed-content">'
+                      +     '<p>'
+                      +       'body for setext h1.'
+                      +     '</p>'
+                      +     '<h2>'
+                      +       'Setext H2'
+                      +     '</h2>'
+                      +     '<p>'
+                      +       'body for setext h2.'
+                      +     '</p>'
+                      +   '</div>'
+                      + '</article>';
       }
       if (testcase.descr === 'wikiembed; mkdn; w/ other mkdn constructs; header; gfm; section w/ footnote') {
-        testcase.html = '<article class="embed-wrapper"><div class="embed-title"><a class="wiki embed" href="/tests/fixtures/doc-w-mkdn-constructs#footnote" data-href="/tests/fixtures/doc-w-mkdn-constructs#footnote">document with markdown constructs</a></div><div class="embed-link"><a class="embed-link-icon" href="/tests/fixtures/doc-w-mkdn-constructs#footnote" data-href="/tests/fixtures/doc-w-mkdn-constructs#footnote"><i class="link-icon"></i></a></div><div class="embed-content"><p>Body<sup><a href="#user-content-fn-1" id="user-content-fnref-1" data-footnote-ref="" aria-describedby="footnote-label">1</a></sup>.</p><section data-footnotes="" class="footnotes"><h2 id="footnote-label" class="sr-only">Footnotes</h2><ol><li id="user-content-fn-1"><p>note text <a href="#user-content-fnref-1" data-footnote-backref="" class="data-footnote-backref" aria-label="Back to content">↩</a></p></li></ol></section></div></article>';
+        testcase.html = '<article class="embed-wrapper">'
+                      +   '<div class="embed-title">'
+                      +     '<a class="wiki embed"'
+                      +       ' href="/tests/fixtures/doc-w-mkdn-constructs#footnote"'
+                      +       ' data-href="/tests/fixtures/doc-w-mkdn-constructs#footnote">'
+                      +         'document with markdown constructs'
+                      +     '</a>'
+                      +   '</div>'
+                      +   '<div class="embed-link">'
+                      +     '<a class="embed-link-icon"'
+                      +       ' href="/tests/fixtures/doc-w-mkdn-constructs#footnote"'
+                      +       ' data-href="/tests/fixtures/doc-w-mkdn-constructs#footnote">'
+                      +         '<i class="link-icon">'
+                      +         '</i>'
+                      +     '</a>'
+                      +   '</div>'
+                      +   '<div class="embed-content">'
+                      +     '<p>'
+                      +       'Body'
+                      +       '<sup>'
+                      +         '<a href="#user-content-fn-1" id="user-content-fnref-1" data-footnote-ref="" aria-describedby="footnote-label">'
+                      +           '1'
+                      +         '</a>'
+                      +       '</sup>'
+                      +       '.'
+                      +     '</p>'
+                      +     '<section data-footnotes="" class="footnotes">'
+                      +       '<h2 id="footnote-label" class="sr-only">'
+                      +         'Footnotes'
+                      +       '</h2>'
+                      +       '<ol>'
+                      +         '<li id="user-content-fn-1">'
+                      +           '<p>'
+                      +             'note text '
+                      +             '<a href="#user-content-fnref-1"'
+                      +               ' data-footnote-backref=""'
+                      +               ' class="data-footnote-backref"'
+                      +               ' aria-label="Back to content">'
+                      +                 '↩'
+                      +             '</a>'
+                      +           '</p>'
+                      +         '</li>'
+                      +       '</ol>'
+                      +     '</section>'
+                      +   '</div>'
+                      + '</article>';
       }
       // nested/mid-text: the inner embed cannot be hoisted out of its host <p> by the
       // streaming compiler — it renders inline within the transcluded content paragraph.
       if (testcase.descr === 'wikiembed; mkdn; nested two levels deep') {
-        testcase.html = '<article class="embed-wrapper"><div class="embed-title"><a class="wiki embed" href="/tests/fixtures/embed-doc-mkdn-nested" data-href="/tests/fixtures/embed-doc-mkdn-nested">embed doc mkdn nested</a></div><div class="embed-link"><a class="embed-link-icon" href="/tests/fixtures/embed-doc-mkdn-nested" data-href="/tests/fixtures/embed-doc-mkdn-nested"><i class="link-icon"></i></a></div><div class="embed-content"><p>Content with <article class="embed-wrapper"><div class="embed-title"><a class="wiki embed" href="/tests/fixtures/embed-doc" data-href="/tests/fixtures/embed-doc">embedded document</a></div><div class="embed-link"><a class="embed-link-icon" href="/tests/fixtures/embed-doc" data-href="/tests/fixtures/embed-doc"><i class="link-icon"></i></a></div><div class="embed-content"><p>Here is some content.</p></div></article> here.</p></div></article>';
+        testcase.html = '<article class="embed-wrapper">'
+                      +   '<div class="embed-title">'
+                      +     '<a class="wiki embed" href="/tests/fixtures/embed-doc-mkdn-nested" data-href="/tests/fixtures/embed-doc-mkdn-nested">'
+                      +       'embed doc mkdn nested'
+                      +     '</a>'
+                      +   '</div>'
+                      +   '<div class="embed-link">'
+                      +     '<a class="embed-link-icon"'
+                      +       ' href="/tests/fixtures/embed-doc-mkdn-nested"'
+                      +       ' data-href="/tests/fixtures/embed-doc-mkdn-nested">'
+                      +         '<i class="link-icon">'
+                      +         '</i>'
+                      +     '</a>'
+                      +   '</div>'
+                      +   '<div class="embed-content">'
+                      +     '<p>'
+                      +       'Content with '
+                      +       '<article class="embed-wrapper">'
+                      +         '<div class="embed-title">'
+                      +           '<a class="wiki embed" href="/tests/fixtures/embed-doc" data-href="/tests/fixtures/embed-doc">'
+                      +             'embedded document'
+                      +           '</a>'
+                      +         '</div>'
+                      +         '<div class="embed-link">'
+                      +           '<a class="embed-link-icon" href="/tests/fixtures/embed-doc" data-href="/tests/fixtures/embed-doc">'
+                      +             '<i class="link-icon">'
+                      +             '</i>'
+                      +           '</a>'
+                      +         '</div>'
+                      +         '<div class="embed-content">'
+                      +           '<p>'
+                      +             'Here is some content.'
+                      +           '</p>'
+                      +         '</div>'
+                      +       '</article>'
+                      +       ' here.'
+                      +     '</p>'
+                      +   '</div>'
+                      + '</article>';
       }
       if (testcase.descr === 'wikiembed; mkdn; nested') {
-        testcase.html = '<article class="embed-wrapper"><div class="embed-title"><a class="wiki embed" href="/tests/fixtures/nested-embed-doc" data-href="/tests/fixtures/nested-embed-doc">nested embedded document</a></div><div class="embed-link"><a class="embed-link-icon" href="/tests/fixtures/nested-embed-doc" data-href="/tests/fixtures/nested-embed-doc"><i class="link-icon"></i></a></div><div class="embed-content"><p>Here is some content with another <article class="embed-wrapper"><div class="embed-title"><a class="wiki embed" href="/tests/fixtures/embed-doc" data-href="/tests/fixtures/embed-doc">embedded document</a></div><div class="embed-link"><a class="embed-link-icon" href="/tests/fixtures/embed-doc" data-href="/tests/fixtures/embed-doc"><i class="link-icon"></i></a></div><div class="embed-content"><p>Here is some content.</p></div></article>.</p></div></article>';
+        testcase.html = '<article class="embed-wrapper">'
+                      +   '<div class="embed-title">'
+                      +     '<a class="wiki embed" href="/tests/fixtures/nested-embed-doc" data-href="/tests/fixtures/nested-embed-doc">'
+                      +       'nested embedded document'
+                      +     '</a>'
+                      +   '</div>'
+                      +   '<div class="embed-link">'
+                      +     '<a class="embed-link-icon" href="/tests/fixtures/nested-embed-doc" data-href="/tests/fixtures/nested-embed-doc">'
+                      +       '<i class="link-icon">'
+                      +       '</i>'
+                      +     '</a>'
+                      +   '</div>'
+                      +   '<div class="embed-content">'
+                      +     '<p>'
+                      +       'Here is some content with another '
+                      +       '<article class="embed-wrapper">'
+                      +         '<div class="embed-title">'
+                      +           '<a class="wiki embed" href="/tests/fixtures/embed-doc" data-href="/tests/fixtures/embed-doc">'
+                      +             'embedded document'
+                      +           '</a>'
+                      +         '</div>'
+                      +         '<div class="embed-link">'
+                      +           '<a class="embed-link-icon" href="/tests/fixtures/embed-doc" data-href="/tests/fixtures/embed-doc">'
+                      +             '<i class="link-icon">'
+                      +             '</i>'
+                      +           '</a>'
+                      +         '</div>'
+                      +         '<div class="embed-content">'
+                      +           '<p>'
+                      +             'Here is some content.'
+                      +           '</p>'
+                      +         '</div>'
+                      +       '</article>'
+                      +       '.'
+                      +     '</p>'
+                      +   '</div>'
+                      + '</article>';
       }
       if (testcase.descr === 'wikiembed; mkdn; nested; header') {
-        testcase.html = '<article class="embed-wrapper"><div class="embed-title"><a class="wiki embed" href="/tests/fixtures/doc-w-mkdn-constructs#nested-embed" data-href="/tests/fixtures/doc-w-mkdn-constructs#nested-embed">document with markdown constructs</a></div><div class="embed-link"><a class="embed-link-icon" href="/tests/fixtures/doc-w-mkdn-constructs#nested-embed" data-href="/tests/fixtures/doc-w-mkdn-constructs#nested-embed"><i class="link-icon"></i></a></div><div class="embed-content"><p>Content with <article class="embed-wrapper"><div class="embed-title"><a class="wiki embed" href="/tests/fixtures/embed-doc" data-href="/tests/fixtures/embed-doc">embedded document</a></div><div class="embed-link"><a class="embed-link-icon" href="/tests/fixtures/embed-doc" data-href="/tests/fixtures/embed-doc"><i class="link-icon"></i></a></div><div class="embed-content"><p>Here is some content.</p></div></article> here.</p></div></article>';
+        testcase.html = '<article class="embed-wrapper">'
+                      +   '<div class="embed-title">'
+                      +     '<a class="wiki embed"'
+                      +       ' href="/tests/fixtures/doc-w-mkdn-constructs#nested-embed"'
+                      +       ' data-href="/tests/fixtures/doc-w-mkdn-constructs#nested-embed">'
+                      +         'document with markdown constructs'
+                      +     '</a>'
+                      +   '</div>'
+                      +   '<div class="embed-link">'
+                      +     '<a class="embed-link-icon"'
+                      +       ' href="/tests/fixtures/doc-w-mkdn-constructs#nested-embed"'
+                      +       ' data-href="/tests/fixtures/doc-w-mkdn-constructs#nested-embed">'
+                      +         '<i class="link-icon">'
+                      +         '</i>'
+                      +     '</a>'
+                      +   '</div>'
+                      +   '<div class="embed-content">'
+                      +     '<p>'
+                      +       'Content with '
+                      +       '<article class="embed-wrapper">'
+                      +         '<div class="embed-title">'
+                      +           '<a class="wiki embed" href="/tests/fixtures/embed-doc" data-href="/tests/fixtures/embed-doc">'
+                      +             'embedded document'
+                      +           '</a>'
+                      +         '</div>'
+                      +         '<div class="embed-link">'
+                      +           '<a class="embed-link-icon" href="/tests/fixtures/embed-doc" data-href="/tests/fixtures/embed-doc">'
+                      +             '<i class="link-icon">'
+                      +             '</i>'
+                      +           '</a>'
+                      +         '</div>'
+                      +         '<div class="embed-content">'
+                      +           '<p>'
+                      +             'Here is some content.'
+                      +           '</p>'
+                      +         '</div>'
+                      +       '</article>'
+                      +       ' here.'
+                      +     '</p>'
+                      +   '</div>'
+                      + '</article>';
       }
       if (testcase.descr === 'wikiembed; mkdn; cycle; self; header') {
-        testcase.html = '<article class="embed-wrapper"><div class="embed-title"><a class="wiki embed" href="/tests/fixtures/cycle-self-header-embed-doc#header-text" data-href="/tests/fixtures/cycle-self-header-embed-doc#header-text">cycle self header embed document</a></div><div class="embed-link"><a class="embed-link-icon" href="/tests/fixtures/cycle-self-header-embed-doc#header-text" data-href="/tests/fixtures/cycle-self-header-embed-doc#header-text"><i class="link-icon"></i></a></div><div class="embed-content"><p>Content with <article class="embed-wrapper"><div class="embed-title"><a class="wiki embed" href="/tests/fixtures/cycle-self-header-embed-doc#header-text" data-href="/tests/fixtures/cycle-self-header-embed-doc#header-text">cycle self header embed document</a></div><div class="embed-link"><a class="embed-link-icon" href="/tests/fixtures/cycle-self-header-embed-doc#header-text" data-href="/tests/fixtures/cycle-self-header-embed-doc#header-text"><i class="link-icon"></i></a></div><div class="embed-content">cycle detected</div></article>.</p></div></article>';
+        testcase.html = '<article class="embed-wrapper">'
+                      +   '<div class="embed-title">'
+                      +     '<a class="wiki embed"'
+                      +       ' href="/tests/fixtures/cycle-self-header-embed-doc#header-text"'
+                      +       ' data-href="/tests/fixtures/cycle-self-header-embed-doc#header-text">'
+                      +         'cycle self header embed document'
+                      +     '</a>'
+                      +   '</div>'
+                      +   '<div class="embed-link">'
+                      +     '<a class="embed-link-icon"'
+                      +       ' href="/tests/fixtures/cycle-self-header-embed-doc#header-text"'
+                      +       ' data-href="/tests/fixtures/cycle-self-header-embed-doc#header-text">'
+                      +         '<i class="link-icon">'
+                      +         '</i>'
+                      +     '</a>'
+                      +   '</div>'
+                      +   '<div class="embed-content">'
+                      +     '<p>'
+                      +       'Content with '
+                      +       '<article class="embed-wrapper">'
+                      +         '<div class="embed-title">'
+                      +           '<a class="wiki embed"'
+                      +             ' href="/tests/fixtures/cycle-self-header-embed-doc#header-text"'
+                      +             ' data-href="/tests/fixtures/cycle-self-header-embed-doc#header-text">'
+                      +               'cycle self header embed document'
+                      +           '</a>'
+                      +         '</div>'
+                      +         '<div class="embed-link">'
+                      +           '<a class="embed-link-icon"'
+                      +             ' href="/tests/fixtures/cycle-self-header-embed-doc#header-text"'
+                      +             ' data-href="/tests/fixtures/cycle-self-header-embed-doc#header-text">'
+                      +               '<i class="link-icon">'
+                      +               '</i>'
+                      +           '</a>'
+                      +         '</div>'
+                      +         '<div class="embed-content">'
+                      +           'cycle detected'
+                      +         '</div>'
+                      +       '</article>'
+                      +       '.'
+                      +     '</p>'
+                      +   '</div>'
+                      + '</article>';
       }
     });
   });
 
   beforeEach(() => {
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars -- stripped so main suites run doctype-resolver-free
+    // the main suites run without a doctype resolver
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { resolveDocType, ...mockBase } = makeMockOptsForRenderOnly();
     mockOpts = mockBase;
   });

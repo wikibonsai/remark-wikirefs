@@ -24,7 +24,7 @@ import { remarkWikiRefs } from '../dist/index.js';
 export interface ConfigCase {
   descr: string;
   reason?: string;                    // assert message — surfaced on mismatch
-  opts: Partial<wikirefsExtension.WikiRefsOptions>;     // layered over the base embed resolver via defu
+  opts: Partial<wikirefsExtension.WikiRefsOptions>;     // layered over the base resolver via defu
   mkdn: string;                       // markdown input
   html: string;                       // expected html (compared newline-insensitively)
 }
@@ -50,8 +50,8 @@ export function render(opts: Partial<wikirefsExtension.WikiRefsOptions>): (mkdn:
         const fakeFile: TestFileData | undefined = fileDataMap.find((f: TestFileData) => f.filename === filename);
         const content: string | undefined = fakeFile ? fakeFile.content : undefined;
         const toUse: string | undefined = (hText != null && hText !== '')
-          ? (content !== undefined ? twine.getHeaderSection(content, hText) : undefined)
-          : content;
+                                        ? (content !== undefined ? twine.getHeaderSection(hText, content) : undefined)
+                                        : content;
         cycleStack.push(filename);
         let mdastContent: any;
         if (toUse === undefined) { mdastContent = undefined; }

@@ -21,8 +21,8 @@ export function validNode(linktype: string = ''): WikiLinkNode {
       hName: 'a',
       hProperties: {
         className: (linktype === '')
-          ? ['wiki', 'link']
-          : ['wiki', 'link', 'type', 'reftype__' + linktype.trim().toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '')],
+                 ? ['wiki', 'link']
+                 : ['wiki', 'link', 'type', 'reftype__' + linktype.trim().toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '')],
         dataHref: '/tests/fixtures/fname-a',
         href: '/tests/fixtures/fname-a',
       },
@@ -76,8 +76,8 @@ export function labelNode(linktype: string = ''): WikiLinkNode {
       hName: 'a',
       hProperties: {
         className: (linktype === '')
-          ? ['wiki', 'link']
-          : ['wiki', 'link', 'type', 'reftype__' + linktype.trim().toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '')],
+                 ? ['wiki', 'link']
+                 : ['wiki', 'link', 'type', 'reftype__' + linktype.trim().toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '')],
         dataHref: '/tests/fixtures/fname-a',
         href: '/tests/fixtures/fname-a',
       },
@@ -107,8 +107,8 @@ export function headerNode(linktype: string = '', headerVal: string = 'header'):
       hName: 'a',
       hProperties: {
         className: (linktype === '')
-          ? ['wiki', 'link']
-          : ['wiki', 'link', 'type', 'reftype__' + linktype.trim().toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '')],
+                 ? ['wiki', 'link']
+                 : ['wiki', 'link', 'type', 'reftype__' + linktype.trim().toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '')],
         dataHref: href,
         href,
       },

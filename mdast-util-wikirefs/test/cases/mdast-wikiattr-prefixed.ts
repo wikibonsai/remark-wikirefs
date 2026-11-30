@@ -69,13 +69,19 @@ export const mdastWikiAttrPrefixedCases: TestCaseMdast[] = [
   // list; mkdn-separated
   {
     descr: 'wikiattr; prefixed; list; mkdn-separated; no opts',
-    mkdn: ':attrtype::\n- [[fname-a]]\n- [[fname-b]]\n- [[fname-c]]\n',
+    mkdn: ':attrtype::\n'
+        + '- [[fname-a]]\n'
+        + '- [[fname-b]]\n'
+        + '- [[fname-c]]\n',
     node: attrboxDataNode['list'],
     opts: {},
   },
   {
     descr: 'wikiattr; prefixed; list; mkdn-separated; w/out pad',
-    mkdn: ':attrtype::\n- [[fname-a]]\n- [[fname-b]]\n- [[fname-c]]\n',
+    mkdn: ':attrtype::\n'
+        + '- [[fname-a]]\n'
+        + '- [[fname-b]]\n'
+        + '- [[fname-c]]\n',
     node: attrboxDataNode['list'],
     opts: {
       attrs: {
@@ -88,7 +94,10 @@ export const mdastWikiAttrPrefixedCases: TestCaseMdast[] = [
   },
   {
     descr: 'wikiattr; prefixed; list; mkdn-separated; w/ pad',
-    mkdn: ': attrtype :: \n- [[fname-a]]\n- [[fname-b]]\n- [[fname-c]]\n',
+    mkdn: ': attrtype :: \n'
+        + '- [[fname-a]]\n'
+        + '- [[fname-b]]\n'
+        + '- [[fname-c]]\n',
     node: attrboxDataNode['list'],
     opts: {
       attrs: {

@@ -47,13 +47,13 @@ function runMalformed(contextMsg: string, tests: MalformedTest[]): void {
         const plugin: Plugin = test.plugin;
         const mkdn: string = test.mkdn;
         // setup
-        /* eslint-disable indent */
+        /* eslint-disable @stylistic/indent */
         const processor: Processor = unified().use(remarkParse)
           .use(remarkGfm)
           .use(plugin, defu({}, mockOpts))
           .use(remarkRehype)
           .use(rehypeStringify);
-        /* eslint-enable indent */
+        /* eslint-enable @stylistic/indent */
         // go -- (a) processing does not throw
         let actlHtml: string = '';
         assert.doesNotThrow(() => { actlHtml = String(processor.processSync(mkdn)); });
@@ -126,14 +126,14 @@ describe('remark-wikirefs: malformed', () => {
     },
     // 7
     {
-      descr: 'target; html-significant chars; no crash; escaping not asserted',
+      descr: 'target; html-significant chars; no crash',
       plugin: remarkWikiLinks,
       // escaping deliberately NOT asserted -- only that the render path survives.
       mkdn: '[[<script>alert(1)</script>]]\n',
     },
     // 8
     {
-      descr: 'label; html-significant chars; no crash; escaping not asserted',
+      descr: 'label; html-significant chars; no crash',
       plugin: remarkWikiLinks,
       mkdn: '[[fname|"quoted"<label>]]\n',
     },
@@ -141,7 +141,10 @@ describe('remark-wikirefs: malformed', () => {
     {
       descr: 'mixed; interrupted syntax mid-document; no crash',
       plugin: remarkWikiLinks,
-      mkdn: 'valid [[fname-a]] here\nleft open [[\n:bad::\ntrailing prose\n',
+      mkdn: 'valid [[fname-a]] here\n'
+          + 'left open [[\n'
+          + ':bad::\n'
+          + 'trailing prose\n',
       // valid link resolves; the malformed remainder passes through untouched.
       passthrough: ['title a', 'left open [[', ':bad::', 'trailing prose'],
     },

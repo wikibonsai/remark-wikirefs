@@ -17,11 +17,11 @@ import type {
   WikiEmbedNode,
 } from '../src/util/types.js';
 import type { TestCaseMdast, TestCaseMdastBuilder } from './types.js';
-import { visitNodeType } from './util/visit.js';
 import {
   initWikiAttrBox,
   fromMarkdownWikiRefs,
   toMarkdownWikiRefs,
+  visitNodeType,
 } from '../dist/index.js';
 import { mdastCases, mdastBuilderCases } from './cases/index.js';
 
@@ -47,7 +47,11 @@ function runFromMarkdown(contextMsg: string, tests: TestCaseMdast[]): void {
           // merge suite options with case options
           const opts: Partial<wikirefsExtension.WikiRefsOptions> = defu(test.opts, {
             ...mockOpts,
-            resolveEmbedContent: (_env: unknown, filename: string, hText?: string | undefined): (string | undefined) => {
+            resolveEmbedContent: (
+              _env: unknown,
+              filename: string,
+              hText?: string | undefined,
+            ): (string | undefined) => {
               const fname: string = filename ?? '';
               // cycle detection
               if (!cycleStack) {
@@ -62,8 +66,8 @@ function runFromMarkdown(contextMsg: string, tests: TestCaseMdast[]): void {
               const fakeFile: TestFileData | undefined = fileDataMap.find((fileData: TestFileData) => fileData.filename === fname);
               const content: string | undefined = fakeFile ? fakeFile.content : undefined;
               const toUse: string | undefined = (hText != null && hText !== '')
-                ? (content !== undefined ? twine.getHeaderSection(content, hText) : undefined)
-                : content;
+                                              ? (content !== undefined ? twine.getHeaderSection(hText, content) : undefined)
+                                              : content;
               // markdown-only
               if (!wikirefs.isMedia(fname)) {
                 let mdastContent: string | undefined;

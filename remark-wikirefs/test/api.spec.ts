@@ -42,12 +42,16 @@ function runMkdnToHtml(contextMsg: string, tests: APITest[]): void {
         const expdHtml: string = test.html;
         let cycleStack: string[];
         // setup
-        /* eslint-disable indent */
+        /* eslint-disable @stylistic/indent */
         const processor: Processor = unified().use(remarkParse)
           .use(remarkGfm)
           .use(plugin, defu(test.opts, {
             ...mockOpts,
-            resolveEmbedContent: (_env: unknown, filename: string, hText?: string | undefined): (string | any | undefined) => {
+            resolveEmbedContent: (
+              _env: unknown,
+              filename: string,
+              hText?: string | undefined,
+            ): (string | any | undefined) => {
               // markdown-only
               if (wikirefs.isMedia(filename)) { return; }
               // cycle detection
@@ -64,8 +68,8 @@ function runMkdnToHtml(contextMsg: string, tests: APITest[]): void {
               const fakeFile: TestFileData | undefined = fileDataMap.find((fileData: TestFileData) => fileData.filename === filename);
               const content: string | undefined = fakeFile ? fakeFile.content : undefined;
               const toUse: string | undefined = (hText != null && hText !== '')
-                ? (content !== undefined ? twine.getHeaderSection(content, hText) : undefined)
-                : content;
+                                              ? (content !== undefined ? twine.getHeaderSection(hText, content) : undefined)
+                                              : content;
               let mdastContent: any;
               cycleStack.push(filename);
               if (toUse === undefined) {
@@ -82,7 +86,7 @@ function runMkdnToHtml(contextMsg: string, tests: APITest[]): void {
           }))
           .use(remarkRehype)
           .use(rehypeStringify);
-        /* eslint-enable indent */
+        /* eslint-enable @stylistic/indent */
         // go
         const actlHtml: string = String(processor.processSync(mkdn));
         // assert
@@ -109,12 +113,12 @@ describe('wiki construct plugin api', () => {
       opts: mockOpts,
       mkdn: ':attrtype::[[fname-a]]\n',
       html: '<aside class="attrbox">\n'
-          + '<dl>\n'
-          + '<div class="attr-item">\n'
-          + '<dt class="reftype__attrtype">attrtype</dt>\n'
-          + '<dd><a class="attr wiki" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a></dd>\n'
-          + '</div>\n'
-          + '</dl>\n'
+          +   '<dl>\n'
+          +     '<div class="attr-item">\n'
+          +       '<dt class="reftype__attrtype">attrtype</dt>\n'
+          +       '<dd><a class="attr wiki" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a></dd>\n'
+          +     '</div>\n'
+          +   '</dl>\n'
           + '</aside>\n',
     },
     {
@@ -198,7 +202,25 @@ describe('wiki construct plugin api', () => {
       plugin: remarkWikiEmbeds as unknown as Plugin,
       opts: mockOpts,
       mkdn: '![[fname-a]].',
-      html: '<article class="embed-wrapper"><div class="embed-title"><a class="wiki embed" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a></div><div class="embed-link"><a class="embed-link-icon" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a"><i class="link-icon"></i></a></div><div class="embed-content">Error: Content not found for \'fname-a\'</div></article><p>.</p>',
+      html: '<article class="embed-wrapper">'
+          +   '<div class="embed-title">'
+          +     '<a class="wiki embed" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">'
+          +       'title a'
+          +     '</a>'
+          +   '</div>'
+          +   '<div class="embed-link">'
+          +     '<a class="embed-link-icon" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">'
+          +       '<i class="link-icon">'
+          +       '</i>'
+          +     '</a>'
+          +   '</div>'
+          +   '<div class="embed-content">'
+          +     'Error: Content not found for \'fname-a\''
+          +   '</div>'
+          + '</article>'
+          + '<p>'
+          +   '.'
+          + '</p>',
     },
   ]);
   it.skip('wikiembed; mkdn -- todo: support raw \'!\' passthrough', () => { return; });

@@ -1,7 +1,6 @@
 import type {
   AttrBoxNode,
   AttrBoxDataNode,
-  WikiAttrNode,
   WikiLinkNode,
   WikiEmbedNode,
 } from '../src/util/types.js';

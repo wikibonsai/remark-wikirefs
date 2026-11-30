@@ -62,13 +62,37 @@ describe('configs', () => {
         descr: 'wikiembed; mkdn',
         opts: mockOpts,
         mkdn: '![[fname-a]].',
-        html: '<p><article class="embed-wrapper"><div class="embed-title"><a class="wiki embed doctype__doctype" href="/fname-a" data-href="/fname-a">fname a</a></div><div class="embed-link"><a class="embed-link-icon" href="/fname-a" data-href="/fname-a"><i class="link-icon"></i></a></div><div class="embed-content">fname-a embed content</div></article>.</p>',
+        html: '<p>'
+            +   '<article class="embed-wrapper">'
+            +     '<div class="embed-title">'
+            +       '<a class="wiki embed doctype__doctype" href="/fname-a" data-href="/fname-a">'
+            +         'fname a'
+            +       '</a>'
+            +     '</div>'
+            +     '<div class="embed-link">'
+            +       '<a class="embed-link-icon" href="/fname-a" data-href="/fname-a">'
+            +         '<i class="link-icon">'
+            +         '</i>'
+            +       '</a>'
+            +     '</div>'
+            +     '<div class="embed-content">'
+            +       'fname-a embed content'
+            +     '</div>'
+            +   '</article>'
+            +   '.'
+            + '</p>',
       },
       {
         descr: 'wikiembed; no doctype for media; audio',
         opts: mockOpts,
         mkdn: '![[audio.mp3]].',
-        html: '<p><figure class="embed-media" src="audio.mp3" alt="audio.mp3"><audio class="embed-audio" controls type="audio/mp3" src="/audio.mp3"></audio></figure>.</p>',
+        html: '<p>'
+            +   '<figure class="embed-media" src="audio.mp3" alt="audio.mp3">'
+            +     '<audio class="embed-audio" controls type="audio/mp3" src="/audio.mp3">'
+            +     '</audio>'
+            +   '</figure>'
+            +   '.'
+            + '</p>',
       },
       {
         descr: 'wikiembed; no doctype for media; img',
@@ -80,7 +104,13 @@ describe('configs', () => {
         descr: 'wikiembed; no doctype for media; video',
         opts: mockOpts,
         mkdn: '![[video.mp4]].',
-        html: '<p><figure class="embed-media" src="video.mp4" alt="video.mp4"><video class="embed-video" controls type="video/mp4" src="/video.mp4"></video></figure>.</p>',
+        html: '<p>'
+            +   '<figure class="embed-media" src="video.mp4" alt="video.mp4">'
+            +     '<video class="embed-video" controls type="video/mp4" src="/video.mp4">'
+            +     '</video>'
+            +   '</figure>'
+            +   '.'
+            + '</p>',
       },
     ] as WikiRefTestCase[]);
     it.skip('wikiembed config cases', () => { return; });

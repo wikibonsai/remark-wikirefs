@@ -22,9 +22,27 @@ describe('config; misc', () => {
     {
       descr: 'custom errorContent',
       reason: 'emitted when resolveEmbedContent returns undefined',
-      opts: { embeds: { errorContent: 'Custom Error Content' }, resolveEmbedContent: (): undefined => undefined } as unknown as Partial<wikirefsExtension.WikiRefsOptions>,
+      opts: {
+        embeds: { errorContent: 'Custom Error Content' },
+        resolveEmbedContent: (): undefined => undefined,
+      } as unknown as Partial<wikirefsExtension.WikiRefsOptions>,
       mkdn: '![[fname-a]]\n',
-      html: '<article class="embed-wrapper"><div class="embed-title"><a class="wiki embed" href="/fname-a" data-href="/fname-a">fname a</a></div><div class="embed-link"><a class="embed-link-icon" href="/fname-a" data-href="/fname-a"><i class="link-icon"></i></a></div><div class="embed-content">Custom Error Content\'fname-a\'</div></article>',
+      html: '<article class="embed-wrapper">'
+          +   '<div class="embed-title">'
+          +     '<a class="wiki embed" href="/fname-a" data-href="/fname-a">'
+          +       'fname a'
+          +     '</a>'
+          +   '</div>'
+          +   '<div class="embed-link">'
+          +     '<a class="embed-link-icon" href="/fname-a" data-href="/fname-a">'
+          +       '<i class="link-icon">'
+          +       '</i>'
+          +     '</a>'
+          +   '</div>'
+          +   '<div class="embed-content">'
+          +     'Custom Error Content\'fname-a\''
+          +   '</div>'
+          + '</article>',
     },
   ]);
 

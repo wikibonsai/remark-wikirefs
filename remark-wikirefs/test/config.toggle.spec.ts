@@ -9,9 +9,15 @@ import { run } from './config.js';
 // under any other toggle it falls through as inert paragraph text (except the attr line under
 // links-on, which is re-read as a typed link since the `:type::` prefix supplies the reftype).
 
-const attrsOnly  = { attrs: { enable: true },  links: { enable: false }, embeds: { enable: false } } as unknown as Partial<wikirefsExtension.WikiRefsOptions>;
-const linksOnly  = { attrs: { enable: false }, links: { enable: true },  embeds: { enable: false } } as unknown as Partial<wikirefsExtension.WikiRefsOptions>;
-const embedsOnly = { attrs: { enable: false }, links: { enable: false }, embeds: { enable: true }  } as unknown as Partial<wikirefsExtension.WikiRefsOptions>;
+const attrsOnly: Partial<wikirefsExtension.WikiRefsOptions> = {
+  attrs: { enable: true },  links: { enable: false }, embeds: { enable: false },
+} as unknown as Partial<wikirefsExtension.WikiRefsOptions>;
+const linksOnly: Partial<wikirefsExtension.WikiRefsOptions> = {
+  attrs: { enable: false }, links: { enable: true },  embeds: { enable: false },
+} as unknown as Partial<wikirefsExtension.WikiRefsOptions>;
+const embedsOnly: Partial<wikirefsExtension.WikiRefsOptions> = {
+  attrs: { enable: false }, links: { enable: false }, embeds: { enable: true },
+} as unknown as Partial<wikirefsExtension.WikiRefsOptions>;
 
 describe('config; construct toggling', () => {
 
@@ -23,7 +29,20 @@ describe('config; construct toggling', () => {
       reason: 'renders the attr line as an attrbox aside',
       opts: attrsOnly,
       mkdn: ':attrtype::[[fname-a]]\n',
-      html: '<aside class="attrbox"><dl><div class="attr-item"><dt class="reftype__attrtype">attrtype</dt><dd><a class="attr wiki" href="/fname-a" data-href="/fname-a">fname a</a></dd></div></dl></aside>',
+      html: '<aside class="attrbox">'
+          +   '<dl>'
+          +     '<div class="attr-item">'
+          +       '<dt class="reftype__attrtype">'
+          +         'attrtype'
+          +       '</dt>'
+          +       '<dd>'
+          +         '<a class="attr wiki" href="/fname-a" data-href="/fname-a">'
+          +           'fname a'
+          +         '</a>'
+          +       '</dd>'
+          +     '</div>'
+          +   '</dl>'
+          + '</aside>',
     },
     {
       descr: 'wikilink; typed',
@@ -110,7 +129,25 @@ describe('config; construct toggling', () => {
       reason: 'renders a block article; the trailing "." is hoisted to a sibling <p>',
       opts: embedsOnly,
       mkdn: '![[fname-a]].',
-      html: '<article class="embed-wrapper"><div class="embed-title"><a class="wiki embed" href="/fname-a" data-href="/fname-a">fname a</a></div><div class="embed-link"><a class="embed-link-icon" href="/fname-a" data-href="/fname-a"><i class="link-icon"></i></a></div><div class="embed-content">Error: Content not found for \'fname-a\'</div></article><p>.</p>',
+      html: '<article class="embed-wrapper">'
+          +   '<div class="embed-title">'
+          +     '<a class="wiki embed" href="/fname-a" data-href="/fname-a">'
+          +       'fname a'
+          +     '</a>'
+          +   '</div>'
+          +   '<div class="embed-link">'
+          +     '<a class="embed-link-icon" href="/fname-a" data-href="/fname-a">'
+          +       '<i class="link-icon">'
+          +       '</i>'
+          +     '</a>'
+          +   '</div>'
+          +   '<div class="embed-content">'
+          +     'Error: Content not found for \'fname-a\''
+          +   '</div>'
+          + '</article>'
+          + '<p>'
+          +   '.'
+          + '</p>',
     },
   ]);
 

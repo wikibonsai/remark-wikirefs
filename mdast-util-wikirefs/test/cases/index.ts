@@ -11,16 +11,20 @@ import { mdastWikiEmbedCases } from './mdast-wikiembed.js';
 import { mdastAttrBoxCases } from './mdast-attrbox-builder.js';
 
 
-/* eslint-disable @stylistic/indent */
-const mdastWikiAttrCases : TestCaseMdast[] = ([] as TestCaseMdast[]).concat(mdastWikiAttrUnprefixedCases)
-                                                                    .concat(mdastWikiAttrPrefixedCases);
-const mdastWikiLinkCases : TestCaseMdast[] = ([] as TestCaseMdast[]).concat(mdastWikiLinkTypedCases)
-                                                                    .concat(mdastWikiLinkUntypedCases);
-const mdastCases         : TestCaseMdast[] = ([] as TestCaseMdast[]).concat(mdastWikiAttrCases)
-                                                                    .concat(mdastWikiLinkCases)
-                                                                    .concat(mdastWikiEmbedCases);
-const mdastBuilderCases  : TestCaseMdastBuilder[] = ([] as TestCaseMdastBuilder[]).concat(mdastAttrBoxCases);
-/* eslint-enable @stylistic/indent */
+const mdastWikiAttrCases: TestCaseMdast[] = [
+  ...mdastWikiAttrUnprefixedCases,
+  ...mdastWikiAttrPrefixedCases,
+];
+const mdastWikiLinkCases: TestCaseMdast[] = [
+  ...mdastWikiLinkTypedCases,
+  ...mdastWikiLinkUntypedCases,
+];
+const mdastCases: TestCaseMdast[] = [
+  ...mdastWikiAttrCases,
+  ...mdastWikiLinkCases,
+  ...mdastWikiEmbedCases,
+];
+const mdastBuilderCases: TestCaseMdastBuilder[] = [...mdastAttrBoxCases];
 
 // export
 

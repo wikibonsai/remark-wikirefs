@@ -8,41 +8,36 @@ import { WIKI, MEDIA } from '../src/util/const';
 // conformance guard: micromark-extension-wikirefs keeps its own vocab consts + asserts
 // they align with kernel-contract (a devDep only, never imported from src). don't weaken these.
 
+interface ConformCase {
+  local: string;
+  kernel: string;
+}
+
+const testConform = (testcase: ConformCase) => (): void => {
+  assert.strictEqual(testcase.local, testcase.kernel);
+};
+
 describe('kernel-contract conformation', () => {
 
   describe('WIKI (construct kinds: micromark construct names)', () => {
 
-    it('WIKI.ATTR', () => {
-      assert.strictEqual(WIKI.ATTR, kernel.WIKI.ATTR);
-    });
+    it('WIKI.ATTR', testConform({ local: WIKI.ATTR, kernel: kernel.WIKI.ATTR }));
 
-    it('WIKI.LINK', () => {
-      assert.strictEqual(WIKI.LINK, kernel.WIKI.LINK);
-    });
+    it('WIKI.LINK', testConform({ local: WIKI.LINK, kernel: kernel.WIKI.LINK }));
 
-    it('WIKI.EMBED', () => {
-      assert.strictEqual(WIKI.EMBED, kernel.WIKI.EMBED);
-    });
+    it('WIKI.EMBED', testConform({ local: WIKI.EMBED, kernel: kernel.WIKI.EMBED }));
 
   });
 
   describe('MEDIA (embed media kinds)', () => {
 
-    it('MEDIA.PDF', () => {
-      assert.strictEqual(MEDIA.PDF, kernel.MEDIA.KIND.PDF);
-    });
+    it('MEDIA.PDF', testConform({ local: MEDIA.PDF, kernel: kernel.MEDIA.KIND.PDF }));
 
-    it('MEDIA.AUDIO', () => {
-      assert.strictEqual(MEDIA.AUDIO, kernel.MEDIA.KIND.AUDIO);
-    });
+    it('MEDIA.AUDIO', testConform({ local: MEDIA.AUDIO, kernel: kernel.MEDIA.KIND.AUDIO }));
 
-    it('MEDIA.IMAGE', () => {
-      assert.strictEqual(MEDIA.IMAGE, kernel.MEDIA.KIND.IMAGE);
-    });
+    it('MEDIA.IMAGE', testConform({ local: MEDIA.IMAGE, kernel: kernel.MEDIA.KIND.IMAGE }));
 
-    it('MEDIA.VIDEO', () => {
-      assert.strictEqual(MEDIA.VIDEO, kernel.MEDIA.KIND.VIDEO);
-    });
+    it('MEDIA.VIDEO', testConform({ local: MEDIA.VIDEO, kernel: kernel.MEDIA.KIND.VIDEO }));
 
   });
 
