@@ -1,8 +1,8 @@
 {
   "name": "@wikibonsai/remark-wikirefs",
-  "version": "0.0.12-rm",
+  "version": "0.1.0",
   "description": "A `remark` plugin for wikirefs (including [[wikilinks]]).",
-  "license": "GPL-3.0",
+  "license": "MIT",
   "author": {
     "name": "manunamz",
     "email": "manunamz@pm.me"
@@ -33,8 +33,8 @@
   "dependencies": {
     "@wikibonsai/mdast-util-wikirefs": "portal:../mdast-util-wikirefs",
     "@wikibonsai/micromark-extension-wikirefs": "portal:../micromark-extension-wikirefs",
-    "@wikibonsai/twine-utils": "^0.0.0",
-    "@wikibonsai/wikirefs": "^0.0.14",
+    "@wikibonsai/twine-utils": "^0.1.0",
+    "@wikibonsai/wikirefs": "^0.1.0",
     "unist-util-visit": "^4.1.2"
   },
   "devDependencies": {
