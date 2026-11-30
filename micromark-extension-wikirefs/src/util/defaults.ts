@@ -168,7 +168,9 @@ export function defaultsWikiLinks(): DefaultsWikiLinks {
 
 export interface DefaultsWikiEmbeds {
   resolveEmbedContent: (
-    env?: unknown, fname?: string, hText?: string | undefined,
+    env?: unknown,
+    fname?: string,
+    hText?: string | undefined,
   ) => string | undefined;
   cssNames: {
     // kinds

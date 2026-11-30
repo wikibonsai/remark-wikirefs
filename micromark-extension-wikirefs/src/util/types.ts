@@ -69,7 +69,9 @@ export interface WikiRefsOptions {
   resolveMkdnHeader?: (fname: string, header: string) => boolean | undefined;
   // embed-only -- micromark returns html string; mdast + remark returns a string or mdast node
   resolveEmbedContent?: (
-    env: any, fname: string, hText?: string | undefined,
+    env: any,
+    fname: string,
+    hText?: string | undefined,
   ) => string | any | undefined;
   baseUrl: string;
   cssNames: Partial<OptCssNames>;

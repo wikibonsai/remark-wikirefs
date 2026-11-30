@@ -127,7 +127,10 @@ export function syntaxWikiAttrs(
   // OPEN (line 1): key + same-line value / comma list, OR bare key followed
   // (lookahead) by a '- [[ref]]' list first line.
   function tokenizeWikiAttrsOpen(
-    this: TokenizeContext, effects: Effects, ok: State, nok: State,
+    this: TokenizeContext,
+    effects: Effects,
+    ok: State,
+    nok: State,
   ): State {
     // skip '@typescript-eslint/no-this-alias'
     // eslint-disable-next-line
@@ -375,7 +378,10 @@ export function syntaxWikiAttrs(
   // (nok) so blockquotes / thematic breaks / paragraphs / plain lists form after the
   // attr.
   function tokenizeWikiAttrsContinuation(
-    this: TokenizeContext, effects: Effects, ok: State, nok: State,
+    this: TokenizeContext,
+    effects: Effects,
+    ok: State,
+    nok: State,
   ): State {
     // eslint-disable-next-line
     const self: TokenizeContext = this;

@@ -58,7 +58,10 @@ export function syntaxWikiEmbeds(
   // the standalone embed on line 1, it never continues. always nok so the container
   // closes and following lines parse normally.
   function tokenizeContinuation(
-    this: TokenizeContext, effects: Effects, ok: State, nok: State,
+    this: TokenizeContext,
+    effects: Effects,
+    ok: State,
+    nok: State,
   ): State {
     return start;
     function start(code: Code): State | void {
@@ -72,7 +75,10 @@ export function syntaxWikiEmbeds(
   type EmbedTokenizer = (this: TokenizeContext, effects: Effects, ok: State, nok: State) => State;
   function makeTokenizer(outerToken: WikiRefToken, exitOuter: boolean): EmbedTokenizer {
     return function tokenizeWikiEmbeds(
-      this: TokenizeContext, effects: Effects, ok: State, nok: State,
+      this: TokenizeContext,
+      effects: Effects,
+      ok: State,
+      nok: State,
     ): State {
       // eslint-disable-next-line @typescript-eslint/no-this-alias
       const self: TokenizeContext = this;
