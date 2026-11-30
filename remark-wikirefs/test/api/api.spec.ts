@@ -16,7 +16,7 @@ import {
   remarkWikiAttrs,
   remarkWikiLinks,
   remarkWikiEmbeds,
-} from '../dist/index.js';
+} from '../../dist/index.js';
 
 
 // setup

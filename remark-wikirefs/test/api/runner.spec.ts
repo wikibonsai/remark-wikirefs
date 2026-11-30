@@ -23,9 +23,9 @@ import {
   makeMockOptsForRenderOnly,
 } from '@wikibonsai/wikirefs-spec';
 
-import type { TestCaseMdast } from './types.js';
-import { mdastCases } from '../../mdast-util-wikirefs/test/cases/index.js';
-import { remarkWikiRefs } from '../dist/index.js';
+import type { TestCaseMdast } from '../types.js';
+import { mdastCases } from '../../../mdast-util-wikirefs/test/cases/index.js';
+import { remarkWikiRefs } from '../../dist/index.js';
 
 
 // setup

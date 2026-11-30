@@ -12,7 +12,7 @@ import { makeMockOptsForRenderOnly } from '@wikibonsai/wikirefs-spec';
 import {
   remarkWikiAttrs,
   remarkWikiLinks,
-} from '../dist/index.js';
+} from '../../dist/index.js';
 
 
 // malformed-input (failure-tier) cases: prove the parser DEGRADES GRACEFULLY on

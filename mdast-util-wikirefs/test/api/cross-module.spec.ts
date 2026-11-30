@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 
 import * as wikirefsExtension from '@wikibonsai/micromark-extension-wikirefs';
 
-import { fromMarkdownWikiRefs, toMarkdownWikiRefs } from '../dist/index.js';
+import { fromMarkdownWikiRefs, toMarkdownWikiRefs } from '../../dist/index.js';
 
 describe('cross-module', () => {
 

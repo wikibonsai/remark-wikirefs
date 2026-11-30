@@ -12,7 +12,7 @@ import * as wikirefs from '@wikibonsai/wikirefs';
 import type { TestFileData, WikiRefTestCase } from '@wikibonsai/wikirefs-spec';
 import { fileDataMap } from '@wikibonsai/wikirefs-spec';
 
-import { remarkWikiRefs } from '../dist/index.js';
+import { remarkWikiRefs } from '../../dist/index.js';
 
 
 // setup

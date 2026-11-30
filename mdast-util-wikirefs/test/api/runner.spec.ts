@@ -15,15 +15,15 @@ import type {
   AttrBoxDataNode,
   WikiLinkNode,
   WikiEmbedNode,
-} from '../src/util/types.js';
-import type { TestCaseMdast, TestCaseMdastBuilder } from './types.js';
+} from '../../src/util/types.js';
+import type { TestCaseMdast, TestCaseMdastBuilder } from '../types.js';
 import {
   initWikiAttrBox,
   fromMarkdownWikiRefs,
   toMarkdownWikiRefs,
   visitNodeType,
-} from '../dist/index.js';
-import { mdastCases, mdastBuilderCases } from './cases/index.js';
+} from '../../dist/index.js';
+import { mdastCases, mdastBuilderCases } from '../cases/index.js';
 
 
 // setup

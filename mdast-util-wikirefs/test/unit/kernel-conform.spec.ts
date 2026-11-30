@@ -2,11 +2,13 @@ import assert from 'node:assert/strict';
 
 import * as kernel from '@wikibonsai/kernel-contract';
 
-import { WIKI, MEDIA } from '../src/util/const';
+import { WIKI, MEDIA } from '../../src/util/const';
 
 
-// conformance guard: micromark-extension-wikirefs keeps its own vocab consts + asserts
-// they align with kernel-contract (a devDep only, never imported from src). don't weaken these.
+// conformance guard: mdast-util-wikirefs keeps its own vocab consts + asserts they align
+// with kernel-contract (a devDep only, never imported from src). don't weaken these.
+// NB: WIKI values are mdast NODE TYPES, a cross-package AST contract (remark-wikirefs +
+// downstream handlers dispatch on them); changing them is a breaking change, not a rename.
 
 interface ConformCase {
   local: string;
@@ -19,7 +21,7 @@ const testConform = (testcase: ConformCase) => (): void => {
 
 describe('kernel-contract conformation', () => {
 
-  describe('WIKI (construct kinds: micromark construct names)', () => {
+  describe('WIKI (construct kinds: mdast node types)', () => {
 
     it('WIKI.ATTR', testConform({ local: WIKI.ATTR, kernel: kernel.WIKI.ATTR }));
 
