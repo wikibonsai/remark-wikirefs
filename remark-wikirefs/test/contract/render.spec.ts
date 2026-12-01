@@ -30,7 +30,14 @@ interface MkdnCase {
   expected: string;
 }
 
+interface ThrowsCase {
+  mkdn: string;
+  opts?: Opts;
+  message: string;
+}
+
 const noHref = (): undefined => undefined;
+const throwingContent = (): never => { throw new Error('content store offline'); };
 
 const bodyContent: Opts = {
   resolveEmbedContent: (): unknown => ({ type: 'paragraph', children: [{ type: 'text', value: 'body' }] }),
@@ -70,6 +77,14 @@ describe('contract: markdown renders to html through the remark plugin', () => {
                                           .use(remarkWikiRefs, params.opts)
                                           .use(remarkStringify) as unknown as Processor;
     assert.strictEqual(String(processor.processSync(params.mkdn)), params.expected);
+  };
+
+  const testRenderThrows = (params: ThrowsCase) => (): void => {
+    const processor: Processor = unified().use(remarkParse)
+                                          .use(remarkWikiRefs, params.opts)
+                                          .use(remarkRehype)
+                                          .use(rehypeStringify) as unknown as Processor;
+    assert.throws((): unknown => processor.processSync(params.mkdn), { message: params.message });
   };
 
   describe('success', () => {
@@ -171,10 +186,7 @@ describe('contract: markdown renders to html through the remark plugin', () => {
 
   describe('success: default options', () => {
 
-    // bug: input '![[fname-a]]' with no options, expected the default placeholder content,
-    // actual TypeError "Cannot read properties of undefined (reading 'toUpperCase')"
-    // from unist-util-select (the content is a bare string child)
-    it.skip('a note embed renders the default placeholder content', testRender({
+    it('a note embed renders the default placeholder content', testRender({
       mkdn: '![[fname-a]]',
       html: '<article class="embed-wrapper">'
           +   '<div class="embed-title">'
@@ -237,6 +249,12 @@ describe('contract: markdown renders to html through the remark plugin', () => {
           + '</article>',
     }));
 
+    it('a content resolver that throws surfaces its own error', testRenderThrows({
+      mkdn: '![[fname-a]]',
+      opts: { resolveEmbedContent: throwingContent },
+      message: 'content store offline',
+    }));
+
   });
 
   describe('edge', () => {
@@ -260,6 +278,47 @@ describe('contract: markdown renders to html through the remark plugin', () => {
       mkdn: '[[fname-a]] and ![[fname-b]]\n',
       opts: bodyContent,
       expected: '[[fname-a]] and\n\n![[fname-b]]\n',
+    }));
+
+    it('a note embed whose content is already a text node renders it as it is', testRender({
+      mkdn: '![[fname-a]]',
+      opts: { resolveEmbedContent: (): unknown => ({ type: 'text', value: 'body' }) },
+      html: '<article class="embed-wrapper">'
+          +   '<div class="embed-title">'
+          +     '<a class="wiki embed" href="/fname-a" data-href="/fname-a">'
+          +       'fname a'
+          +     '</a>'
+          +   '</div>'
+          +   '<div class="embed-link">'
+          +     '<a class="embed-link-icon" href="/fname-a" data-href="/fname-a">'
+          +       '<i class="link-icon">'
+          +       '</i>'
+          +     '</a>'
+          +   '</div>'
+          +   '<div class="embed-content">'
+          +     'body'
+          +   '</div>'
+          + '</article>',
+    }));
+
+    it('a note embed with empty string content renders an empty content element', testRender({
+      mkdn: '![[fname-a]]',
+      opts: { resolveEmbedContent: (): string => '' },
+      html: '<article class="embed-wrapper">'
+          +   '<div class="embed-title">'
+          +     '<a class="wiki embed" href="/fname-a" data-href="/fname-a">'
+          +       'fname a'
+          +     '</a>'
+          +   '</div>'
+          +   '<div class="embed-link">'
+          +     '<a class="embed-link-icon" href="/fname-a" data-href="/fname-a">'
+          +       '<i class="link-icon">'
+          +       '</i>'
+          +     '</a>'
+          +   '</div>'
+          +   '<div class="embed-content">'
+          +   '</div>'
+          + '</article>',
     }));
 
     it('with attrs.render off a wikiattr renders only an empty data element', testRender({

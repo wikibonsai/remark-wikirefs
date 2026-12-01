@@ -356,17 +356,22 @@ export function fromMarkdownWikiEmbeds(
         },
       };
       wikiEmbed.children.push(contentNode);
-      // embed content
+      // embed content: a string becomes a text node, a node is kept as it is,
+      // and no content holds the error text
       if (fullOpts.resolveEmbedContent) {
         const hText: string | undefined = wikiEmbed.data.item.header;
-        const htmlContent: string | any | undefined =
+        const content: string | Node | undefined =
           fullOpts.resolveEmbedContent(undefined, filename, hText);
-        contentNode.children = (htmlContent !== undefined)
-                             ? [htmlContent]
-                             : [{
-                               type: 'text',
-                               value: fullOpts.embeds.errorContent + '\'' + filename + '\'',
-                             }];
+        if (content === undefined) {
+          contentNode.children = [{
+            type: 'text',
+            value: fullOpts.embeds.errorContent + '\'' + filename + '\'',
+          }];
+        } else if (typeof content === 'string') {
+          contentNode.children = [{ type: 'text', value: content }];
+        } else {
+          contentNode.children = [content];
+        }
       }
     }
   }

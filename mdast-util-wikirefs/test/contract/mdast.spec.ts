@@ -22,7 +22,14 @@ interface RoundTripCase {
   expected: string;
 }
 
+interface ThrowsCase {
+  mkdn: string;
+  opts?: Opts;
+  message: string;
+}
+
 const noHref = (): undefined => undefined;
+const throwingContent = (): never => { throw new Error('content store offline'); };
 
 function parse(mkdn: string, opts?: Opts): Uni.Node {
   return fromMarkdown(mkdn, {
@@ -73,6 +80,10 @@ describe('contract: markdown parses to mdast and writes back to markdown', () =>
   const testRoundTrip = (params: RoundTripCase) => (): void => {
     const tree: Uni.Node = parse(params.mkdn, params.opts);
     assert.strictEqual(toMarkdown(tree as any, toMarkdownWikiRefs(params.opts)), params.expected);
+  };
+
+  const testFromMarkdownThrows = (params: ThrowsCase) => (): void => {
+    assert.throws((): Uni.Node => parse(params.mkdn, params.opts), { message: params.message });
   };
 
   describe('success: fromMarkdown', () => {
@@ -264,9 +275,7 @@ describe('contract: markdown parses to mdast and writes back to markdown', () =>
 
   describe('success: default options', () => {
 
-    // bug: input '![[fname-a]]' with the default resolveEmbedContent, expected the content as a text node,
-    // actual the bare string 'fname-a embed content' as a child
-    it.skip('a note embed with string content holds it as a text node', testFromMarkdown({
+    it('a note embed with string content holds it as a text node', testFromMarkdown({
       mkdn: '![[fname-a]]',
       tree: {
         type: 'root',
@@ -317,6 +326,12 @@ describe('contract: markdown parses to mdast and writes back to markdown', () =>
           },
         }],
       },
+    }));
+
+    it('a content resolver that throws surfaces its own error', testFromMarkdownThrows({
+      mkdn: '![[fname-a]]',
+      opts: { resolveEmbedContent: throwingContent },
+      message: 'content store offline',
     }));
 
   });
@@ -383,6 +398,56 @@ describe('contract: markdown parses to mdast and writes back to markdown', () =>
             },
             { type: 'text', value: ' b' },
           ],
+        }],
+      },
+    }));
+
+    it('a note embed whose content is already a text node holds it as it is', testFromMarkdown({
+      mkdn: '![[fname-a]]',
+      opts: { resolveEmbedContent: (): unknown => ({ type: 'text', value: 'body' }) },
+      tree: {
+        type: 'root',
+        children: [{
+          type: 'wikiembed',
+          children: [
+            ...embedChrome(['wiki', 'embed'], '/fname-a'),
+            {
+              type: 'embed-mkdn-content',
+              children: [{ type: 'text', value: 'body' }],
+              data: { hName: 'div', hProperties: { className: ['embed-content'] } },
+            },
+          ],
+          data: {
+            item: { doctype: '', filename: 'fname-a', header: undefined, htmlHref: '/fname-a' },
+            midText: false,
+            hName: 'article',
+            hProperties: { className: ['embed-wrapper'] },
+          },
+        }],
+      },
+    }));
+
+    it('a note embed with empty string content holds an empty text node', testFromMarkdown({
+      mkdn: '![[fname-a]]',
+      opts: { resolveEmbedContent: (): string => '' },
+      tree: {
+        type: 'root',
+        children: [{
+          type: 'wikiembed',
+          children: [
+            ...embedChrome(['wiki', 'embed'], '/fname-a'),
+            {
+              type: 'embed-mkdn-content',
+              children: [{ type: 'text', value: '' }],
+              data: { hName: 'div', hProperties: { className: ['embed-content'] } },
+            },
+          ],
+          data: {
+            item: { doctype: '', filename: 'fname-a', header: undefined, htmlHref: '/fname-a' },
+            midText: false,
+            hName: 'article',
+            hProperties: { className: ['embed-wrapper'] },
+          },
         }],
       },
     }));
