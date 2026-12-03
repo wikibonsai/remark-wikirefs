@@ -23,23 +23,44 @@ describe('kernel-contract conformation', () => {
 
   describe('WIKI (construct kinds: mdast node types)', () => {
 
-    it('WIKI.ATTR', testConform({ local: WIKI.ATTR, kernel: kernel.WIKI.ATTR }));
+    it('WIKI.ATTR', testConform({
+      local: WIKI.ATTR,
+      kernel: kernel.TERM.CONCRETE.WIKI.ATTR,
+    }));
 
-    it('WIKI.LINK', testConform({ local: WIKI.LINK, kernel: kernel.WIKI.LINK }));
+    it('WIKI.LINK', testConform({
+      local: WIKI.LINK,
+      kernel: kernel.TERM.CONCRETE.WIKI.LINK,
+    }));
 
-    it('WIKI.EMBED', testConform({ local: WIKI.EMBED, kernel: kernel.WIKI.EMBED }));
+    it('WIKI.EMBED', testConform({
+      local: WIKI.EMBED,
+      kernel: kernel.TERM.CONCRETE.WIKI.EMBED,
+    }));
 
   });
 
   describe('MEDIA (embed media kinds)', () => {
 
-    it('MEDIA.PDF', testConform({ local: MEDIA.PDF, kernel: kernel.MEDIA.KIND.PDF }));
+    it('MEDIA.PDF', testConform({
+      local: MEDIA.PDF,
+      kernel: kernel.TERM.BRIDGE.MEDIA.KIND.PDF,
+    }));
 
-    it('MEDIA.AUDIO', testConform({ local: MEDIA.AUDIO, kernel: kernel.MEDIA.KIND.AUDIO }));
+    it('MEDIA.AUDIO', testConform({
+      local: MEDIA.AUDIO,
+      kernel: kernel.TERM.BRIDGE.MEDIA.KIND.AUDIO,
+    }));
 
-    it('MEDIA.IMAGE', testConform({ local: MEDIA.IMAGE, kernel: kernel.MEDIA.KIND.IMAGE }));
+    it('MEDIA.IMAGE', testConform({
+      local: MEDIA.IMAGE,
+      kernel: kernel.TERM.BRIDGE.MEDIA.KIND.IMAGE,
+    }));
 
-    it('MEDIA.VIDEO', testConform({ local: MEDIA.VIDEO, kernel: kernel.MEDIA.KIND.VIDEO }));
+    it('MEDIA.VIDEO', testConform({
+      local: MEDIA.VIDEO,
+      kernel: kernel.TERM.BRIDGE.MEDIA.KIND.VIDEO,
+    }));
 
   });
 
