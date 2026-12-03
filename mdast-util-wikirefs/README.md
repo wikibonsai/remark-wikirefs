@@ -523,13 +523,10 @@ Each construct is a pair of mdast extensions: a fromMarkdown extension that turn
 ```mermaid
 %% wb:diagram system
 %% wb:unbound consumers
-%% wb:pkg mmext = micromark-extension-wikirefs
-%% wb:pkg wikirefs = wikirefs
-%% wb:pkg twine = twine-utils
 %% wb:role amber = writes state
 %% wb:role blue = stateless compute
-flowchart BT
-    consumers["<b>consumers</b><br/>own the mdast tree and the fromMarkdown and toMarkdown calls"]
+flowchart TB
+    nodes["<b>nodes</b><br/>node types and node type names<br/>owns: nothing<hr/><i>src/util/types.ts, src/util/const.ts</i>"]
 
     subgraph build[" "]
         fromMarkdown["<b>fromMarkdown</b><br/>turns token events into attrbox-data, wikilink and wikiembed nodes with resolved href, text and embed content<br/>owns: nothing<hr/><i>src/lib/fromMarkdown-wikiref.ts, src/lib/fromMarkdown-wikiattr.ts, src/lib/fromMarkdown-wikilink.ts, src/lib/fromMarkdown-wikiembed.ts</i>"]
@@ -538,33 +535,17 @@ flowchart BT
 
     toMarkdown["<b>toMarkdown</b><br/>serializes attrbox-data, wikilink and wikiembed nodes back to wikiref text<br/>owns: nothing<hr/><i>src/lib/toMarkdown-wikiref.ts, src/lib/toMarkdown-wikiattr.ts, src/lib/toMarkdown-wikilink.ts, src/lib/toMarkdown-wikiembed.ts</i>"]
 
-    nodes["<b>nodes</b><br/>node types and node type names<br/>owns: nothing<hr/><i>src/util/types.ts, src/util/const.ts</i>"]
+    consumers["<b>consumers</b><br/>own the mdast tree and the fromMarkdown and toMarkdown calls"]
 
-    mmext["<b>micromark-extension-wikirefs</b><br/>token names and option defaults"]
-    wikirefs["<b>wikirefs</b><br/>the wikiref grammar"]
-    twine["<b>twine-utils</b><br/>slugs"]
-
-    consumers -->|"token events, options"| fromMarkdown
-    fromMarkdown -->|"mdast nodes"| consumers
-    consumers -->|"tree, options"| attrbox
-    attrbox -->|"attrbox node"| consumers
-    consumers -->|"mdast nodes, options"| toMarkdown
-    toMarkdown -->|"markdown"| consumers
-
-    build -.-> nodes
-    toMarkdown -.-> nodes
-    build -.-> mmext
-    toMarkdown -.-> mmext
-    build -.-> wikirefs
-    build -.-> twine
-    toMarkdown -.-> wikirefs
+    nodes -.-> build
+    nodes -.-> toMarkdown
+    fromMarkdown -.->|"token events, options in; mdast nodes out"| consumers
+    attrbox -.->|"tree, options in; attrbox node out"| consumers
+    toMarkdown -.->|"mdast nodes, options in; markdown out"| consumers
 
     style build stroke:#c99a2e,stroke-width:2px,fill:none
     style toMarkdown stroke:#5a8fd6,stroke-width:2px,fill:none
     style consumers stroke-dasharray:6 4,fill:none
-    style mmext stroke-dasharray:6 4,fill:none
-    style wikirefs stroke-dasharray:6 4,fill:none
-    style twine stroke-dasharray:6 4,fill:none
 ```
 
 ## Options

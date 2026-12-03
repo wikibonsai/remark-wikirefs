@@ -413,42 +413,25 @@ Each plugin registers the matching [micromark-extension-wikirefs](https://github
 ```mermaid
 %% wb:diagram system
 %% wb:unbound consumers
-%% wb:pkg mmext = micromark-extension-wikirefs
-%% wb:pkg mdast = mdast-util-wikirefs
-%% wb:pkg twine = twine-utils
 %% wb:role amber = writes state
 %% wb:role purple = owns state
-flowchart BT
-    consumers["<b>consumers</b><br/>own the unified processor and the tree"]
+flowchart TB
+    warn["<b>warn</b><br/>warns once when the processor lacks the micromark parser<br/>owns: the warning flag<hr/><i>src/warn.ts</i>"]
 
     plugins["<b>plugins</b><br/>register the extensions the options enable on the processor; leave attr parsing off when another plugin has claimed the attrbox<br/>owns: nothing<hr/><i>src/index.ts</i>"]
 
     transform["<b>transform</b><br/>hoists mid-text embeds, resolves attr wiki values, folds attr blocks into one attrbox<br/>owns: nothing<hr/><i>src/index.ts, src/const.ts</i>"]
 
-    warn["<b>warn</b><br/>warns once when the processor lacks the micromark parser<br/>owns: the warning flag<hr/><i>src/warn.ts</i>"]
+    consumers["<b>consumers</b><br/>own the unified processor and the tree"]
 
-    mmext["<b>micromark-extension-wikirefs</b><br/>syntax extensions"]
-    mdast["<b>mdast-util-wikirefs</b><br/>fromMarkdown and toMarkdown extensions, attrbox builder"]
-    twine["<b>twine-utils</b><br/>slugs"]
-
-    consumers -->|"options"| plugins
-    plugins -->|"extensions"| consumers
-    plugins -->|"processor"| warn
-    consumers -->|"tree"| transform
-    transform -->|"tree with attrbox and hoisted embeds"| consumers
-
-    plugins -.-> mmext
-    plugins -.-> mdast
-    transform -.-> mdast
-    transform -.-> twine
+    warn -.->|"processor"| plugins
+    plugins -.->|"options in; extensions out"| consumers
+    transform -.->|"tree in; tree with attrbox and hoisted embeds out"| consumers
 
     style plugins stroke:#c99a2e,stroke-width:2px,fill:none
     style transform stroke:#c99a2e,stroke-width:2px,fill:none
     style warn stroke:#9b7fc7,stroke-width:2px,fill:none
     style consumers stroke-dasharray:6 4,fill:none
-    style mmext stroke-dasharray:6 4,fill:none
-    style mdast stroke-dasharray:6 4,fill:none
-    style twine stroke-dasharray:6 4,fill:none
 ```
 
 ## Options

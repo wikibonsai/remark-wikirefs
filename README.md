@@ -23,47 +23,29 @@ Markdown flows through the three packages in order: the micromark syntax extensi
 %% wb:pkg micromark = micromark-extension-wikirefs
 %% wb:pkg mdast = mdast-util-wikirefs
 %% wb:pkg remark = remark-wikirefs
-%% wb:pkg wikirefs = wikirefs
-%% wb:pkg twine = twine-utils
 %% wb:role amber = writes state
 %% wb:role purple = owns state
-flowchart BT
-    consumers["<b>consumers</b><br/>own the unified processor, or call micromark directly"]
-
-    remark["<b>remark-wikirefs</b><br/>plugins that register the two packages below on the processor and transform the finished tree<br/>owns: the one-shot version warning flag"]
-
+flowchart TB
     micromark["<b>micromark-extension-wikirefs</b><br/>syntax extensions tokenize wikirefs; html extensions compile the tokens to html<br/>owns: the option defaults"]
 
     mdast["<b>mdast-util-wikirefs</b><br/>fromMarkdown turns tokens into nodes, toMarkdown turns nodes back into text, initWikiAttrBox folds attr data into one attrbox<br/>owns: nothing"]
 
-    wikirefs["<b>wikirefs</b><br/>the wikiref grammar"]
-    twine["<b>twine-utils</b><br/>slugs"]
+    remark["<b>remark-wikirefs</b><br/>plugins that register the two packages below on the processor and transform the finished tree<br/>owns: the one-shot version warning flag"]
 
-    consumers -->|"options"| remark
-    remark -->|"extensions"| consumers
-    consumers -->|"markdown"| micromark
+    consumers["<b>consumers</b><br/>own the unified processor, or call micromark directly"]
+
     micromark -->|"token events"| mdast
-    micromark -->|"html"| consumers
-    mdast -->|"mdast nodes"| consumers
-    mdast -->|"markdown"| consumers
-    consumers -->|"tree"| remark
-    remark -->|"tree with attrbox"| consumers
-
-    remark -.-> micromark
-    remark -.-> mdast
-    mdast -.-> micromark
-    micromark -.-> wikirefs
-    micromark -.-> twine
-    mdast -.-> wikirefs
-    mdast -.-> twine
-    remark -.-> twine
+    micromark -.-> mdast
+    micromark -.-> remark
+    mdast -.-> remark
+    micromark -.->|"markdown in, html out"| consumers
+    mdast -->|"mdast nodes; markdown"| consumers
+    remark -.->|"options in, extensions out; tree in, tree with attrbox out"| consumers
 
     style remark stroke:#9b7fc7,stroke-width:2px,fill:none
     style micromark stroke:#c99a2e,stroke-width:2px,fill:none
     style mdast stroke:#c99a2e,stroke-width:2px,fill:none
     style consumers stroke-dasharray:6 4,fill:none
-    style wikirefs stroke-dasharray:6 4,fill:none
-    style twine stroke-dasharray:6 4,fill:none
 ```
 
 ## Contributing
