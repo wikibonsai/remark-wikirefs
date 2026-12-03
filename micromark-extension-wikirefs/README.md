@@ -202,9 +202,9 @@ flowchart TB
     syntax -->|"token events"| html
     syntax -.->|"options"| entry
     html -.->|"options"| entry
-    entry -.->|"options"| consumers
-    syntax -.->|"markdown in"| consumers
-    html -->|"html"| consumers
+    entry -.->|"options in, extensions out"| consumers
+    syntax -.->|"markdown in, token events out"| consumers
+    html -.->|"token events in, html out"| consumers
 
     style entry stroke:#5a8fd6,stroke-width:2px,fill:none
     style defaults stroke:#5a8fd6,stroke-width:2px,fill:none

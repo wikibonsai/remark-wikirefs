@@ -39,7 +39,7 @@ flowchart TB
     micromark -.-> remark
     mdast -.-> remark
     micromark -.->|"markdown in, html out"| consumers
-    mdast -->|"mdast nodes; markdown"| consumers
+    mdast -.->|"token events in, mdast nodes out; mdast nodes in, markdown out"| consumers
     remark -.->|"options in, extensions out; tree in, tree with attrbox out"| consumers
 
     style remark stroke:#9b7fc7,stroke-width:2px,fill:none

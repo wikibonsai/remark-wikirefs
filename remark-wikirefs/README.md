@@ -425,8 +425,8 @@ flowchart TB
     consumers["<b>consumers</b><br/>own the unified processor and the tree"]
 
     warn -.->|"processor"| plugins
-    plugins -.->|"options in; extensions out"| consumers
-    transform -.->|"tree in; tree with attrbox and hoisted embeds out"| consumers
+    plugins -.->|"options in, extensions out"| consumers
+    transform -.->|"tree in, tree with attrbox and hoisted embeds out"| consumers
 
     style plugins stroke:#c99a2e,stroke-width:2px,fill:none
     style transform stroke:#c99a2e,stroke-width:2px,fill:none

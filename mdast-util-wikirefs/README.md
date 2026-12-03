@@ -539,9 +539,9 @@ flowchart TB
 
     nodes -.-> build
     nodes -.-> toMarkdown
-    fromMarkdown -.->|"token events, options in; mdast nodes out"| consumers
-    attrbox -.->|"tree, options in; attrbox node out"| consumers
-    toMarkdown -.->|"mdast nodes, options in; markdown out"| consumers
+    fromMarkdown -.->|"token events, options in, mdast nodes out"| consumers
+    attrbox -.->|"tree, options in, attrbox node out"| consumers
+    toMarkdown -.->|"mdast nodes, options in, markdown out"| consumers
 
     style build stroke:#c99a2e,stroke-width:2px,fill:none
     style toMarkdown stroke:#5a8fd6,stroke-width:2px,fill:none
