@@ -25,17 +25,17 @@ describe('kernel-contract conformation', () => {
 
     it('WIKI.ATTR', testConform({
       local: WIKI.ATTR,
-      kernel: kernel.TERM.CONCRETE.WIKI.ATTR,
+      kernel: kernel.TERM.SOURCE.WIKI.ATTR,
     }));
 
     it('WIKI.LINK', testConform({
       local: WIKI.LINK,
-      kernel: kernel.TERM.CONCRETE.WIKI.LINK,
+      kernel: kernel.TERM.SOURCE.WIKI.LINK,
     }));
 
     it('WIKI.EMBED', testConform({
       local: WIKI.EMBED,
-      kernel: kernel.TERM.CONCRETE.WIKI.EMBED,
+      kernel: kernel.TERM.SOURCE.WIKI.EMBED,
     }));
 
   });
@@ -44,22 +44,22 @@ describe('kernel-contract conformation', () => {
 
     it('MEDIA.PDF', testConform({
       local: MEDIA.PDF,
-      kernel: kernel.TERM.BRIDGE.MEDIA.KIND.PDF,
+      kernel: kernel.TERM.MODEL.MEDIA.KIND.PDF,
     }));
 
     it('MEDIA.AUDIO', testConform({
       local: MEDIA.AUDIO,
-      kernel: kernel.TERM.BRIDGE.MEDIA.KIND.AUDIO,
+      kernel: kernel.TERM.MODEL.MEDIA.KIND.AUDIO,
     }));
 
     it('MEDIA.IMAGE', testConform({
       local: MEDIA.IMAGE,
-      kernel: kernel.TERM.BRIDGE.MEDIA.KIND.IMAGE,
+      kernel: kernel.TERM.MODEL.MEDIA.KIND.IMAGE,
     }));
 
     it('MEDIA.VIDEO', testConform({
       local: MEDIA.VIDEO,
-      kernel: kernel.TERM.BRIDGE.MEDIA.KIND.VIDEO,
+      kernel: kernel.TERM.MODEL.MEDIA.KIND.VIDEO,
     }));
 
   });
