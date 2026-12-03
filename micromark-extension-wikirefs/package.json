@@ -22,7 +22,7 @@
   "scripts": {
     "build": "rollup -c && tsc -p tsconfig.build.json",
     "clean": "del dist",
-    "rebuild": "yarn clean && yarn build",
+    "build:clean": "yarn clean && yarn build",
     "lint": "e=0; eslint \"src/**/*.ts\" \"test/**/*.ts\" || e=1; before-spec; type-placement; exit $e",
     "format": "eslint --config eslint.format.mjs \"src/**/*.ts\" \"test/**/*.ts\"",
     "format:fix": "eslint --config eslint.format.mjs --fix \"src/**/*.ts\" \"test/**/*.ts\"",
