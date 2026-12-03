@@ -30,7 +30,7 @@ flowchart TB
 
     mdast["<b>mdast-util-wikirefs</b><br/>fromMarkdown turns tokens into nodes, toMarkdown turns nodes back into text, initWikiAttrBox folds attr data into one attrbox<br/>owns: nothing"]
 
-    remark["<b>remark-wikirefs</b><br/>plugins that register the two packages below on the processor and transform the finished tree<br/>owns: the one-shot version warning flag"]
+    remark["<b>remark-wikirefs</b><br/>plugins that register the two packages above on the processor and transform the finished tree<br/>owns: the one-shot version warning flag"]
 
     consumers["<b>consumers</b><br/>own the unified processor, or call micromark directly"]
 
