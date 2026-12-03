@@ -34,13 +34,13 @@ flowchart TB
 
     consumers["<b>consumers</b><br/>own the unified processor, or call micromark directly"]
 
-    micromark -->|"token events"| mdast
-    micromark -.-> mdast
-    micromark -.-> remark
-    mdast -.-> remark
+    micromark -->|"markdown in, token events out"| mdast
+    micromark -.->|"the option defaults, the data types"| mdast
+    micromark -.->|"options in, syntax extension out"| remark
+    mdast -.->|"options and tree in, extensions and attrbox node out"| remark
     micromark -.->|"markdown in, html out"| consumers
-    mdast -.->|"token events in, mdast nodes out; mdast nodes in, markdown out"| consumers
-    remark -.->|"options in, extensions out; tree in, tree with attrbox out"| consumers
+    mdast -.->|"token events and tree in, mdast nodes and markdown out"| consumers
+    remark -.->|"options, processor and tree in, extensions and tree with attrbox out"| consumers
 
     style remark stroke:#9b7fc7,stroke-width:2px,fill:none
     style micromark stroke:#c99a2e,stroke-width:2px,fill:none

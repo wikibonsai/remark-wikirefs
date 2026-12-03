@@ -195,13 +195,13 @@ flowchart TB
 
     consumers["<b>consumers</b><br/>own the micromark call and its compile context"]
 
-    tokens -.-> syntax
-    tokens -.-> html
-    defaults -.-> html
-    defaults -.-> entry
-    syntax -->|"token events"| html
-    syntax -.->|"options"| entry
-    html -.->|"options"| entry
+    tokens -.->|"the token names, the node types"| syntax
+    tokens -.->|"the media kinds"| html
+    defaults -.->|"the option defaults, the default resolvers"| html
+    defaults -.->|"the option defaults"| entry
+    syntax -->|"markdown in, token events out"| html
+    syntax -.->|"merged options in, syntax extensions out"| entry
+    html -.->|"merged options in, html extensions out"| entry
     entry -.->|"options in, extensions out"| consumers
     syntax -.->|"markdown in, token events out"| consumers
     html -.->|"token events in, html out"| consumers

@@ -537,11 +537,11 @@ flowchart TB
 
     consumers["<b>consumers</b><br/>own the mdast tree and the fromMarkdown and toMarkdown calls"]
 
-    nodes -.-> build
-    nodes -.-> toMarkdown
-    fromMarkdown -.->|"token events, options in, mdast nodes out"| consumers
-    attrbox -.->|"tree, options in, attrbox node out"| consumers
-    toMarkdown -.->|"mdast nodes, options in, markdown out"| consumers
+    nodes -.->|"the node types, the type names"| build
+    nodes -.->|"the node types, the type names"| toMarkdown
+    fromMarkdown -.->|"token events and options in, mdast nodes out"| consumers
+    attrbox -.->|"tree and options in, attrbox node out"| consumers
+    toMarkdown -.->|"mdast nodes and options in, markdown out"| consumers
 
     style build stroke:#c99a2e,stroke-width:2px,fill:none
     style toMarkdown stroke:#5a8fd6,stroke-width:2px,fill:none
