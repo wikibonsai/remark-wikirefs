@@ -28,7 +28,9 @@ export interface WikiAttrCssNames {
   doctype: string;
 }
 
-/** Folds the tree's `attrbox-data` nodes into one attrbox; enriches a caml attrbox in place instead. */
+/**
+ * folds the tree's `attrbox-data` nodes into one attrbox; enriches a caml attrbox in place instead
+ */
 export function initWikiAttrBox(
   tree: Uni.Node,
   opts?: Partial<wikirefsExtension.WikiRefsOptions>,
@@ -119,7 +121,7 @@ export function initWikiAttrBox(
 // https://github.com/rehypejs/rehype
 // https://github.com/syntax-tree/mdast-util-to-hast
 
-/** Builds an `attrbox` node (hName 'aside') from merged attr data. */
+/** builds an `attrbox` node (hName 'aside') from merged attr data */
 export function buildWikiAttrBox(
   attrData: any,
   fullOpts: WikiAttrsDefaults,
@@ -166,7 +168,7 @@ export function buildWikiAttrBox(
   return attrbox;
 }
 
-/** Appends an `attr-key` node (hName 'dt') for `attrtype` to `parent`. */
+/** appends an `attr-key` node (hName 'dt') for `attrtype` to `parent` */
 export function addWikiAttrKey(
   parent: AttrGroupNode | AttrBoxListNode,
   attrtype: string | undefined,
@@ -192,7 +194,10 @@ export function addWikiAttrKey(
   parent.children.push(keyNode);
 }
 
-/** Builds the `wikiattr` anchor node (hName 'a') for one resolved attr item; shared with mdast-util-caml. */
+/**
+ * builds the `wikiattr` anchor node (hName 'a') for
+ * one resolved attr item; shared with mdast-util-caml
+ */
 export function buildWikiAttrNode(
   item: wikirefsExtension.WikiAttrData,
   cssNames: WikiAttrCssNames,
@@ -239,7 +244,7 @@ export function buildWikiAttrNode(
   } as WikiAttrNode;
 }
 
-/** Appends an `attr-val` node (hName 'dd') wrapping the item's wikiattr anchor to `parent`. */
+/** appends an `attr-val` node (hName 'dd') wrapping the item's wikiattr anchor to `parent` */
 export function addWikiAttrVal(
   parent: AttrGroupNode | AttrBoxListNode,
   attrtype: string | undefined,

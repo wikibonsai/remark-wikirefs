@@ -20,7 +20,7 @@ import type {
 import { WIKI, MEDIA } from '../util/const';
 
 
-/** The fromMarkdown extension for wikiembeds: the `wikiembed` node is the block element itself. */
+/** the fromMarkdown extension for wikiembeds: the `wikiembed` node is the block element itself */
 export function fromMarkdownWikiEmbeds(
   opts?: Partial<wikirefsExtension.WikiRefsOptions>,
 ): FromMarkdownExtension {

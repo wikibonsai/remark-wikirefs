@@ -27,7 +27,7 @@ import {
 } from '../util/const';
 
 
-// cross-line state carried on `self.containerState` (micromark restores it per line).
+/** cross-line state carried on `self.containerState` (micromark restores it per line) */
 interface WikiAttrContainerState {
   open?: boolean;        // wikiAttr enter emitted
   isListMkdn?: boolean;  // this attr expects '- [[ref]]' value lines on subsequent lines
@@ -36,7 +36,7 @@ interface WikiAttrContainerState {
 // wikiattr is a `document` (container) construct: line 1 (`key::` + value or comma list) is
 // the open tokenizer; each later `- [[ref]]` line is the continuation tokenizer, which
 // releases every other line so blockquotes, setext headings, and lists form after the attr.
-/** The micromark syntax extension for wikiattrs; `opts` is unused (parity with the others). */
+/** the micromark syntax extension for wikiattrs; `opts` is unused (parity with the others) */
 export function syntaxWikiAttrs(
   opts?: Partial<WikiRefsOptions>, // eslint-disable-line @typescript-eslint/no-unused-vars
 ): Extension {

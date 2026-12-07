@@ -38,7 +38,7 @@ function parse(mkdn: string, opts?: Opts): Uni.Node {
   });
 }
 
-// positions are parser bookkeeping, not part of the contract
+/** positions are parser bookkeeping, not part of the contract */
 function stripPositions(node: any): any {
   delete node.position;
   if (Array.isArray(node.children)) { node.children.forEach(stripPositions); }

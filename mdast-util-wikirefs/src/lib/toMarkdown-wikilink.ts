@@ -16,7 +16,10 @@ import type { WikiLinkNode } from '../util/types';
 import { WIKI } from '../util/const';
 
 
-/** The toMarkdown extension for wikilinks: a `wikilink` node back to `:linktype::[[filename#header|label]]`. */
+/**
+ * the toMarkdown extension for wikilinks: a `wikilink`
+ * node back to `:linktype::[[filename#header|label]]`
+ */
 export function toMarkdownWikiLinks(
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   opts?: Partial<wikirefsExtension.WikiRefsOptions>,

@@ -33,13 +33,15 @@ import { remarkWikiRefs } from '../../dist/index.js';
 let mockOpts: Partial<wikirefsExtension.WikiRefsOptions>;
 let i: number = 0;
 
-// entity-form equivalence:
-// rehype-stringify (stringify-entities) escapes with hex character references
-// (&#x26;) and only escapes what html REQUIRES (`>` stays literal), where the
-// spec pins the named/decimal forms of twine-utils' escapeHTML (&amp; &lt; &gt;
-// &quot; &#39;). remark's escaping is CORRECT -- only the entity FORM differs --
-// so normalize BOTH sides to one canonical form before asserting. a targeted
-// equivalent-forms mapping (not a decode/re-encode), so nothing else changes.
+/**
+ * entity-form equivalence:
+ * rehype-stringify (stringify-entities) escapes with hex character references
+ * (&#x26;) and only escapes what html REQUIRES (`>` stays literal), where the
+ * spec pins the named/decimal forms of twine-utils' escapeHTML (&amp; &lt; &gt;
+ * &quot; &#39;). remark's escaping is CORRECT -- only the entity FORM differs --
+ * so normalize BOTH sides to one canonical form before asserting. a targeted
+ * equivalent-forms mapping (not a decode/re-encode), so nothing else changes
+ */
 function normalizeEntityForm(html: string): string {
   return html.replace(/&#x26;/gi, '&amp;')
              .replace(/&#x3C;/gi, '&lt;')

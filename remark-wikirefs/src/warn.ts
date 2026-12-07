@@ -1,4 +1,5 @@
-// one-shot warning for remark versions older than 13 (the plugin needs the micromark parser)
+/** one-shot warning for remark versions older than 13 (the plugin needs the micromark parser) */
+
 export let warningIssued: boolean = false;
 
 export function remarkV13Warning(context: any): boolean {

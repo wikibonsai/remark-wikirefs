@@ -11,7 +11,10 @@ import type { WikiLinkNode } from '../util/types';
 import { WIKI } from '../util/const';
 
 
-/** The fromMarkdown extension for wikilinks: a `wikilink` node (hName 'a') with the parts in `data.item`. */
+/**
+ * the fromMarkdown extension for wikilinks: a `wikilink`
+ * node (hName 'a') with the parts in `data.item`
+ */
 export function fromMarkdownWikiLinks(
   opts?: Partial<wikirefsExtension.WikiRefsOptions>,
 ): FromMarkdownExtension {

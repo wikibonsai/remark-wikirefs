@@ -10,7 +10,7 @@ import { toMarkdownWikiLinks } from './toMarkdown-wikilink';
 import { toMarkdownWikiEmbeds } from './toMarkdown-wikiembed';
 
 
-/** One toMarkdown extension bundling the handlers of every enabled construct. */
+/** one toMarkdown extension bundling the handlers of every enabled construct */
 export function toMarkdownWikiRefs(
   opts?: Partial<wikirefsExtension.WikiRefsOptions>,
 ): ToMarkdownExtension {

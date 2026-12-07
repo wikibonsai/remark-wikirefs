@@ -8,7 +8,7 @@ import { fromMarkdownWikiLinks } from './fromMarkdown-wikilink';
 import { fromMarkdownWikiEmbeds } from './fromMarkdown-wikiembed';
 
 
-/** The fromMarkdown extensions for every enabled construct, in the order attrs, links, embeds. */
+/** the fromMarkdown extensions for every enabled construct, in the order attrs, links, embeds */
 export function fromMarkdownWikiRefs(
   opts?: Partial<wikirefsExtension.WikiRefsOptions>,
 ): FromMarkdownExtension[] {

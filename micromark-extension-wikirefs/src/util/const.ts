@@ -130,7 +130,7 @@ export function markdownBullet (code: Code): boolean {
 }
 
 // a plain enum, not `const enum`: single-file compilers (babel, esbuild) cannot inline it
-/** The micromark token names this extension emits. */
+/** the micromark token names this extension emits */
 export enum WikiRefToken {
   //                 markers for all                     //
 
@@ -194,11 +194,13 @@ export enum WikiRefToken {
 declare module 'micromark-util-types' {
   interface TokenTypeMap {
     // reftype / ref markers
+
     wikiRefTypePrefixMarker: 'wikiRefTypePrefixMarker';
     wikiRefTypeMarker: 'wikiRefTypeMarker';
     wikiLeftMarker: 'wikiLeftMarker';
     wikiRightMarker: 'wikiRightMarker';
     // wikiattr
+
     wikiAttr: 'wikiAttr';
     wikiAttrTypeTxt: 'wikiAttrTypeTxt';
     wikiAttrFileNameTxt: 'wikiAttrFileNameTxt';
@@ -206,11 +208,13 @@ declare module 'micromark-util-types' {
     wikiListBulletMarker: 'wikiListBulletMarker';
     listLineEnding: 'listLineEnding';
     // wikiattr renamed tokens (post-tokenization; see syntax-wikiattr.ts)
+
     attrBox: 'attrBox';
     wikiAttrBox: 'wikiAttrBox';
     wikiAttrKey: 'wikiAttrKey';
     wikiAttrVal: 'wikiAttrVal';
     // wikilink
+
     wikiLink: 'wikiLink';
     wikiLinkTypeTxt: 'wikiLinkTypeTxt';
     wikiLinkFileNameTxt: 'wikiLinkFileNameTxt';
@@ -219,6 +223,7 @@ declare module 'micromark-util-types' {
     wikiLinkHeaderMarker: 'wikiLinkHeaderMarker';
     wikiLinkLabelMarker: 'wikiLinkLabelMarker';
     // wikiembed
+
     wikiEmbed: 'wikiEmbed';
     wikiEmbedText: 'wikiEmbedText';
     wikiEmbedFileNameTxt: 'wikiEmbedFileNameTxt';

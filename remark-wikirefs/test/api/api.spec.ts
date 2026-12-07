@@ -21,8 +21,10 @@ import {
 
 // setup
 
-// render-side fields only — these are local API cases, not spec cases, so the
-// spec's parse-side `data` (required on WikiRefTestCase) doesn't apply.
+/**
+ * render-side fields only — these are local API cases, not spec cases, so the
+ * spec's parse-side `data` (required on WikiRefTestCase) doesn't apply
+ */
 interface APITest extends Pick<WikiRefTestCase, 'descr' | 'error' | 'opts' | 'mkdn' | 'html'> {
   plugin: Plugin;
 }

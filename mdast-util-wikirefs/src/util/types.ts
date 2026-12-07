@@ -35,6 +35,7 @@ export interface AttrBoxDataNode extends Uni.Data {
   }
 }
 
+/** the rendered attrbox: an `aside` holding the attrs' `dl`, with the attr data in `items` */
 export interface AttrBoxNode extends Uni.Parent {
   type: 'attrbox';
   children: AttrBoxListNode[];
@@ -46,6 +47,7 @@ export interface AttrBoxNode extends Uni.Parent {
   };
 }
 
+/** a `div` grouping attr keys and values */
 export interface AttrGroupNode extends Uni.Parent {
   type: 'attr-group';
   children: (AttrKeyNode | AttrValNode)[];
@@ -57,6 +59,7 @@ export interface AttrGroupNode extends Uni.Parent {
   };
 }
 
+/** the attrbox's `dl` of attr keys, values and groups */
 export interface AttrBoxListNode extends Uni.Parent {
   type: 'attrbox-list';
   children: (AttrKeyNode | AttrValNode | AttrGroupNode)[];
@@ -65,16 +68,18 @@ export interface AttrBoxListNode extends Uni.Parent {
   };
 }
 
+/** an attr type, rendered as a `dt` */
 export interface AttrKeyNode extends Uni.Parent {
   type: 'attr-key';
   children: any[]; // text node: https://github.com/syntax-tree/mdast#text
   data: {
     hName: 'dt';
-    // the attrtype's class (reftype__<slug>): the dt wears the type's color
+    /** the attrtype's class (reftype__<slug>): the dt wears the type's color */
     hProperties?: { className: string[] };
   }
 }
 
+/** an attr value, rendered as a `dd` */
 export interface AttrValNode extends Uni.Parent {
   type: 'attr-val';
   children: (WikiAttrNode | any)[]; // ...or caml's 'AttrDataPrimitive' (using 'any' to avoid importing caml)
@@ -85,6 +90,7 @@ export interface AttrValNode extends Uni.Parent {
 
 // wikiref nodes
 
+/** a wiki attr value, rendered as an `a` */
 export interface WikiAttrNode extends Uni.Parent {
   type: 'wikiattr';
   children: any[]; // text node: https://github.com/syntax-tree/mdast#text
@@ -97,6 +103,7 @@ export interface WikiAttrNode extends Uni.Parent {
 
 // wikilink
 
+/** a wikilink, rendered as an `a`, with its resolved data in `item` */
 export interface WikiLinkNode extends Uni.Parent {
   type: 'wikilink';
   children: any[]; // text node: https://github.com/syntax-tree/mdast#text
@@ -124,12 +131,13 @@ export interface WikiEmbedNode extends Uni.Parent {
   data: {
     item: wikirefsExtension.WikiEmbedData;
     midText?: boolean;
-    // set at exit: 'article' (note) | 'figure' (media)
+    /** set at exit: 'article' (note) | 'figure' (media) */
     hName?: 'article' | 'figure';
     hProperties?: any;
   }
 }
 
+/** a note embed's title `div` */
 export interface EmbedMkdnTitleNode extends Uni.Parent {
   type: 'embed-mkdn-title',
   children: any[]; // <a>
@@ -139,6 +147,7 @@ export interface EmbedMkdnTitleNode extends Uni.Parent {
   }
 }
 
+/** a note embed's link `div` */
 export interface EmbedMkdnLinkNode extends Uni.Parent {
   type: 'embed-mkdn-link';
   children: any[];  // <a>
@@ -148,6 +157,7 @@ export interface EmbedMkdnLinkNode extends Uni.Parent {
   };
 }
 
+/** a note embed's content `div` */
 export interface EmbedMkdnContentNode extends Uni.Parent {
   type: 'embed-mkdn-content',
   children: any[], // embed content...
@@ -159,6 +169,7 @@ export interface EmbedMkdnContentNode extends Uni.Parent {
 
 // media
 
+/** a media embed's `audio` element */
 export interface EmbedMediaAudioNode extends Uni.Node {
   type: 'embed-media-audio',
   data: {
@@ -167,6 +178,7 @@ export interface EmbedMediaAudioNode extends Uni.Node {
   }
 }
 
+/** a media embed's `img` element */
 export interface EmbedMediaImageNode extends Uni.Node {
   type: 'embed-media-image',
   data: {
@@ -175,6 +187,7 @@ export interface EmbedMediaImageNode extends Uni.Node {
   }
 }
 
+/** a media embed's `video` element */
 export interface EmbedMediaVideoNode extends Uni.Node {
   type: 'embed-media-video',
   data: {

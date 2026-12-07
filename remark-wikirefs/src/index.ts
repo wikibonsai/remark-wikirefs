@@ -13,13 +13,15 @@ import { remarkV13Warning } from './warn';
 type WikiRefsOpts = Partial<wikirefsExtension.WikiRefsOptions>;
 type WikiRefsTransformer = Transformer<Uni.Parent, Uni.Node>;
 
-// enrich hand-off (caml-wikiref-handoff): remark-caml renders wiki attr values as plain
-// string spans — <span class="attr string">[[target]]</span> (className [attr, string],
-// text [[target]]; the literal [[...]] is the only wiki signal, since caml-mkdn resolves
-// any bare [[x]] as wiki, never string). remark-wikirefs owns resolution, so upgrade each
-// to an <a>: valid -> href (+ doctype), zombie -> invalid + [[brackets]]. NO reftype__ on
-// the anchor: in the joint case caml owns the attrbox and the key's class rides the <dt>
-// (key__). Resolution lives on wikirefs ONLY.
+/**
+ * enrich hand-off (caml-wikiref-handoff): remark-caml renders wiki attr values as plain
+ * string spans — <span class="attr string">[[target]]</span> (className [attr, string],
+ * text [[target]]; the literal [[...]] is the only wiki signal, since caml-mkdn resolves
+ * any bare [[x]] as wiki, never string). remark-wikirefs owns resolution, so upgrade each
+ * to an <a>: valid -> href (+ doctype), zombie -> invalid + [[brackets]]. NO reftype__ on
+ * the anchor: in the joint case caml owns the attrbox and the key's class rides the <dt>
+ * (key__). Resolution lives on wikirefs ONLY
+ */
 function resolveWikiAttrMarkers(tree: Uni.Parent, opts?: WikiRefsOpts): void {
   const cssNames: any = (opts as any)?.cssNames || {};
   const attr: string = cssNames.attr || 'attr';
@@ -58,16 +60,18 @@ function hasAttrBox(tree: Uni.Parent): boolean {
   return found;
 }
 
-// wikiembed unravel (container-port design): the streaming micromark->html compiler
-// cannot hoist a MID-TEXT embed (no tree), so it emits an inline `wikiEmbedText` node
-// inside its host paragraph. here — at the tree layer, where a self-contained
-// <article>/<figure> BLOCK cannot legally live inside a <p> — we HOIST it out:
-// for each paragraph containing a mid-text wikiembed, split it into sibling nodes:
-//   [paragraph(text-before)] [wikiembed block] [paragraph(text-after)]
-// text runs are trimmed; an empty/whitespace-only run emits NO paragraph (so a
-// standalone-ish embed collapses to just the block); a punctuation-only run ('.')
-// keeps its own paragraph. STANDALONE embeds already arrive as block nodes (from the
-// document construct) and are left untouched.
+/**
+ * wikiembed unravel (container-port design): the streaming micromark->html compiler
+ * cannot hoist a MID-TEXT embed (no tree), so it emits an inline `wikiEmbedText` node
+ * inside its host paragraph. here — at the tree layer, where a self-contained
+ * <article>/<figure> BLOCK cannot legally live inside a <p> — we HOIST it out:
+ * for each paragraph containing a mid-text wikiembed, split it into sibling nodes:
+ *   [paragraph(text-before)] [wikiembed block] [paragraph(text-after)]
+ * text runs are trimmed; an empty/whitespace-only run emits NO paragraph (so a
+ * standalone-ish embed collapses to just the block); a punctuation-only run ('.')
+ * keeps its own paragraph. STANDALONE embeds already arrive as block nodes (from the
+ * document construct) and are left untouched
+ */
 function unravelWikiEmbeds(tree: Uni.Parent): void {
   const children: any[] = tree.children as any[];
   for (let i: number = 0; i < children.length; i++) {
@@ -128,7 +132,9 @@ function isWhitespaceInline(node: any): boolean {
 }
 
 
-/** The full wikirefs plugin; when remark-caml owns the attrbox, only its wiki values are resolved. */
+/**
+ * the full wikirefs plugin; when remark-caml owns the attrbox, only its wiki values are resolved
+ */
 export function remarkWikiRefs(this: Processor, opts?: WikiRefsOpts): WikiRefsTransformer {
   const data: any = this.data();
 
@@ -180,7 +186,7 @@ export function remarkWikiRefs(this: Processor, opts?: WikiRefsOpts): WikiRefsTr
   };
 }
 
-/** The wikiattrs-only plugin: attr blocks parse and render as an attrbox. */
+/** the wikiattrs-only plugin: attr blocks parse and render as an attrbox */
 export function remarkWikiAttrs(this: Processor, opts?: WikiRefsOpts): WikiRefsTransformer {
   const doRenderAttrBox: boolean = opts?.attrs?.render ?? true;
   const data: any = this.data();
@@ -215,7 +221,7 @@ export function remarkWikiAttrs(this: Processor, opts?: WikiRefsOpts): WikiRefsT
   };
 }
 
-/** The wikilinks-only plugin: inline `[[links]]` only, no tree transform. */
+/** the wikilinks-only plugin: inline `[[links]]` only, no tree transform */
 export function remarkWikiLinks(this: Processor, opts?: WikiRefsOpts): void {
   const data: any = this.data();
 
@@ -232,7 +238,7 @@ export function remarkWikiLinks(this: Processor, opts?: WikiRefsOpts): void {
   }
 }
 
-/** The wikiembeds-only plugin: `![[embeds]]`, hoisted out of their host paragraphs. */
+/** the wikiembeds-only plugin: `![[embeds]]`, hoisted out of their host paragraphs */
 export function remarkWikiEmbeds(this: Processor, opts?: WikiRefsOpts): WikiRefsTransformer {
   const data: any = this.data();
 

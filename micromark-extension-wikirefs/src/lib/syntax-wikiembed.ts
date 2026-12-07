@@ -21,7 +21,7 @@ import { WIKI, WikiRefToken } from '../util/const';
 // two constructs share the inner data tokens: a standalone `![[x]]` line is a `document`
 // (container) construct emitting `wikiEmbed` (a block, no wrapping <p>); a mid-text `![[x]]`
 // is a `text` (inline) construct emitting `wikiEmbedText` (remark hoists it to a block).
-/** The micromark syntax extension for wikiembeds; `opts` is unused (parity with the others). */
+/** the micromark syntax extension for wikiembeds; `opts` is unused (parity with the others) */
 export function syntaxWikiEmbeds(
   opts?: Partial<WikiRefsOptions>, // eslint-disable-line @typescript-eslint/no-unused-vars
 ): Extension {

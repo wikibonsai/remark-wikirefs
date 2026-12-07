@@ -16,7 +16,7 @@ import type { WikiEmbedNode } from '../util/types';
 import { WIKI } from '../util/const';
 
 
-/** The toMarkdown extension for wikiembeds: a `wikiembed` node back to `![[filename#header]]`. */
+/** the toMarkdown extension for wikiembeds: a `wikiembed` node back to `![[filename#header]]` */
 export function toMarkdownWikiEmbeds(
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   opts?: Partial<wikirefsExtension.WikiRefsOptions>,

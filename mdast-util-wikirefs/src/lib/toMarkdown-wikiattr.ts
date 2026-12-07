@@ -13,7 +13,10 @@ import * as wikirefs from '@wikibonsai/wikirefs';
 import type { AttrBoxDataNode } from '../util/types';
 
 
-/** The toMarkdown extension for wikiattrs: `attrbox-data` nodes back to attr lines (`attrs.toMarkdown`). */
+/**
+ * the toMarkdown extension for wikiattrs: `attrbox-data`
+ * nodes back to attr lines (`attrs.toMarkdown`)
+ */
 export function toMarkdownWikiAttrs(
   opts: Partial<wikirefsExtension.WikiRefsOptions> = {},
 ): ToMarkdownExtension {

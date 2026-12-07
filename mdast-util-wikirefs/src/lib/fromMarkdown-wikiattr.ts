@@ -8,7 +8,7 @@ import * as wikirefsExtension from '@wikibonsai/micromark-extension-wikirefs';
 import type { AttrBoxDataNode } from '../util/types';
 
 
-/** The fromMarkdown extension for wikiattrs: each attr block becomes an `attrbox-data` node. */
+/** the fromMarkdown extension for wikiattrs: each attr block becomes an `attrbox-data` node */
 export function fromMarkdownWikiAttrs(
   opts?: Partial<wikirefsExtension.WikiRefsOptions>,
 ): FromMarkdownExtension {

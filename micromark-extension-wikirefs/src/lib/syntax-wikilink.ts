@@ -15,7 +15,7 @@ import type { OptLink, WikiRefsOptions } from '../util/types';
 import { WIKI, WikiRefToken } from '../util/const';
 
 
-/** The micromark syntax extension for wikilinks; `links.overrideEmbeds` also claims `![[x]]`. */
+/** the micromark syntax extension for wikilinks; `links.overrideEmbeds` also claims `![[x]]` */
 export function syntaxWikiLinks(opts?: Partial<WikiRefsOptions>): Extension {
   // default opts
   const defaults: { links: Partial<OptLink> } = {

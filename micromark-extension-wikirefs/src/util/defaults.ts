@@ -12,25 +12,26 @@ import * as wikirefs from '@wikibonsai/wikirefs';
 
 // default resolvers
 
-/** Default display text for a target: its filename with hyphens as spaces. */
+/** default display text for a target: its filename with hyphens as spaces */
 export function resolveHtmlText(fname: string): string {
   return fname.replace(/-/g, ' ');
 }
 
-/** Default href for a target: `/` plus the slugified filename, keeping a media extension. */
+/** default href for a target: `/` plus the slugified filename, keeping a media extension */
 export function resolveHtmlHref(fname: string): string {
   const extname: string = wikirefs.isMedia(fname) ? path.extname(fname) : '';
   fname = fname.replace(extname, '');
   return '/' + twine.slugify(fname) + extname;
 }
 
-/** Default embed content: a placeholder string naming the embedded file. */
+/** default embed content: a placeholder string naming the embedded file */
 export function resolveEmbedContent(_env?: unknown, fname?: string): string {
   return (fname ?? '') + ' embed content';
 }
 
 // default option types and objects
 
+/** the shape `defaultsWikiRefs()` returns */
 export interface DefaultsWikiRefs {
   resolveHtmlText: (fname: string) => string;
   resolveHtmlHref: (fname: string) => string;
@@ -57,7 +58,7 @@ export interface DefaultsWikiRefs {
   },
 }
 
-/** Defaults shared by every construct: resolvers, `baseUrl`, css names, and the kind toggles. */
+/** defaults shared by every construct: resolvers, `baseUrl`, css names, and the kind toggles */
 export function defaultsWikiRefs(): DefaultsWikiRefs {
   return {
     resolveHtmlHref: resolveHtmlHref,
@@ -84,6 +85,7 @@ export function defaultsWikiRefs(): DefaultsWikiRefs {
   };
 }
 
+/** the shape `defaultsWikiAttrs()` returns */
 export interface DefaultsWikiAttrs {
   cssNames: {
     // kinds
@@ -106,7 +108,7 @@ export interface DefaultsWikiAttrs {
   },
 }
 
-/** Wikiattr defaults: attrbox css names and the `attrs` options. */
+/** wikiattr defaults: attrbox css names and the `attrs` options */
 export function defaultsWikiAttrs(): DefaultsWikiAttrs {
   return {
     cssNames: {
@@ -131,6 +133,7 @@ export function defaultsWikiAttrs(): DefaultsWikiAttrs {
   };
 }
 
+/** the shape `defaultsWikiLinks()` returns */
 export interface DefaultsWikiLinks {
   cssNames: {
     // kinds
@@ -147,7 +150,7 @@ export interface DefaultsWikiLinks {
   };
 }
 
-/** Wikilink defaults: link css names and the `links` options. */
+/** wikilink defaults: link css names and the `links` options */
 export function defaultsWikiLinks(): DefaultsWikiLinks {
   return {
     cssNames: {
@@ -166,6 +169,7 @@ export function defaultsWikiLinks(): DefaultsWikiLinks {
   };
 }
 
+/** the shape `defaultsWikiEmbeds()` returns */
 export interface DefaultsWikiEmbeds {
   resolveEmbedContent: (
     env?: unknown,
@@ -195,7 +199,7 @@ export interface DefaultsWikiEmbeds {
   },
 }
 
-/** Wikiembed defaults: the embed content resolver, embed css names, and the `embeds` options. */
+/** wikiembed defaults: the embed content resolver, embed css names, and the `embeds` options */
 export function defaultsWikiEmbeds(): DefaultsWikiEmbeds {
   return {
     resolveEmbedContent: resolveEmbedContent,

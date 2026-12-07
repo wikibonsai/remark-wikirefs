@@ -9,7 +9,9 @@ import type { DefaultsWikiRefs, DefaultsWikiAttrs }  from '../util/defaults';
 import { defaultsWikiRefs, defaultsWikiAttrs } from '../util/defaults';
 
 
-/** The micromark html extension for wikiattrs: collects attr data; the attrbox renders downstream. */
+/**
+ * the micromark html extension for wikiattrs: collects attr data; the attrbox renders downstream
+ */
 export function htmlWikiAttrs(opts?: Partial<WikiRefsOptions>): HtmlExtension {
   const fullOpts: DefaultsWikiRefs & DefaultsWikiAttrs = defu(
     opts, defaultsWikiAttrs(), defaultsWikiRefs(),

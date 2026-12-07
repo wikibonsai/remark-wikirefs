@@ -11,7 +11,7 @@ import type { DefaultsWikiRefs, DefaultsWikiLinks }  from '../util/defaults';
 import { defaultsWikiRefs, defaultsWikiLinks } from '../util/defaults';
 
 
-/** The micromark html extension for wikilinks (shapes in the README under WikiLinks). */
+/** the micromark html extension for wikilinks (shapes in the README under WikiLinks) */
 export function htmlWikiLinks(opts: Partial<WikiRefsOptions>): HtmlExtension {
   const fullOpts: DefaultsWikiRefs & DefaultsWikiLinks = defu(
     opts, defaultsWikiLinks(), defaultsWikiRefs(),

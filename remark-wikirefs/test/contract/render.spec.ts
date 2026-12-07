@@ -43,8 +43,10 @@ const bodyContent: Opts = {
   resolveEmbedContent: (): unknown => ({ type: 'paragraph', children: [{ type: 'text', value: 'body' }] }),
 };
 
-// stands in for remark-caml through the hand-off it documents: it claims the attrbox
-// (`data.attrBox`) and leaves each wiki value as a `<span class="attr string">[[target]]</span>`
+/**
+ * stands in for remark-caml through the hand-off it documents: it claims the attrbox
+ * (`data.attrBox`) and leaves each wiki value as a `<span class="attr string">[[target]]</span>`
+ */
 function attrBoxOwner(this: Processor): (tree: Uni.Parent) => void {
   (this.data() as any).attrBox = true;
   const span = (value: string): unknown => ({

@@ -25,12 +25,12 @@ import {
 // mocha's default timeout is the hang guard for the absurdly-long-input case; do
 // NOT raise it.
 
-// a local malformed case (not a spec case — carries no parse-side `data`).
+/** a local malformed case (not a spec case — carries no parse-side `data`) */
 interface MalformedTest {
   descr: string;
   plugin: Plugin;
   mkdn: string;
-  // recognizable substrings expected in the output where passthrough is established.
+  /** recognizable substrings expected in the output where passthrough is established */
   passthrough?: string[];
 }
 

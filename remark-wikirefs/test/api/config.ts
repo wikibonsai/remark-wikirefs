@@ -29,10 +29,12 @@ export interface ConfigCase {
   html: string;                       // expected html (compared newline-insensitively)
 }
 
-// build a fresh unified pipeline with `opts` over a recursive embed-content resolver (which
-// transcludes fixture bodies from wikirefs-spec's fileDataMap, with cycle detection), render
-// `mkdn`, and return the html normalized the SAME way the existing config suite compares:
-// strip newlines + drop empty <div>s (rehype emits an empty content div for a body-less embed).
+/**
+ * build a fresh unified pipeline with `opts` over a recursive embed-content resolver (which
+ * transcludes fixture bodies from wikirefs-spec's fileDataMap, with cycle detection), render
+ * `mkdn`, and return the html normalized the SAME way the existing config suite compares:
+ * strip newlines + drop empty <div>s (rehype emits an empty content div for a body-less embed)
+ */
 export function render(opts: Partial<wikirefsExtension.WikiRefsOptions>): (mkdn: string) => string {
   let cycleStack: string[];
   let processor: Processor;
@@ -67,8 +69,10 @@ export function render(opts: Partial<wikirefsExtension.WikiRefsOptions>): (mkdn:
     .replace(/<div[^>]*>\s*<\/div>/g, '');
 }
 
-// table-driven exact-html runner: fresh pipeline per case, render, assert FULL html
-// (newline-insensitive). `reason` surfaces on mismatch.
+/**
+ * table-driven exact-html runner: fresh pipeline per case, render, assert FULL html
+ * (newline-insensitive). `reason` surfaces on mismatch
+ */
 export function run(contextMsg: string, tests: ConfigCase[]): void {
   context(contextMsg, () => {
 
