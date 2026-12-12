@@ -548,6 +548,122 @@ flowchart TB
     style consumers stroke-dasharray:6 4,fill:none
 ```
 
+## API
+
+### fromMarkdown extensions
+
+#### `fromMarkdownWikiRefs()`
+
+```ts
+fromMarkdownWikiRefs(opts?: Partial<WikiRefsOptions>): FromMarkdownExtension[]
+```
+
+The fromMarkdown extensions for every enabled construct, in the order attrs, links, embeds. Pass them in `mdastExtensions`, beside micromark's `syntaxWikiRefs()`.
+
+- `opts`: the resolvers, css names and toggles (see [Options](#options)).
+- returns: one extension per enabled construct.
+
+#### `fromMarkdownWikiAttrs()`
+
+```ts
+fromMarkdownWikiAttrs(opts?: Partial<WikiRefsOptions>): FromMarkdownExtension
+```
+
+The fromMarkdown extension for wikiattrs: each attr block becomes an `attrbox-data` node.
+
+#### `fromMarkdownWikiLinks()`
+
+```ts
+fromMarkdownWikiLinks(opts?: Partial<WikiRefsOptions>): FromMarkdownExtension
+```
+
+The fromMarkdown extension for wikilinks: a `wikilink` node (hName `a`) with its parts in `data.item`.
+
+#### `fromMarkdownWikiEmbeds()`
+
+```ts
+fromMarkdownWikiEmbeds(opts?: Partial<WikiRefsOptions>): FromMarkdownExtension
+```
+
+The fromMarkdown extension for wikiembeds: the `wikiembed` node is the block element itself.
+
+### toMarkdown extensions
+
+#### `toMarkdownWikiRefs()`
+
+```ts
+toMarkdownWikiRefs(opts?: Partial<WikiRefsOptions>): ToMarkdownExtension
+```
+
+One toMarkdown extension bundling the handlers of every enabled construct.
+
+#### `toMarkdownWikiAttrs()`
+
+```ts
+toMarkdownWikiAttrs(opts?: Partial<WikiRefsOptions>): ToMarkdownExtension
+```
+
+The toMarkdown extension for wikiattrs: `attrbox-data` nodes back to attr lines, formatted by `attrs.toMarkdown`.
+
+#### `toMarkdownWikiLinks()`
+
+```ts
+toMarkdownWikiLinks(opts?: Partial<WikiRefsOptions>): ToMarkdownExtension
+```
+
+The toMarkdown extension for wikilinks: a `wikilink` node back to `:linktype::[[filename#header|label]]`.
+
+#### `toMarkdownWikiEmbeds()`
+
+```ts
+toMarkdownWikiEmbeds(opts?: Partial<WikiRefsOptions>): ToMarkdownExtension
+```
+
+The toMarkdown extension for wikiembeds: a `wikiembed` node back to `![[filename#header]]`.
+
+### Attrbox builders
+
+#### `initWikiAttrBox()`
+
+```ts
+initWikiAttrBox(tree: Uni.Node, opts?: Partial<WikiRefsOptions>): AttrBoxNode | undefined
+```
+
+Folds the tree's `attrbox-data` nodes into one attrbox node. When a caml attrbox is already in the tree, it resolves the wiki values in that one instead.
+
+- returns: the new attrbox node, or `undefined` when it filled a caml attrbox or found no attr data.
+
+#### `buildWikiAttrNode()`
+
+```ts
+buildWikiAttrNode(item: WikiAttrData, cssNames: WikiAttrCssNames): WikiAttrNode
+```
+
+Builds the `wikiattr` anchor node (hName `a`) for one resolved attr item. The caml utilities build their wiki values with it too.
+
+#### `addWikiAttrVal()`
+
+```ts
+addWikiAttrVal(
+  parent: AttrGroupNode | AttrBoxListNode,
+  attrtype: string | undefined,
+  wikiVal: WikiAttrData,
+  fullOpts: WikiAttrsDefaults,
+): void
+```
+
+Appends an `attr-val` node (hName `dd`) wrapping the item's wikiattr anchor to `parent`.
+
+### Tree walk
+
+#### `visitNodeType()`
+
+```ts
+visitNodeType(tree: Uni.Node, type: string, visitor: Visitor<N>): void
+```
+
+Walks `tree` and calls `visitor` on each node whose `type` matches.
+
 ## Options
 
 ### `mdast` Options

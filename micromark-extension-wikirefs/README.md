@@ -213,6 +213,147 @@ flowchart TB
     style consumers stroke-dasharray:6 4,fill:none
 ```
 
+## API
+
+### Syntax extensions
+
+#### `syntaxWikiRefs()`
+
+```ts
+syntaxWikiRefs(opts?: Partial<WikiRefsOptions>): Extension
+```
+
+The combined syntax extension: wikiattrs, wikilinks and wikiembeds, each included when its `enable` option is on. Pass it in micromark's `extensions`.
+
+#### `syntaxWikiAttrs()`
+
+```ts
+syntaxWikiAttrs(opts?: Partial<WikiRefsOptions>): Extension
+```
+
+The syntax extension for wikiattrs alone. `opts` is accepted like the others and unused.
+
+#### `syntaxWikiLinks()`
+
+```ts
+syntaxWikiLinks(opts?: Partial<WikiRefsOptions>): Extension
+```
+
+The syntax extension for wikilinks alone. With `links.overrideEmbeds` on, it also claims `![[x]]`.
+
+#### `syntaxWikiEmbeds()`
+
+```ts
+syntaxWikiEmbeds(opts?: Partial<WikiRefsOptions>): Extension
+```
+
+The syntax extension for wikiembeds alone. `opts` is accepted like the others and unused.
+
+### HTML extensions
+
+#### `htmlWikiRefs()`
+
+```ts
+htmlWikiRefs(opts?: Partial<WikiRefsOptions>): HtmlExtension
+```
+
+The combined html extension, each construct included when its `enable` option is on. Pass it in micromark's `htmlExtensions`, beside `syntaxWikiRefs()`.
+
+- `opts`: the resolvers, css names and toggles (see [Options](#options)), layered over the defaults.
+- returns: one `HtmlExtension` combining the enabled constructs.
+
+#### `htmlWikiAttrs()`
+
+```ts
+htmlWikiAttrs(opts?: Partial<WikiRefsOptions>): HtmlExtension
+```
+
+The html extension for wikiattrs. It collects the attr data; the attrbox renders downstream, not at the micromark level.
+
+#### `htmlWikiLinks()`
+
+```ts
+htmlWikiLinks(opts?: Partial<WikiRefsOptions>): HtmlExtension
+```
+
+The html extension for wikilinks: each renders as an `<a>` (shapes under [WikiLinks](#wikilinks)).
+
+#### `htmlWikiEmbeds()`
+
+```ts
+htmlWikiEmbeds(opts?: Partial<WikiRefsOptions>): HtmlExtension
+```
+
+The html extension for wikiembeds: a note embed renders as an `<article>`, a media embed as a `<figure>` (shapes under [WikiEmbeds](#wikiembeds)).
+
+### Default options
+
+#### `defaultsWikiRefs()`
+
+```ts
+defaultsWikiRefs(): DefaultsWikiRefs
+```
+
+Returns the defaults every construct shares: the resolvers, `baseUrl`, the wiki css names and the `enable` toggles.
+
+#### `defaultsWikiAttrs()`
+
+```ts
+defaultsWikiAttrs(): DefaultsWikiAttrs
+```
+
+Returns the wikiattr defaults: the attrbox css names and the `attrs` options.
+
+#### `defaultsWikiLinks()`
+
+```ts
+defaultsWikiLinks(): DefaultsWikiLinks
+```
+
+Returns the wikilink defaults: the link css names and the `links` options.
+
+#### `defaultsWikiEmbeds()`
+
+```ts
+defaultsWikiEmbeds(): DefaultsWikiEmbeds
+```
+
+Returns the wikiembed defaults: the embed content resolver, the embed css names and the `embeds` options.
+
+#### `resolveHtmlText()`
+
+```ts
+resolveHtmlText(fname: string): string
+```
+
+The default display text for a target: its filename with hyphens as spaces.
+
+#### `resolveHtmlHref()`
+
+```ts
+resolveHtmlHref(fname: string): string
+```
+
+The default href for a target: `/` plus the slugified filename, keeping a media extension.
+
+#### `resolveEmbedContent()`
+
+```ts
+resolveEmbedContent(_env?: unknown, fname?: string): string
+```
+
+The default embed content: a placeholder string, the filename followed by ` embed content`.
+
+### Token names
+
+#### `WikiRefToken`
+
+```ts
+WikiRefToken: enum { wikiAttr = 'wikiAttr', wikiLink = 'wikiLink', ... }
+```
+
+The micromark token names the syntax extensions emit, each keyed by itself (see [Tokens](#tokens)).
+
 ## Options
 
 It is strongly recommended to provide the following options for best linking results:

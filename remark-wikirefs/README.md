@@ -434,6 +434,43 @@ flowchart TB
     style consumers stroke-dasharray:6 4,fill:none
 ```
 
+## API
+
+### `remarkWikiRefs()`
+
+```ts
+remarkWikiRefs(this: Processor, opts?: Partial<WikiRefsOptions>): Transformer
+```
+
+The full wikirefs plugin: wikiattrs, wikilinks and wikiembeds, each included when its `enable` option is on. Pass it to `unified().use()`. When remark-caml owns the attrbox, it resolves only the attrbox's wiki values.
+
+- `opts`: the resolvers, css names and toggles (see [Options](#options)).
+- returns: the tree transformer. It hoists embeds out of their paragraphs and places the attrbox first in the tree.
+
+### `remarkWikiAttrs()`
+
+```ts
+remarkWikiAttrs(this: Processor, opts?: Partial<WikiRefsOptions>): Transformer
+```
+
+The wikiattrs plugin alone: attr blocks parse and render as an attrbox.
+
+### `remarkWikiLinks()`
+
+```ts
+remarkWikiLinks(this: Processor, opts?: Partial<WikiRefsOptions>): void
+```
+
+The wikilinks plugin alone: inline `[[links]]` only, with no tree transform.
+
+### `remarkWikiEmbeds()`
+
+```ts
+remarkWikiEmbeds(this: Processor, opts?: Partial<WikiRefsOptions>): Transformer
+```
+
+The wikiembeds plugin alone: `![[embeds]]`, hoisted out of their host paragraphs.
+
 ## Options
 
 ```js
