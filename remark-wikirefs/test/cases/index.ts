@@ -11,4 +11,4 @@ export {
   mdastWikiLinkTypedCases,
   mdastWikiLinkUntypedCases,
   mdastBuilderCases,
-} from '../../mdast-util-wikirefs/test/cases/index.js';
+} from '../../../mdast-util-wikirefs/test/cases/index.js';
