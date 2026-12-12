@@ -16,11 +16,11 @@ import { WIKI } from '../util/const';
  * node (hName 'a') with the parts in `data.item`
  */
 export function fromMarkdownWikiLinks(
-  opts?: Partial<wikirefsExtension.WikiRefsOptions>,
+  opts?: wikirefsExtension.WikiRefsOptionOverrides,
 ): FromMarkdownExtension {
-  const fullOpts: wikirefsExtension.DefaultsWikiRefs & wikirefsExtension.DefaultsWikiLinks = defu(
+  const fullOpts: wikirefsExtension.FullDefaultsWikiLinks = defu(
     opts, wikirefsExtension.defaultsWikiLinks(), wikirefsExtension.defaultsWikiRefs(),
-  ) as wikirefsExtension.DefaultsWikiRefs & wikirefsExtension.DefaultsWikiLinks;
+  ) as wikirefsExtension.FullDefaultsWikiLinks;
 
   // note: enter/exit keys should match a token name
   return {

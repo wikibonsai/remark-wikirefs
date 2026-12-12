@@ -439,7 +439,7 @@ flowchart TB
 ### `remarkWikiRefs()`
 
 ```ts
-remarkWikiRefs(this: Processor, opts?: Partial<WikiRefsOptions>): Transformer
+remarkWikiRefs(this: Processor, opts?: WikiRefsOptionOverrides): Transformer
 ```
 
 The full wikirefs plugin: wikiattrs, wikilinks and wikiembeds, each included when its `enable` option is on. Pass it to `unified().use()`. When remark-caml owns the attrbox, it resolves only the attrbox's wiki values.
@@ -450,7 +450,7 @@ The full wikirefs plugin: wikiattrs, wikilinks and wikiembeds, each included whe
 ### `remarkWikiAttrs()`
 
 ```ts
-remarkWikiAttrs(this: Processor, opts?: Partial<WikiRefsOptions>): Transformer
+remarkWikiAttrs(this: Processor, opts?: WikiRefsOptionOverrides): Transformer
 ```
 
 The wikiattrs plugin alone: attr blocks parse and render as an attrbox.
@@ -458,7 +458,7 @@ The wikiattrs plugin alone: attr blocks parse and render as an attrbox.
 ### `remarkWikiLinks()`
 
 ```ts
-remarkWikiLinks(this: Processor, opts?: Partial<WikiRefsOptions>): void
+remarkWikiLinks(this: Processor, opts?: WikiRefsOptionOverrides): void
 ```
 
 The wikilinks plugin alone: inline `[[links]]` only, with no tree transform.
@@ -466,7 +466,7 @@ The wikilinks plugin alone: inline `[[links]]` only, with no tree transform.
 ### `remarkWikiEmbeds()`
 
 ```ts
-remarkWikiEmbeds(this: Processor, opts?: Partial<WikiRefsOptions>): Transformer
+remarkWikiEmbeds(this: Processor, opts?: WikiRefsOptionOverrides): Transformer
 ```
 
 The wikiembeds plugin alone: `![[embeds]]`, hoisted out of their host paragraphs.

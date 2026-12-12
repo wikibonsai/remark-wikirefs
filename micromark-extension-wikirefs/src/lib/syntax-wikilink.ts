@@ -11,19 +11,19 @@ import {
 
 import * as wikirefs from '@wikibonsai/wikirefs';
 
-import type { OptLink, WikiRefsOptions } from '../util/types';
+import type { OptLinkOverrides, WikiRefsOptionOverrides } from '../util/types';
 import { WIKI, WikiRefToken } from '../util/const';
 
 
 /** the micromark syntax extension for wikilinks; `links.overrideEmbeds` also claims `![[x]]` */
-export function syntaxWikiLinks(opts?: Partial<WikiRefsOptions>): Extension {
+export function syntaxWikiLinks(opts?: WikiRefsOptionOverrides): Extension {
   // default opts
-  const defaults: { links: Partial<OptLink> } = {
+  const defaults: { links: OptLinkOverrides } = {
     links: {
       overrideEmbeds: false,
     },
   };
-  const fullOpts: { links: Partial<OptLink> } = defu(opts, defaults) as { links: Partial<OptLink> };
+  const fullOpts: { links: OptLinkOverrides } = defu(opts, defaults) as { links: OptLinkOverrides };
 
   // hooks
   // default

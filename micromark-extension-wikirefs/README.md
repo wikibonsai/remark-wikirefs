@@ -220,7 +220,7 @@ flowchart TB
 #### `syntaxWikiRefs()`
 
 ```ts
-syntaxWikiRefs(opts?: Partial<WikiRefsOptions>): Extension
+syntaxWikiRefs(opts?: WikiRefsOptionOverrides): Extension
 ```
 
 The combined syntax extension: wikiattrs, wikilinks and wikiembeds, each included when its `enable` option is on. Pass it in micromark's `extensions`.
@@ -228,7 +228,7 @@ The combined syntax extension: wikiattrs, wikilinks and wikiembeds, each include
 #### `syntaxWikiAttrs()`
 
 ```ts
-syntaxWikiAttrs(opts?: Partial<WikiRefsOptions>): Extension
+syntaxWikiAttrs(opts?: WikiRefsOptionOverrides): Extension
 ```
 
 The syntax extension for wikiattrs alone. `opts` is accepted like the others and unused.
@@ -236,7 +236,7 @@ The syntax extension for wikiattrs alone. `opts` is accepted like the others and
 #### `syntaxWikiLinks()`
 
 ```ts
-syntaxWikiLinks(opts?: Partial<WikiRefsOptions>): Extension
+syntaxWikiLinks(opts?: WikiRefsOptionOverrides): Extension
 ```
 
 The syntax extension for wikilinks alone. With `links.overrideEmbeds` on, it also claims `![[x]]`.
@@ -244,7 +244,7 @@ The syntax extension for wikilinks alone. With `links.overrideEmbeds` on, it als
 #### `syntaxWikiEmbeds()`
 
 ```ts
-syntaxWikiEmbeds(opts?: Partial<WikiRefsOptions>): Extension
+syntaxWikiEmbeds(opts?: WikiRefsOptionOverrides): Extension
 ```
 
 The syntax extension for wikiembeds alone. `opts` is accepted like the others and unused.
@@ -254,7 +254,7 @@ The syntax extension for wikiembeds alone. `opts` is accepted like the others an
 #### `htmlWikiRefs()`
 
 ```ts
-htmlWikiRefs(opts?: Partial<WikiRefsOptions>): HtmlExtension
+htmlWikiRefs(opts?: WikiRefsOptionOverrides): HtmlExtension
 ```
 
 The combined html extension, each construct included when its `enable` option is on. Pass it in micromark's `htmlExtensions`, beside `syntaxWikiRefs()`.
@@ -265,7 +265,7 @@ The combined html extension, each construct included when its `enable` option is
 #### `htmlWikiAttrs()`
 
 ```ts
-htmlWikiAttrs(opts?: Partial<WikiRefsOptions>): HtmlExtension
+htmlWikiAttrs(opts?: WikiRefsOptionOverrides): HtmlExtension
 ```
 
 The html extension for wikiattrs. It collects the attr data; the attrbox renders downstream, not at the micromark level.
@@ -273,7 +273,7 @@ The html extension for wikiattrs. It collects the attr data; the attrbox renders
 #### `htmlWikiLinks()`
 
 ```ts
-htmlWikiLinks(opts?: Partial<WikiRefsOptions>): HtmlExtension
+htmlWikiLinks(opts?: WikiRefsOptionOverrides): HtmlExtension
 ```
 
 The html extension for wikilinks: each renders as an `<a>` (shapes under [WikiLinks](#wikilinks)).
@@ -281,7 +281,7 @@ The html extension for wikilinks: each renders as an `<a>` (shapes under [WikiLi
 #### `htmlWikiEmbeds()`
 
 ```ts
-htmlWikiEmbeds(opts?: Partial<WikiRefsOptions>): HtmlExtension
+htmlWikiEmbeds(opts?: WikiRefsOptionOverrides): HtmlExtension
 ```
 
 The html extension for wikiembeds: a note embed renders as an `<article>`, a media embed as a `<figure>` (shapes under [WikiEmbeds](#wikiembeds)).
@@ -302,7 +302,7 @@ Returns the defaults every construct shares: the resolvers, `baseUrl`, the wiki 
 defaultsWikiAttrs(): DefaultsWikiAttrs
 ```
 
-Returns the wikiattr defaults: the attrbox css names and the `attrs` options.
+Returns the wikiattr defaults: the attrbox css names and the `attrs` options. Layered over `defaultsWikiRefs()`, they make a `FullDefaultsWikiAttrs`.
 
 #### `defaultsWikiLinks()`
 
@@ -310,7 +310,7 @@ Returns the wikiattr defaults: the attrbox css names and the `attrs` options.
 defaultsWikiLinks(): DefaultsWikiLinks
 ```
 
-Returns the wikilink defaults: the link css names and the `links` options.
+Returns the wikilink defaults: the link css names and the `links` options. Layered over `defaultsWikiRefs()`, they make a `FullDefaultsWikiLinks`.
 
 #### `defaultsWikiEmbeds()`
 
@@ -318,7 +318,7 @@ Returns the wikilink defaults: the link css names and the `links` options.
 defaultsWikiEmbeds(): DefaultsWikiEmbeds
 ```
 
-Returns the wikiembed defaults: the embed content resolver, the embed css names and the `embeds` options.
+Returns the wikiembed defaults: the embed content resolver, the embed css names and the `embeds` options. Layered over `defaultsWikiRefs()`, they make a `FullDefaultsWikiEmbeds`.
 
 #### `resolveHtmlText()`
 
@@ -353,6 +353,27 @@ WikiRefToken: enum { wikiAttr = 'wikiAttr', wikiLink = 'wikiLink', ... }
 ```
 
 The micromark token names the syntax extensions emit, each keyed by itself (see [Tokens](#tokens)).
+
+### Option types
+
+#### `WikiRefsOptionOverrides`
+
+```ts
+interface WikiRefsOptionOverrides {
+  resolveHtmlHref?: (fname: string) => string | undefined;
+  resolveHtmlText?: (fname: string) => string | undefined;
+  resolveDocType?: (fname: string) => string | undefined;
+  resolveMkdnHeader?: (fname: string, header: string) => boolean | undefined;
+  resolveEmbedContent?: (env: any, fname: string, hText?: string | undefined) => string | any | undefined;
+  baseUrl?: string;
+  cssNames?: OptCssNameOverrides;
+  attrs?: OptAttrOverrides | OptAttrToMkdnOverrides;
+  links?: OptLink;
+  embeds?: OptEmbed;
+}
+```
+
+The options every extension takes: each `WikiRefsOptions` field, optional, and an unset one keeps its default. Each nested options type has a twin with every field optional: `OptCssNameOverrides`, `OptAttrOverrides`, `OptLinkOverrides`, `OptEmbedOverrides`, `OptAttrToMkdnOverrides`, and `OptToMarkdownOverrides` for `attrs.toMarkdown`.
 
 ## Options
 

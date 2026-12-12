@@ -7,10 +7,15 @@ import {
 } from './patch-visit-util.js';
 
 
+/** a unist node whose `type` is `S` */
+export interface NodeOfType<S extends string> extends Uni.Node {
+  type: S;
+}
+
 /**
  * Visit a specific type of node.
  */
-export function visitNodeType<S extends string, N extends Uni.Node & { type: S }>(
+export function visitNodeType<S extends string, N extends NodeOfType<S>>(
   tree: Uni.Node,
   type: S,
   visitor: Visitor<N>,

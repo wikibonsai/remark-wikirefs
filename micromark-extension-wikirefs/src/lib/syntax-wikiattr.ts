@@ -18,7 +18,7 @@ import { factorySpace } from 'micromark-factory-space';
 
 import * as wikirefs from '@wikibonsai/wikirefs';
 
-import type { WikiRefsOptions } from '../util/types';
+import type { WikiRefsOptionOverrides } from '../util/types';
 import {
   markdownBullet,
   refTypeUsableCharCodes,
@@ -38,7 +38,7 @@ interface WikiAttrContainerState {
 // releases every other line so blockquotes, setext headings, and lists form after the attr.
 /** the micromark syntax extension for wikiattrs; `opts` is unused (parity with the others) */
 export function syntaxWikiAttrs(
-  opts?: Partial<WikiRefsOptions>, // eslint-disable-line @typescript-eslint/no-unused-vars
+  opts?: WikiRefsOptionOverrides, // eslint-disable-line @typescript-eslint/no-unused-vars
 ): Extension {
 
   const document: ConstructRecord = {} as ConstructRecord;

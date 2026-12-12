@@ -3,7 +3,6 @@ import type {
   ConstructName,
   Context,
   Handle,
-  Handlers,
   SafeOptions,
   Options as ToMarkdownExtension,
 } from 'mdast-util-to-markdown';
@@ -19,7 +18,7 @@ import { WIKI } from '../util/const';
 /** the toMarkdown extension for wikiembeds: a `wikiembed` node back to `![[filename#header]]` */
 export function toMarkdownWikiEmbeds(
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  opts?: Partial<wikirefsExtension.WikiRefsOptions>,
+  opts?: wikirefsExtension.WikiRefsOptionOverrides,
 ): ToMarkdownExtension {
   return {
     // TODO: I don't fully understand what this does, but I did my
@@ -38,7 +37,7 @@ export function toMarkdownWikiEmbeds(
 
       // note: name should match 'Node.type'
       [WIKI.EMBED]: handler as Handle,
-    } as Partial<Handlers>,
+    } as ToMarkdownExtension['handlers'],
   };
 
   function handler(

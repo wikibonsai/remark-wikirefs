@@ -555,7 +555,7 @@ flowchart TB
 #### `fromMarkdownWikiRefs()`
 
 ```ts
-fromMarkdownWikiRefs(opts?: Partial<WikiRefsOptions>): FromMarkdownExtension[]
+fromMarkdownWikiRefs(opts?: WikiRefsOptionOverrides): FromMarkdownExtension[]
 ```
 
 The fromMarkdown extensions for every enabled construct, in the order attrs, links, embeds. Pass them in `mdastExtensions`, beside micromark's `syntaxWikiRefs()`.
@@ -566,7 +566,7 @@ The fromMarkdown extensions for every enabled construct, in the order attrs, lin
 #### `fromMarkdownWikiAttrs()`
 
 ```ts
-fromMarkdownWikiAttrs(opts?: Partial<WikiRefsOptions>): FromMarkdownExtension
+fromMarkdownWikiAttrs(opts?: WikiRefsOptionOverrides): FromMarkdownExtension
 ```
 
 The fromMarkdown extension for wikiattrs: each attr block becomes an `attrbox-data` node.
@@ -574,7 +574,7 @@ The fromMarkdown extension for wikiattrs: each attr block becomes an `attrbox-da
 #### `fromMarkdownWikiLinks()`
 
 ```ts
-fromMarkdownWikiLinks(opts?: Partial<WikiRefsOptions>): FromMarkdownExtension
+fromMarkdownWikiLinks(opts?: WikiRefsOptionOverrides): FromMarkdownExtension
 ```
 
 The fromMarkdown extension for wikilinks: a `wikilink` node (hName `a`) with its parts in `data.item`.
@@ -582,7 +582,7 @@ The fromMarkdown extension for wikilinks: a `wikilink` node (hName `a`) with its
 #### `fromMarkdownWikiEmbeds()`
 
 ```ts
-fromMarkdownWikiEmbeds(opts?: Partial<WikiRefsOptions>): FromMarkdownExtension
+fromMarkdownWikiEmbeds(opts?: WikiRefsOptionOverrides): FromMarkdownExtension
 ```
 
 The fromMarkdown extension for wikiembeds: the `wikiembed` node is the block element itself.
@@ -592,7 +592,7 @@ The fromMarkdown extension for wikiembeds: the `wikiembed` node is the block ele
 #### `toMarkdownWikiRefs()`
 
 ```ts
-toMarkdownWikiRefs(opts?: Partial<WikiRefsOptions>): ToMarkdownExtension
+toMarkdownWikiRefs(opts?: WikiRefsOptionOverrides): ToMarkdownExtension
 ```
 
 One toMarkdown extension bundling the handlers of every enabled construct.
@@ -600,7 +600,7 @@ One toMarkdown extension bundling the handlers of every enabled construct.
 #### `toMarkdownWikiAttrs()`
 
 ```ts
-toMarkdownWikiAttrs(opts?: Partial<WikiRefsOptions>): ToMarkdownExtension
+toMarkdownWikiAttrs(opts?: WikiRefsOptionOverrides): ToMarkdownExtension
 ```
 
 The toMarkdown extension for wikiattrs: `attrbox-data` nodes back to attr lines, formatted by `attrs.toMarkdown`.
@@ -608,7 +608,7 @@ The toMarkdown extension for wikiattrs: `attrbox-data` nodes back to attr lines,
 #### `toMarkdownWikiLinks()`
 
 ```ts
-toMarkdownWikiLinks(opts?: Partial<WikiRefsOptions>): ToMarkdownExtension
+toMarkdownWikiLinks(opts?: WikiRefsOptionOverrides): ToMarkdownExtension
 ```
 
 The toMarkdown extension for wikilinks: a `wikilink` node back to `:linktype::[[filename#header|label]]`.
@@ -616,7 +616,7 @@ The toMarkdown extension for wikilinks: a `wikilink` node back to `:linktype::[[
 #### `toMarkdownWikiEmbeds()`
 
 ```ts
-toMarkdownWikiEmbeds(opts?: Partial<WikiRefsOptions>): ToMarkdownExtension
+toMarkdownWikiEmbeds(opts?: WikiRefsOptionOverrides): ToMarkdownExtension
 ```
 
 The toMarkdown extension for wikiembeds: a `wikiembed` node back to `![[filename#header]]`.
@@ -626,7 +626,7 @@ The toMarkdown extension for wikiembeds: a `wikiembed` node back to `![[filename
 #### `initWikiAttrBox()`
 
 ```ts
-initWikiAttrBox(tree: Uni.Node, opts?: Partial<WikiRefsOptions>): AttrBoxNode | undefined
+initWikiAttrBox(tree: Uni.Node, opts?: WikiRefsOptionOverrides): AttrBoxNode | undefined
 ```
 
 Folds the tree's `attrbox-data` nodes into one attrbox node. When a caml attrbox is already in the tree, it resolves the wiki values in that one instead.

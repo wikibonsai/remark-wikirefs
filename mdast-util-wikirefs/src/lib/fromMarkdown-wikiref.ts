@@ -10,12 +10,12 @@ import { fromMarkdownWikiEmbeds } from './fromMarkdown-wikiembed';
 
 /** the fromMarkdown extensions for every enabled construct, in the order attrs, links, embeds */
 export function fromMarkdownWikiRefs(
-  opts?: Partial<wikirefsExtension.WikiRefsOptions>,
+  opts?: wikirefsExtension.WikiRefsOptionOverrides,
 ): FromMarkdownExtension[] {
   const fullOpts: wikirefsExtension.DefaultsWikiRefs =
     defu(opts, wikirefsExtension.defaultsWikiRefs()) as wikirefsExtension.DefaultsWikiRefs;
-  const constructOpts: Partial<wikirefsExtension.WikiRefsOptions> =
-    fullOpts as Partial<wikirefsExtension.WikiRefsOptions>;
+  const constructOpts: wikirefsExtension.WikiRefsOptionOverrides =
+    fullOpts as wikirefsExtension.WikiRefsOptionOverrides;
 
   const wikiRefsPlugins: FromMarkdownExtension[] = [] as FromMarkdownExtension[];
   if (fullOpts.attrs && fullOpts.attrs.enable) {

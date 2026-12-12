@@ -3,7 +3,6 @@ import type {
   ConstructName,
   Context,
   Handle,
-  Handlers,
   SafeOptions,
   Options as ToMarkdownExtension,
 } from 'mdast-util-to-markdown';
@@ -22,7 +21,7 @@ import { WIKI } from '../util/const';
  */
 export function toMarkdownWikiLinks(
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  opts?: Partial<wikirefsExtension.WikiRefsOptions>,
+  opts?: wikirefsExtension.WikiRefsOptionOverrides,
 ): ToMarkdownExtension {
   return {
     // TODO: I don't fully understand what this does, but I did my
@@ -44,7 +43,7 @@ export function toMarkdownWikiLinks(
       // the invalid-header sibling anchor is RENDER-only; the wikilink node
       // itself serializes the full [[file#header]] text
       wikiHeaderInvalid: ((): string => '') as unknown as Handle,
-    } as Partial<Handlers>,
+    } as ToMarkdownExtension['handlers'],
   };
 
   function handler(

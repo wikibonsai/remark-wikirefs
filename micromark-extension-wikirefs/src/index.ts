@@ -29,6 +29,9 @@ export type {
   DefaultsWikiEmbeds,
   DefaultsWikiLinks,
   DefaultsWikiRefs,
+  FullDefaultsWikiAttrs,
+  FullDefaultsWikiEmbeds,
+  FullDefaultsWikiLinks,
 } from './util/defaults';
 export { WikiRefToken } from './util/const';
 
@@ -42,13 +45,20 @@ export type {
   AttrData,
   AttrDataItem,
   OptAttr,
+  OptAttrOverrides,
   OptAttrToMkdn,
+  OptAttrToMkdnOverrides,
+  OptCssNameOverrides,
   OptCssNames,
   OptEmbed,
+  OptEmbedOverrides,
   OptLink,
+  OptLinkOverrides,
   OptToMarkdown,
+  OptToMarkdownOverrides,
   WikiAttrData,
   WikiEmbedData,
   WikiLinkData,
+  WikiRefsOptionOverrides,
   WikiRefsOptions,
 } from './util/types';

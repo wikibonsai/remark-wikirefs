@@ -6,16 +6,16 @@ import type { Token } from 'micromark/dev/lib/initialize/document';
 import * as twine from '@wikibonsai/twine-utils';
 import * as wikirefs from '@wikibonsai/wikirefs';
 
-import type { WikiLinkData, WikiRefsOptions } from '../util/types';
-import type { DefaultsWikiRefs, DefaultsWikiLinks }  from '../util/defaults';
+import type { WikiLinkData, WikiRefsOptionOverrides } from '../util/types';
+import type { FullDefaultsWikiLinks } from '../util/defaults';
 import { defaultsWikiRefs, defaultsWikiLinks } from '../util/defaults';
 
 
 /** the micromark html extension for wikilinks (shapes in the README under WikiLinks) */
-export function htmlWikiLinks(opts?: Partial<WikiRefsOptions>): HtmlExtension {
-  const fullOpts: DefaultsWikiRefs & DefaultsWikiLinks = defu(
+export function htmlWikiLinks(opts?: WikiRefsOptionOverrides): HtmlExtension {
+  const fullOpts: FullDefaultsWikiLinks = defu(
     opts, defaultsWikiLinks(), defaultsWikiRefs(),
-  ) as DefaultsWikiRefs & DefaultsWikiLinks;
+  ) as FullDefaultsWikiLinks;
 
   // note: enter/exit keys should match a token name
   return {

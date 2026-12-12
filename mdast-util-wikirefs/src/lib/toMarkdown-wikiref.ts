@@ -12,12 +12,12 @@ import { toMarkdownWikiEmbeds } from './toMarkdown-wikiembed';
 
 /** one toMarkdown extension bundling the handlers of every enabled construct */
 export function toMarkdownWikiRefs(
-  opts?: Partial<wikirefsExtension.WikiRefsOptions>,
+  opts?: wikirefsExtension.WikiRefsOptionOverrides,
 ): ToMarkdownExtension {
   const fullOpts: wikirefsExtension.DefaultsWikiRefs =
     defu(opts, wikirefsExtension.defaultsWikiRefs()) as wikirefsExtension.DefaultsWikiRefs;
-  const constructOpts: Partial<wikirefsExtension.WikiRefsOptions> =
-    fullOpts as Partial<wikirefsExtension.WikiRefsOptions>;
+  const constructOpts: wikirefsExtension.WikiRefsOptionOverrides =
+    fullOpts as wikirefsExtension.WikiRefsOptionOverrides;
 
   const wikiRefsPlugins: ToMarkdownExtension[] = [] as ToMarkdownExtension[];
   if (fullOpts.attrs && fullOpts.attrs.enable) {

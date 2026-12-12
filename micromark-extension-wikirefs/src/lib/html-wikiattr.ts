@@ -4,18 +4,18 @@ import { defu } from 'defu';
 import type { CompileContext, HtmlExtension } from 'micromark-util-types';
 import { Token } from 'micromark/lib/create-tokenizer';
 
-import type { AttrData, WikiAttrData, WikiRefsOptions } from '../util/types';
-import type { DefaultsWikiRefs, DefaultsWikiAttrs }  from '../util/defaults';
+import type { AttrData, WikiAttrData, WikiRefsOptionOverrides } from '../util/types';
+import type { FullDefaultsWikiAttrs } from '../util/defaults';
 import { defaultsWikiRefs, defaultsWikiAttrs } from '../util/defaults';
 
 
 /**
  * the micromark html extension for wikiattrs: collects attr data; the attrbox renders downstream
  */
-export function htmlWikiAttrs(opts?: Partial<WikiRefsOptions>): HtmlExtension {
-  const fullOpts: DefaultsWikiRefs & DefaultsWikiAttrs = defu(
+export function htmlWikiAttrs(opts?: WikiRefsOptionOverrides): HtmlExtension {
+  const fullOpts: FullDefaultsWikiAttrs = defu(
     opts, defaultsWikiAttrs(), defaultsWikiRefs(),
-  ) as DefaultsWikiRefs & DefaultsWikiAttrs;
+  ) as FullDefaultsWikiAttrs;
 
   // note: enter/exit keys should match a token name (see 'cross-module.spec.ts')
   return {

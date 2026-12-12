@@ -19,8 +19,6 @@ import type {
 import { WIKI } from '../util/const';
 
 
-type WikiAttrsDefaults = wikirefsExtension.DefaultsWikiRefs & wikirefsExtension.DefaultsWikiAttrs;
-
 /** css class names a wikiattr anchor node carries */
 export interface WikiAttrCssNames {
   attr: string;
@@ -34,12 +32,12 @@ export interface WikiAttrCssNames {
  */
 export function initWikiAttrBox(
   tree: Uni.Node,
-  opts?: Partial<wikirefsExtension.WikiRefsOptions>,
+  opts?: wikirefsExtension.WikiRefsOptionOverrides,
 ): AttrBoxNode | undefined {
   // options
-  const fullOpts: WikiAttrsDefaults = defu(
+  const fullOpts: wikirefsExtension.FullDefaultsWikiAttrs = defu(
     opts, wikirefsExtension.defaultsWikiAttrs(), wikirefsExtension.defaultsWikiRefs(),
-  ) as WikiAttrsDefaults;
+  ) as wikirefsExtension.FullDefaultsWikiAttrs;
   // todo: should i be making node assertions...?
   //       https://github.com/syntax-tree/unist-util-is#isnode-test-index-parent-context
   // test for primitive caml attrs
@@ -126,7 +124,7 @@ export function initWikiAttrBox(
 /** builds an `attrbox` node (hName 'aside') from merged attr data */
 export function buildWikiAttrBox(
   attrData: any,
-  fullOpts: WikiAttrsDefaults,
+  fullOpts: wikirefsExtension.FullDefaultsWikiAttrs,
 ): AttrBoxNode | undefined {
   // init
   const attrbox: AttrBoxNode = {
@@ -174,7 +172,7 @@ export function buildWikiAttrBox(
 export function addWikiAttrKey(
   parent: AttrGroupNode | AttrBoxListNode,
   attrtype: string | undefined,
-  fullOpts: WikiAttrsDefaults,
+  fullOpts: wikirefsExtension.FullDefaultsWikiAttrs,
 ): void {
   const attrType: string | undefined = attrtype ? attrtype : undefined;
   // the attrtype's class rides the dt (dt = relation color, dd > a = target
@@ -251,7 +249,7 @@ export function addWikiAttrVal(
   parent: AttrGroupNode | AttrBoxListNode,
   attrtype: string | undefined,
   wikiVal: wikirefsExtension.WikiAttrData,
-  fullOpts: WikiAttrsDefaults,
+  fullOpts: wikirefsExtension.FullDefaultsWikiAttrs,
 ): void {
   const wikiNode: WikiAttrNode = buildWikiAttrNode(wikiVal, fullOpts.cssNames);
   const valNode: AttrValNode = {

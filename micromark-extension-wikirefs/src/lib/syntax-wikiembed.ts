@@ -14,7 +14,7 @@ import {
 
 import * as wikirefs from '@wikibonsai/wikirefs';
 
-import type { WikiRefsOptions } from '../util/types';
+import type { WikiRefsOptionOverrides } from '../util/types';
 import { WIKI, WikiRefToken } from '../util/const';
 
 
@@ -23,7 +23,7 @@ import { WIKI, WikiRefToken } from '../util/const';
 // is a `text` (inline) construct emitting `wikiEmbedText` (remark hoists it to a block).
 /** the micromark syntax extension for wikiembeds; `opts` is unused (parity with the others) */
 export function syntaxWikiEmbeds(
-  opts?: Partial<WikiRefsOptions>, // eslint-disable-line @typescript-eslint/no-unused-vars
+  opts?: WikiRefsOptionOverrides, // eslint-disable-line @typescript-eslint/no-unused-vars
 ): Extension {
   const standalone: Construct = {
     name: WIKI.EMBED,

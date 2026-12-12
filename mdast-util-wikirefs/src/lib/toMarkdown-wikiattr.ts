@@ -1,7 +1,4 @@
-import type {
-  Handlers,
-  Options as ToMarkdownExtension,
-} from 'mdast-util-to-markdown';
+import type { Options as ToMarkdownExtension } from 'mdast-util-to-markdown';
 import type { ConstructName, Context, Handle, SafeOptions } from 'mdast-util-to-markdown';
 import { defu } from 'defu';
 import * as Uni from 'unist';
@@ -18,11 +15,11 @@ import type { AttrBoxDataNode } from '../util/types';
  * nodes back to attr lines (`attrs.toMarkdown`)
  */
 export function toMarkdownWikiAttrs(
-  opts: Partial<wikirefsExtension.WikiRefsOptions> = {},
+  opts: wikirefsExtension.WikiRefsOptionOverrides = {},
 ): ToMarkdownExtension {
-  const fullOpts: wikirefsExtension.DefaultsWikiRefs & wikirefsExtension.DefaultsWikiAttrs = defu(
+  const fullOpts: wikirefsExtension.FullDefaultsWikiAttrs = defu(
     opts, wikirefsExtension.defaultsWikiAttrs(), wikirefsExtension.defaultsWikiRefs(),
-  ) as wikirefsExtension.DefaultsWikiRefs & wikirefsExtension.DefaultsWikiAttrs;
+  ) as wikirefsExtension.FullDefaultsWikiAttrs;
   // 'defaults' ensure 'fullOpts.attrs' will be populated above
   const format: string = fullOpts.attrs.toMarkdown.format;
   const listKind: string = fullOpts.attrs.toMarkdown.listKind;
@@ -50,7 +47,7 @@ export function toMarkdownWikiAttrs(
       // note: 'case-conversion' <-> caseConversion seems to not be working...
       'attrbox-data': handleData as Handle,
       attrboxData: handleData as Handle,
-    } as Partial<Handlers>,
+    } as ToMarkdownExtension['handlers'],
   };
 
   // note: this handler will generate markdown from the in-place data

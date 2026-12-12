@@ -11,7 +11,6 @@ import { WIKI } from './const';
 import { remarkV13Warning } from './warn';
 
 
-type WikiRefsOpts = Partial<wikirefsExtension.WikiRefsOptions>;
 type WikiRefsTransformer = Transformer<Uni.Parent, Uni.Node>;
 
 /**
@@ -23,7 +22,10 @@ type WikiRefsTransformer = Transformer<Uni.Parent, Uni.Node>;
  * the anchor: in the joint case caml owns the attrbox and the key's class rides the <dt>
  * (key__). Resolution lives on wikirefs ONLY
  */
-function resolveWikiAttrMarkers(tree: Uni.Parent, opts?: WikiRefsOpts): void {
+function resolveWikiAttrMarkers(
+  tree: Uni.Parent,
+  opts?: wikirefsExtension.WikiRefsOptionOverrides,
+): void {
   const cssNames: any = (opts as any)?.cssNames || {};
   const attr: string = cssNames.attr || 'attr';
   const wiki: string = cssNames.wiki || 'wiki';
@@ -144,7 +146,10 @@ function isWhitespaceInline(node: any): boolean {
 /**
  * the full wikirefs plugin; when remark-caml owns the attrbox, only its wiki values are resolved
  */
-export function remarkWikiRefs(this: Processor, opts?: WikiRefsOpts): WikiRefsTransformer {
+export function remarkWikiRefs(
+  this: Processor,
+  opts?: wikirefsExtension.WikiRefsOptionOverrides,
+): WikiRefsTransformer {
   const data: any = this.data();
 
   // enrich hand-off auto-detect (caml-wikiref-handoff): if a co-registered plugin
@@ -154,8 +159,9 @@ export function remarkWikiRefs(this: Processor, opts?: WikiRefsOpts): WikiRefsTr
   const camlOwnsAttrbox: boolean = data.attrBox === true;
   // opts passed down to the extension factories (they defu with defaults internally);
   // when caml owns the attrbox we override attrs.enable off so we skip attr parsing.
-  const fullOpts: Partial<wikirefsExtension.WikiRefsOptions> | undefined = camlOwnsAttrbox
-    ? { ...opts, attrs: { ...(opts?.attrs || {}), enable: false } } as WikiRefsOpts
+  const fullOpts: wikirefsExtension.WikiRefsOptionOverrides | undefined =
+      camlOwnsAttrbox
+    ? { ...opts, attrs: { ...(opts?.attrs || {}), enable: false } }
     : opts;
   const doRenderAttrBox: boolean = (fullOpts?.attrs?.render ?? true) && !camlOwnsAttrbox;
 
@@ -197,7 +203,10 @@ export function remarkWikiRefs(this: Processor, opts?: WikiRefsOpts): WikiRefsTr
 }
 
 /** the wikiattrs-only plugin: attr blocks parse and render as an attrbox */
-export function remarkWikiAttrs(this: Processor, opts?: WikiRefsOpts): WikiRefsTransformer {
+export function remarkWikiAttrs(
+  this: Processor,
+  opts?: wikirefsExtension.WikiRefsOptionOverrides,
+): WikiRefsTransformer {
   const doRenderAttrBox: boolean = opts?.attrs?.render ?? true;
   const data: any = this.data();
 
@@ -233,7 +242,10 @@ export function remarkWikiAttrs(this: Processor, opts?: WikiRefsOpts): WikiRefsT
 }
 
 /** the wikilinks-only plugin: inline `[[links]]` only, no tree transform */
-export function remarkWikiLinks(this: Processor, opts?: WikiRefsOpts): void {
+export function remarkWikiLinks(
+  this: Processor,
+  opts?: wikirefsExtension.WikiRefsOptionOverrides,
+): void {
   const data: any = this.data();
 
   // warn for earlier versions
@@ -250,7 +262,10 @@ export function remarkWikiLinks(this: Processor, opts?: WikiRefsOpts): void {
 }
 
 /** the wikiembeds-only plugin: `![[embeds]]`, hoisted out of their host paragraphs */
-export function remarkWikiEmbeds(this: Processor, opts?: WikiRefsOpts): WikiRefsTransformer {
+export function remarkWikiEmbeds(
+  this: Processor,
+  opts?: wikirefsExtension.WikiRefsOptionOverrides,
+): WikiRefsTransformer {
   const data: any = this.data();
 
   // warn for earlier versions

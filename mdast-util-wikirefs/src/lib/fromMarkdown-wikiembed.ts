@@ -22,11 +22,11 @@ import { WIKI, MEDIA } from '../util/const';
 
 /** the fromMarkdown extension for wikiembeds: the `wikiembed` node is the block element itself */
 export function fromMarkdownWikiEmbeds(
-  opts?: Partial<wikirefsExtension.WikiRefsOptions>,
+  opts?: wikirefsExtension.WikiRefsOptionOverrides,
 ): FromMarkdownExtension {
-  const fullOpts: wikirefsExtension.DefaultsWikiRefs & wikirefsExtension.DefaultsWikiEmbeds = defu(
+  const fullOpts: wikirefsExtension.FullDefaultsWikiEmbeds = defu(
     opts, wikirefsExtension.defaultsWikiEmbeds(), wikirefsExtension.defaultsWikiRefs(),
-  ) as wikirefsExtension.DefaultsWikiRefs & wikirefsExtension.DefaultsWikiEmbeds;
+  ) as wikirefsExtension.FullDefaultsWikiEmbeds;
 
   // note: enter/exit keys should match a token name.
   //

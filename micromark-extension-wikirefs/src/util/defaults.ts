@@ -108,6 +108,127 @@ export interface DefaultsWikiEmbeds {
   },
 }
 
+/** the shape `defaultsWikiAttrs()` layered over `defaultsWikiRefs()` makes */
+export interface FullDefaultsWikiAttrs {
+  resolveHtmlText: (fname: string) => string;
+  resolveHtmlHref: (fname: string) => string;
+  resolveDocType?: (fname: string) => string;
+  resolveMkdnHeader?: (fname: string, header: string) => boolean | undefined;
+  baseUrl: string;
+  cssNames: {
+    // wiki
+    wiki: string;
+    invalid: string;
+    header: string;
+    // kinds
+    attr: string;
+    // types
+    doctype: string;
+    reftype: string;
+    // attr
+    attrbox: string;
+    attrItem: string;
+  };
+  attrs: {
+    enable: boolean;
+    render: boolean;
+    title: string;
+    toMarkdown: {
+      format: string;
+      listKind: string;
+      prefixed: boolean;
+    };
+  };
+  links: {
+    enable: boolean;
+  };
+  embeds: {
+    enable: boolean;
+  };
+}
+
+/** the shape `defaultsWikiLinks()` layered over `defaultsWikiRefs()` makes */
+export interface FullDefaultsWikiLinks {
+  resolveHtmlText: (fname: string) => string;
+  resolveHtmlHref: (fname: string) => string;
+  resolveDocType?: (fname: string) => string;
+  resolveMkdnHeader?: (fname: string, header: string) => boolean | undefined;
+  baseUrl: string;
+  cssNames: {
+    // wiki
+    wiki: string;
+    invalid: string;
+    header: string;
+    // kinds
+    link: string;
+    // types
+    doctype: string;
+    type: string;
+    reftype: string;
+    // attr
+    attrbox: string;
+  };
+  attrs: {
+    enable: boolean;
+    render: boolean;
+  };
+  links: {
+    enable: boolean;
+    overrideEmbeds: boolean;
+  };
+  embeds: {
+    enable: boolean;
+  };
+}
+
+/** the shape `defaultsWikiEmbeds()` layered over `defaultsWikiRefs()` makes */
+export interface FullDefaultsWikiEmbeds {
+  resolveHtmlText: (fname: string) => string;
+  resolveHtmlHref: (fname: string) => string;
+  resolveDocType?: (fname: string) => string;
+  resolveMkdnHeader?: (fname: string, header: string) => boolean | undefined;
+  resolveEmbedContent: (
+    env?: unknown,
+    fname?: string,
+    hText?: string | undefined,
+  ) => string | undefined;
+  baseUrl: string;
+  cssNames: {
+    // wiki
+    wiki: string;
+    invalid: string;
+    header: string;
+    // kinds
+    embed: string;
+    // types
+    doctype: string;
+    // embed
+    embedWrapper: string;
+    embedTitle: string;
+    embedLink: string;
+    embedContent: string;
+    embedLinkIcon: string;
+    linkIcon: string;
+    embedMedia: string;
+    embedAudio: string;
+    embedImage: string;
+    embedVideo: string;
+    embedPDF: string;
+  };
+  attrs: {
+    enable: boolean;
+    render: boolean;
+  };
+  links: {
+    enable: boolean;
+  };
+  embeds: {
+    enable: boolean;
+    title: string;
+    errorContent: string;
+  };
+}
+
 // default resolvers
 
 /** default display text for a target: its filename with hyphens as spaces */

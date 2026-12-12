@@ -7,17 +7,17 @@ import type { Token } from 'micromark/dev/lib/initialize/document';
 import * as twine from '@wikibonsai/twine-utils';
 import * as wikirefs from '@wikibonsai/wikirefs';
 
-import type { WikiEmbedData, WikiRefsOptions } from '../util/types';
-import type { DefaultsWikiRefs, DefaultsWikiEmbeds }  from '../util/defaults';
+import type { WikiEmbedData, WikiRefsOptionOverrides } from '../util/types';
+import type { FullDefaultsWikiEmbeds } from '../util/defaults';
 import { defaultsWikiRefs, defaultsWikiEmbeds } from '../util/defaults';
 import { MEDIA } from '../util/const';
 
 
 /** the micromark html extension for wikiembeds (shapes in the README under WikiEmbeds) */
-export function htmlWikiEmbeds(opts?: Partial<WikiRefsOptions>): HtmlExtension {
-  const fullOpts: DefaultsWikiRefs & DefaultsWikiEmbeds = defu(
+export function htmlWikiEmbeds(opts?: WikiRefsOptionOverrides): HtmlExtension {
+  const fullOpts: FullDefaultsWikiEmbeds = defu(
     opts, defaultsWikiEmbeds(), defaultsWikiRefs(),
-  ) as DefaultsWikiRefs & DefaultsWikiEmbeds;
+  ) as FullDefaultsWikiEmbeds;
 
   // note: enter/exit keys should match a token name
   return {

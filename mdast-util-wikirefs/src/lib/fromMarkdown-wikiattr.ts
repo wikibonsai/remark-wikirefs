@@ -10,11 +10,11 @@ import type { AttrBoxDataNode } from '../util/types';
 
 /** the fromMarkdown extension for wikiattrs: each attr block becomes an `attrbox-data` node */
 export function fromMarkdownWikiAttrs(
-  opts?: Partial<wikirefsExtension.WikiRefsOptions>,
+  opts?: wikirefsExtension.WikiRefsOptionOverrides,
 ): FromMarkdownExtension {
-  const fullOpts: wikirefsExtension.DefaultsWikiRefs & wikirefsExtension.DefaultsWikiAttrs = defu(
+  const fullOpts: wikirefsExtension.FullDefaultsWikiAttrs = defu(
     opts, wikirefsExtension.defaultsWikiAttrs(), wikirefsExtension.defaultsWikiRefs(),
-  ) as wikirefsExtension.DefaultsWikiRefs & wikirefsExtension.DefaultsWikiAttrs;
+  ) as wikirefsExtension.FullDefaultsWikiAttrs;
 
   // note: enter/exit keys should match a token name
   return {
