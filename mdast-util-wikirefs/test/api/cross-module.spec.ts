@@ -77,7 +77,8 @@ describe('cross-module', () => {
       if (!toMarkdownPlugin.extensions) { assert.fail(); }
       assert.deepStrictEqual(Object.keys(wikiattrs.handlers), [
         // see 'startAttrBoxDataNode.type'
-        // note: redundant naming because 'case-conversion' <-> caseConversion seems to not be working...
+        // note: redundant naming because 'case-conversion' <-> caseConversion
+        // seems to not be working...
         'attrbox-data',
         'attrboxData',
       ]);

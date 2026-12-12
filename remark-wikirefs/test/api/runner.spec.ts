@@ -217,7 +217,8 @@ function runMdastToMkdn(contextMsg: string, tests: TestCaseMdast[]): void {
         //            context, which can affect symbol escaping
         const paragraph: Uni.Parent = {
           type: 'paragraph',
-          // @ts-expect-error: todo - Type 'AttrBoxNode | WikiLinkNode' is not assignable to type 'Node'.
+          // Type 'AttrBoxNode | WikiLinkNode' is not assignable to type 'Node'.
+          // @ts-expect-error: todo
           children: [node as (wikirefsUtil.AttrBoxNode | wikirefsUtil.WikiLinkNode)],
         };
         // for (text) 'WikiLink' test cases, but not for 'WikiEmbed' cases

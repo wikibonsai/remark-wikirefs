@@ -88,11 +88,13 @@ export function fromMarkdownWikiLinks(
   //
   // typed
   //
-  // <a class="wiki link type reftype__linktype doctype__doctype" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>
+  // <a class="wiki link type reftype__linktype doctype__doctype"
+  //    href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>
   //
   // untyped
   //
-  // <a class="wiki link doctype__doctype" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>
+  // <a class="wiki link doctype__doctype"
+  //    href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>
 
   function exitWikiLink (this: CompileContext, token: Token): void {
     const wikiLink: WikiLinkNode = this.exit(token) as Node as unknown as WikiLinkNode;

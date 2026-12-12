@@ -137,7 +137,9 @@ function runToMarkdown(contextMsg: string, tests: TestCaseMdast[]): void {
         if (expdMkdn.includes('.') && !expdMkdn.includes('!')) {
           paragraph.children.push({
             type: 'text',
-            // @ts-expect-error: todo - "Argument of type '{ type: string; value: string; }' is not assignable to parameter of type 'Node<Data>'."
+            // "Argument of type '{ type: string; value: string; }'
+            // is not assignable to parameter of type 'Node<Data>'."
+            // @ts-expect-error: todo
             value: '.',
           });
         }
@@ -146,7 +148,9 @@ function runToMarkdown(contextMsg: string, tests: TestCaseMdast[]): void {
           children: [paragraph],
         };
         // go
-        // @ts-expect-error: todo - "Argument of type 'Parent<Node<Data>, Data>' is not assignable to parameter of type 'Node'."
+        // "Argument of type 'Parent<Node<Data>, Data>'
+        // is not assignable to parameter of type 'Node'."
+        // @ts-expect-error: todo
         const actlMkdn: string = toMarkdown(root, {
           extensions: [
             toMarkdownWikiRefs(opts),

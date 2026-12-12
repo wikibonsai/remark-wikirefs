@@ -69,11 +69,13 @@ export function htmlWikiLinks(opts?: WikiRefsOptionOverrides): HtmlExtension {
   //
   // typed
   //
-  // <a class="wiki link reftype__linktype doctype__doctype" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>
+  // <a class="wiki link reftype__linktype doctype__doctype"
+  //    href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>
   //
   // untyped
   //
-  // <a class="wiki link doctype__doctype" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>
+  // <a class="wiki link doctype__doctype"
+  //    href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>
 
   function exitWikiLink (this: CompileContext): void {
     const stack: WikiLinkData[] = this.getData('WikiLinkStack') as unknown as WikiLinkData[];
@@ -121,7 +123,8 @@ export function htmlWikiLinks(opts?: WikiRefsOptionOverrides): HtmlExtension {
     } else {
       // css
       const cssClassArray: string[] = [];
-      // due to defaults, this should always be true...this if-check is mostly to make typescript happy
+      // due to defaults, this should always be true...
+      // this if-check is mostly to make typescript happy
       if (fullOpts.cssNames) {
         // valid
         cssClassArray.push(fullOpts.cssNames.wiki);

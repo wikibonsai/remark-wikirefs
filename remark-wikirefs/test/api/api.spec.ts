@@ -175,7 +175,8 @@ describe('wiki construct plugin api', () => {
       html:
         '<p><a class="wiki link" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>.</p>',
       // todo:
-      // html: '<p>!<a class="wiki link" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>.</p>',
+      // html: '<p>!<a class="wiki link" href="/tests/fixtures/fname-a"'
+      //     + ' data-href="/tests/fixtures/fname-a">title a</a>.</p>',
     }));
 
   });

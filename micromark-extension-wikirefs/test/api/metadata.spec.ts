@@ -1,4 +1,5 @@
-// // todo: add test to illustrate that metadata will be called regardless if 'filenameToHREF'/'filenametoHTMLContent' found anything.
+// // todo: add test to illustrate that metadata will be called regardless
+// // if 'filenameToHREF'/'filenametoHTMLContent' found anything.
 // import assert from 'node:assert/strict';
 // var sinon = require("sinon");
 
@@ -74,7 +75,8 @@
 //   });
 
 //   it('block multi-type, multi-link; basic', () => {
-//     micromark('linktype1::[[blank.a]],[[blank.b]],[[blank.c]]\nlinktype2::\n- [[blank.a]]\n- [[blank.b]]\n- [[blank.c]]\n', {
+//     micromark('linktype1::[[blank.a]],[[blank.b]],[[blank.c]]\n'
+//             + 'linktype2::\n- [[blank.a]]\n- [[blank.b]]\n- [[blank.c]]\n', {
 //       extensions: [syntaxWikiRefs(mockOpts)],
 //       htmlExtensions: [htmlWikiRefs()]
 //     });
@@ -157,7 +159,8 @@
 //   });
 
 //   it('block multi-type, multi-link; basic', () => {
-//     micromark('linktype1::[[blank.a]],[[blank.b]],[[blank.c]]\nlinktype2::\n- [[blank.a]]\n- [[blank.b]]\n- [[blank.c]]\n', {
+//     micromark('linktype1::[[blank.a]],[[blank.b]],[[blank.c]]\n'
+//             + 'linktype2::\n- [[blank.a]]\n- [[blank.b]]\n- [[blank.c]]\n', {
 //       extensions: [syntaxWikiRefs(mockOpts)],
 //       htmlExtensions: [htmlWikiRefs()]
 //     });

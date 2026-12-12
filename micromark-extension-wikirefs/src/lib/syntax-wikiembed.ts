@@ -99,7 +99,8 @@ export function syntaxWikiEmbeds(
       // to help guide the eye more quickly to the desired line...:
       //
       // 'end'     : is the condition by which to kick out of this function.
-      // 'invalid' : are checks on whether or not to kick out and invalidate the current token ('nok')
+      // 'invalid' : are checks on whether or not to kick out and invalidate
+      //             the current token ('nok')
       // 'continue': continue on to the next function ('ok')
 
       function start (code: Code): State | void {
