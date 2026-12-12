@@ -181,7 +181,13 @@ describe('contract: markdown renders to html through the remark plugin', () => {
           + '\n'
           + ':linktype::[[x]]\n',
       opts: { ...bodyContent, attrs: { render: false } },
-      expected: 'a :t::[[fname-a]]\n\n![[fname-b]]\n\np\n\n:linktype::[[x]]\n',
+      expected: 'a :t::[[fname-a]]\n'
+              + '\n'
+              + '![[fname-b]]\n'
+              + '\n'
+              + 'p\n'
+              + '\n'
+              + ':linktype::[[x]]\n',
     }));
 
   });
@@ -279,7 +285,9 @@ describe('contract: markdown renders to html through the remark plugin', () => {
     it('a mid-text embed writes back to markdown as its own paragraph', testMkdn({
       mkdn: '[[fname-a]] and ![[fname-b]]\n',
       opts: bodyContent,
-      expected: '[[fname-a]] and\n\n![[fname-b]]\n',
+      expected: '[[fname-a]] and\n'
+              + '\n'
+              + '![[fname-b]]\n',
     }));
 
     it('a note embed whose content is already a text node renders it as it is', testRender({

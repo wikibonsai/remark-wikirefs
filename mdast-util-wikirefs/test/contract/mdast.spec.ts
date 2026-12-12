@@ -257,12 +257,16 @@ describe('contract: markdown parses to mdast and writes back to markdown', () =>
       mkdn: ':a::\n'
           + '- [[x]]\n'
           + '- [[y]]\n',
-      expected: ':a::\n- [[x]]\n- [[y]]\n',
+      expected: ':a::\n'
+              + '- [[x]]\n'
+              + '- [[y]]\n',
     }));
 
     it('a comma wikiattr writes back as a markdown list by default', testRoundTrip({
       mkdn: ':a::[[x]],[[y]]\n',
-      expected: ':a::\n- [[x]]\n- [[y]]\n',
+      expected: ':a::\n'
+              + '- [[x]]\n'
+              + '- [[y]]\n',
     }));
 
     it('attrs.toMarkdown sets padding, list kind, and prefix', testRoundTrip({
@@ -472,7 +476,9 @@ describe('contract: markdown parses to mdast and writes back to markdown', () =>
       mkdn: 'linktype::[[x]]\n'
           + '\n'
           + '[[a]]\n',
-      expected: ':linktype::[[x]]\n\n[[a]]\n',
+      expected: ':linktype::[[x]]\n'
+              + '\n'
+              + '[[a]]\n',
     }));
 
     it('a media embed caption is not written back', testRoundTrip({

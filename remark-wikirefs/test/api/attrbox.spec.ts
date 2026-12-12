@@ -13,7 +13,9 @@ import { remarkWikiAttrs, remarkWikiRefs } from '../../src';
 // once the attrbox holds every wikiattr, the in-place `attrbox-data` nodes leave the tree:
 // left in, the html step renders each one as an empty <div>.
 
-const mkdn: string = 'prose\n:attrtype::[[fname-a]]\nmore\n';
+const mkdn: string = 'prose\n'
+                   + ':attrtype::[[fname-a]]\n'
+                   + 'more\n';
 
 describe('remark-wikirefs: attrbox-data nodes', () => {
 

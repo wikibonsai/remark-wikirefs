@@ -515,9 +515,10 @@ describe('micromark-wikirefs', () => {
   });
 
   // skip wikiattrs -- requires mdast-util extension
-  run('mkdn -> html', wikiLinkCases.filter((testcase) =>
-    testcase.descr !== 'wikilink; typed; base -- this is actually a valid wikiattr!'),
-  );
+  run('mkdn -> html', wikiLinkCases.filter(
+    (testcase) =>
+      testcase.descr !== 'wikilink; typed; base -- this is actually a valid wikiattr!',
+  ));
   run('mkdn -> html', wikiEmbedCases);
 
   describe('w/ doctypes', () => {
@@ -527,9 +528,9 @@ describe('micromark-wikirefs', () => {
     });
 
     // skip wikiattrs -- requires mdast-util extension
-    run('mkdn -> html', wikiDocTypeCases.filter((testcase) =>
-      !testcase.descr.includes('wikiattr')),
-    );
+    run('mkdn -> html', wikiDocTypeCases.filter(
+      (testcase) => !testcase.descr.includes('wikiattr'),
+    ));
 
   });
 
