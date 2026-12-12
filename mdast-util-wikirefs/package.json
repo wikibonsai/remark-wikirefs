@@ -31,7 +31,7 @@
     "ci": "e=0; yarn test || e=1; yarn lint || e=1; yarn format || e=1; yarn doc || e=1; exit $e"
   },
   "dependencies": {
-    "@wikibonsai/micromark-extension-wikirefs": "portal:../micromark-extension-wikirefs",
+    "@wikibonsai/micromark-extension-wikirefs": "^0.0.10-mm",
     "@wikibonsai/twine-utils": "^0.0.0",
     "@wikibonsai/wikirefs": "^0.0.14",
     "defu": "^6.1.7",

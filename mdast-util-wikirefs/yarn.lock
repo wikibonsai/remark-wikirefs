@@ -1313,7 +1313,7 @@ __metadata:
     "@babel/preset-typescript": "npm:^7.26.0"
     "@types/unist": "npm:^2.0.6"
     "@wikibonsai/kernel-contract": "portal:../../../base/kernel-contract"
-    "@wikibonsai/micromark-extension-wikirefs": "portal:../micromark-extension-wikirefs"
+    "@wikibonsai/micromark-extension-wikirefs": "npm:^0.0.10-mm"
     "@wikibonsai/soil-kit": "portal:../../../base/soil-kit/ts"
     "@wikibonsai/twine-utils": "npm:^0.0.0"
     "@wikibonsai/wikirefs": "npm:^0.0.14"
