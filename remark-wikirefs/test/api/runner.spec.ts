@@ -62,7 +62,6 @@ function runMkdnToMdast(contextMsg: string, tests: TestCaseMdast[]): void {
           test.node as (wikirefsUtil.AttrBoxNode | wikirefsUtil.WikiLinkNode);
         let cycleStack: string[] = [];
         // setup
-        /* eslint-disable @stylistic/indent */
         const processor: Processor = unified().use(remarkParse)
           .use(remarkWikiRefs, defu(test.opts, {
             ...mockOpts,
@@ -107,7 +106,6 @@ function runMkdnToMdast(contextMsg: string, tests: TestCaseMdast[]): void {
               return mdastContent;
             },
           }));
-        /* eslint-enable @stylistic/indent */
         // go
         const actlAst: Uni.Parent = processor.parse(mkdn) as Uni.Parent;
         let visited: boolean = false;
@@ -136,7 +134,6 @@ function runMkdnToHtml(contextMsg: string, tests: WikiRefTestCase[]): void {
         const expdHtml: string = test.html;
         let cycleStack: string[] = [];
         // setup
-        /* eslint-disable @stylistic/indent */
         const processor: Processor = unified().use(remarkParse)
           .use(remarkGfm)
           .use(remarkWikiRefs, defu(test.opts, {
@@ -189,7 +186,6 @@ function runMkdnToHtml(contextMsg: string, tests: WikiRefTestCase[]): void {
         // raw html entirely (the `<b>` would vanish from malformed/unclosed rows).
           .use(remarkRehype, { allowDangerousHtml: true })
           .use(rehypeStringify);
-        /* eslint-enable @stylistic/indent */
         // go
         const actlHtml: string = String(processor.processSync(mkdn));
         // assert
@@ -235,10 +231,8 @@ function runMdastToMkdn(contextMsg: string, tests: TestCaseMdast[]): void {
           type: 'root',
           children: [paragraph],
         };
-        /* eslint-disable @stylistic/indent */
         const processor: Processor = unified().use(remarkStringify)
           .use(remarkWikiRefs, opts);
-        /* eslint-enable @stylistic/indent */
         // go
         const actlMkdn: string = <string> processor.stringify(root);
         // assert
@@ -295,7 +289,6 @@ function runMkdnToHtmlVFile(contextMsg: string, tests: WikiRefTestCase[]): void 
         const input = new VFile({ value: mkdn, path: '/tests/fixtures/root' });
         let cycleStack: string[] = [];
         // setup
-        /* eslint-disable @stylistic/indent */
         const processor: Processor = unified().use(remarkParse)
           .use(remarkGfm)
           .use(remarkWikiRefs,  defu(test.opts, {
@@ -348,7 +341,6 @@ function runMkdnToHtmlVFile(contextMsg: string, tests: WikiRefTestCase[]): void 
         // raw html entirely (the `<b>` would vanish from malformed/unclosed rows).
           .use(remarkRehype, { allowDangerousHtml: true })
           .use(rehypeStringify);
-        /* eslint-enable @stylistic/indent */
         // go
         const actlHtml: string = String(processor.processSync(input));
         // assert

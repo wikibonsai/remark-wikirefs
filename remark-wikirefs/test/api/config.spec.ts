@@ -32,7 +32,6 @@ const testMkdnToHtml = (params: ConfigCase) => (): void => {
   const expdHtml: string = params.html;
   let cycleStack: string[];
   // setup
-  /* eslint-disable @stylistic/indent */
   const processor: Processor = unified().use(remarkParse)
     .use(remarkGfm)
     .use(remarkWikiRefs, defu(params.opts, {
@@ -80,7 +79,6 @@ const testMkdnToHtml = (params: ConfigCase) => (): void => {
     }))
     .use(remarkRehype)
     .use(rehypeStringify);
-  /* eslint-enable @stylistic/indent */
   // go
   const actlHtml: string = String(processor.processSync(mkdn));
   // assert

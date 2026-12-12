@@ -97,18 +97,8 @@ export function fromMarkdownWikiEmbeds(
   }
 
   // hProperties build the block element:
-  //
-  // note (markdown) embeds -> <article class="embed-wrapper">:
-  //
-  //   <article class="embed-wrapper">
-  //     <div class="embed-title">
-  //       <a class="wiki embed" href data-href>title</a>
-  //     </div>
-  //     <div class="embed-link">
-  //       <a class="embed-link-icon" href data-href><i class="link-icon"></i></a>
-  //     </div>
-  //     <div class="embed-content"> ...transcluded content... </div>
-  //   </article>
+  // note (markdown) embeds -> <article class="embed-wrapper"> holding title, link icon, content
+  // (the full shape is pinned in wikirefs-spec)
   //
   // media embeds -> <figure class="embed-media" src alt>:
   //

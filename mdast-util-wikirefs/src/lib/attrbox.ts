@@ -104,6 +104,7 @@ export function initWikiAttrBox(
 
 // the example anchors read as one line each
 /* eslint-disable hard/max-len, @stylistic/max-len */
+
 // hProperties are meant to build an element like this:
 //
 // <aside class="attrbox">

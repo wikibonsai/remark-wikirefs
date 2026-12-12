@@ -49,12 +49,10 @@ export function syntaxWikiAttrs(
     exit: exitWikiAttr,
     resolveAll: resolveWikiAttrs as Resolver,
   };
-  /* eslint-disable @stylistic/indent */
   // hooks                            // w/ prefix
   const hooks: Code[] = ([] as Code[]).concat([codes.colon])
                                       // w/out prefix
                                       .concat(Object.values(refTypeUsableCharCodes));
-  /* eslint-enable @stylistic/indent */
   // a document construct must NOT share a hook code with a core container, or it
   // hijacks / corrupts the container stack: '>' (blockquote) and the list bullets
   // '-' '*' '+'. none of these can legitimately start a wikiattr reftype key, so

@@ -40,13 +40,11 @@ const testMalformed = (params: MalformedCase) => (): void => {
   const plugin: Plugin = params.plugin;
   const mkdn: string = params.mkdn;
   // setup
-  /* eslint-disable @stylistic/indent */
   const processor: Processor = unified().use(remarkParse)
     .use(remarkGfm)
     .use(plugin, defu({}, mockOpts))
     .use(remarkRehype)
     .use(rehypeStringify);
-  /* eslint-enable @stylistic/indent */
   // go -- (a) processing does not throw
   let actlHtml: string = '';
   assert.doesNotThrow(() => { actlHtml = String(processor.processSync(mkdn)); });
