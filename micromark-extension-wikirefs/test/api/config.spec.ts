@@ -1,36 +1,32 @@
 import assert from 'node:assert/strict';
 import { micromark } from 'micromark';
 
-import type { WikiRefTestCase } from '@wikibonsai/wikirefs-spec';
-
 import { syntaxWikiRefs, htmlWikiRefs } from '../../src';
 import type { WikiRefsOptions } from '../../src/util/types';
 
 
+/** a doctype case: the markdown in, the html it renders to */
+interface DoctypeCase {
+  mkdn: string;
+  html: string;
+}
+
 let mockOpts: Partial<WikiRefsOptions>;
 
-function run(contextMsg: string, tests: WikiRefTestCase[]): void {
-  context(contextMsg, () => {
-
-    let i: number = 0;
-    for(const test of tests) {
-      const desc: string = `[${('00' + (++i)).slice(-3)}] ` + (test.descr || '');
-      it(desc, () => {
-        const mkdn: string = test.mkdn;
-        const expdHTML: string = test.html;
-        const actlHTML: string = micromark(mkdn, {
-          extensions: [syntaxWikiRefs()],
-          htmlExtensions: [htmlWikiRefs(mockOpts)],
-        });
-        assert.strictEqual(
-          actlHTML.replace(/\n/g, ''),
-          expdHTML.replace(/\n/g, ''),
-        );
-      });
-    }
-
+const testDoctype = (params: DoctypeCase) => (): void => {
+  const mkdn: string = params.mkdn;
+  const expdHTML: string = params.html;
+  // go
+  const actlHTML: string = micromark(mkdn, {
+    extensions: [syntaxWikiRefs()],
+    htmlExtensions: [htmlWikiRefs(mockOpts)],
   });
-}
+  // assert
+  assert.strictEqual(
+    actlHTML.replace(/\n/g, ''),
+    expdHTML.replace(/\n/g, ''),
+  );
+};
 
 describe('configs', () => {
 
@@ -40,29 +36,26 @@ describe('configs', () => {
 
   describe('doctypes', () => {
 
-    run('\'doctype feature\'; \'resolveDocType\' populates doctype css class', [
+    context('\'doctype feature\'; \'resolveDocType\' populates doctype css class', () => {
+
       // wikiattrs do not render at the micromark level
-      {
-        descr: 'wikilink; typed',
-        opts: mockOpts,
+      it('wikilink; typed', testDoctype({
         mkdn: ':linktype::[[fname-a]].',
         html:
           '<p><a class="wiki link type reftype__linktype doctype__doctype" href="/fname-a" data-href="/fname-a">fname a</a>.</p>',
-      },
-      {
-        descr: 'wikilink; untyped',
-        opts: mockOpts,
+      }));
+
+      it('wikilink; untyped', testDoctype({
         mkdn: '[[fname-a]].',
         html:
           '<p><a class="wiki link doctype__doctype" href="/fname-a" data-href="/fname-a">fname a</a>.</p>',
-      },
+      }));
+
       // note: these `![[x]].` cases have a trailing `.` on the same line, so the embed is
       // NOT the whole line — it is a MID-TEXT embed, claimed by the inline construct. the
       // streaming compiler cannot hoist it, so it renders the block <article>/<figure>
       // inline inside the host <p> (the remark tree-transformer path hoists it correctly).
-      {
-        descr: 'wikiembed; mkdn',
-        opts: mockOpts,
+      it('wikiembed; mkdn', testDoctype({
         mkdn: '![[fname-a]].',
         html: '<p>'
             +   '<article class="embed-wrapper">'
@@ -83,10 +76,9 @@ describe('configs', () => {
             +   '</article>'
             +   '.'
             + '</p>',
-      },
-      {
-        descr: 'wikiembed; no doctype for media; audio',
-        opts: mockOpts,
+      }));
+
+      it('wikiembed; no doctype for media; audio', testDoctype({
         mkdn: '![[audio.mp3]].',
         html: '<p>'
             +   '<figure class="embed-media" src="audio.mp3" alt="audio.mp3">'
@@ -95,17 +87,15 @@ describe('configs', () => {
             +   '</figure>'
             +   '.'
             + '</p>',
-      },
-      {
-        descr: 'wikiembed; no doctype for media; img',
-        opts: mockOpts,
+      }));
+
+      it('wikiembed; no doctype for media; img', testDoctype({
         mkdn: '![[img.png]].',
         html:
           '<p><figure class="embed-media" src="img.png" alt="img.png"><img class="embed-image" src="/img.png" alt="img.png"></figure>.</p>',
-      },
-      {
-        descr: 'wikiembed; no doctype for media; video',
-        opts: mockOpts,
+      }));
+
+      it('wikiembed; no doctype for media; video', testDoctype({
         mkdn: '![[video.mp4]].',
         html: '<p>'
             +   '<figure class="embed-media" src="video.mp4" alt="video.mp4">'
@@ -114,8 +104,10 @@ describe('configs', () => {
             +   '</figure>'
             +   '.'
             + '</p>',
-      },
-    ] as WikiRefTestCase[]);
+      }));
+
+    });
+
     it.skip('wikiembed config cases', () => { return; });
 
   });

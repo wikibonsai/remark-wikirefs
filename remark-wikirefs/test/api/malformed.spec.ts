@@ -26,53 +26,40 @@ import {
 // NOT raise it.
 
 /** a local malformed case (not a spec case — carries no parse-side `data`) */
-interface MalformedTest {
-  descr: string;
+interface MalformedCase {
   plugin: Plugin;
   mkdn: string;
   /** recognizable substrings expected in the output where passthrough is established */
-  passthrough?: string[];
+  passthrough: string[];
 }
 
 let mockOpts: Partial<wikirefsExtension.WikiRefsOptions>;
-let i: number = 0;
 
-function runMalformed(contextMsg: string, tests: MalformedTest[]): void {
-  context(contextMsg, () => {
-
-    for(const test of tests) {
-      const desc: string = `[${('00' + (++i)).slice(-3)}] ` + (test.descr || '');
-      it(desc, () => {
-        // test vars
-        const plugin: Plugin = test.plugin;
-        const mkdn: string = test.mkdn;
-        // setup
-        /* eslint-disable @stylistic/indent */
-        const processor: Processor = unified().use(remarkParse)
-          .use(remarkGfm)
-          .use(plugin, defu({}, mockOpts))
-          .use(remarkRehype)
-          .use(rehypeStringify);
-        /* eslint-enable @stylistic/indent */
-        // go -- (a) processing does not throw
-        let actlHtml: string = '';
-        assert.doesNotThrow(() => { actlHtml = String(processor.processSync(mkdn)); });
-        // (b) output stringifies to a string
-        assert.strictEqual(typeof actlHtml, 'string');
-        // (c) where passthrough is established, the malformed source's core survives
-        if (test.passthrough) {
-          for(const frag of test.passthrough) {
-            assert.ok(
-              actlHtml.includes(frag),
-              `expected passthrough fragment ${JSON.stringify(frag)} in output, got:\n${actlHtml}`,
-            );
-          }
-        }
-      });
-    }
-
-  });
-}
+const testMalformed = (params: MalformedCase) => (): void => {
+  // test vars
+  const plugin: Plugin = params.plugin;
+  const mkdn: string = params.mkdn;
+  // setup
+  /* eslint-disable @stylistic/indent */
+  const processor: Processor = unified().use(remarkParse)
+    .use(remarkGfm)
+    .use(plugin, defu({}, mockOpts))
+    .use(remarkRehype)
+    .use(rehypeStringify);
+  /* eslint-enable @stylistic/indent */
+  // go -- (a) processing does not throw
+  let actlHtml: string = '';
+  assert.doesNotThrow(() => { actlHtml = String(processor.processSync(mkdn)); });
+  // (b) output stringifies to a string
+  assert.strictEqual(typeof actlHtml, 'string');
+  // (c) where passthrough is established, the malformed source's core survives
+  for(const frag of params.passthrough) {
+    assert.ok(
+      actlHtml.includes(frag),
+      `expected passthrough fragment ${JSON.stringify(frag)} in output, got:\n${actlHtml}`,
+    );
+  }
+};
 
 describe('remark-wikirefs: malformed', () => {
 
@@ -80,66 +67,69 @@ describe('remark-wikirefs: malformed', () => {
     mockOpts = makeMockOptsForRenderOnly();
   });
 
-  runMalformed('degrades gracefully on malformed input', [
+  context('degrades gracefully on malformed input', () => {
+
     // 1
-    {
-      descr: 'wikilink; unclosed; no crash; passthrough',
+    it('wikilink; unclosed; no crash; passthrough', testMalformed({
       plugin: remarkWikiLinks,
       mkdn: 'left open [[wikilink\n',
       passthrough: ['left open [[wikilink'],
-    },
+    }));
+
     // 2
-    {
-      descr: 'wikilink; empty; no crash',
+    it('wikilink; empty; no crash', testMalformed({
       plugin: remarkWikiLinks,
       mkdn: 'an empty [[]] link\n',
       passthrough: ['an empty [[]] link'],
-    },
+    }));
+
     // 3
-    {
-      descr: 'wikilink; nested; no crash',
+    it('wikilink; nested; no crash', testMalformed({
       plugin: remarkWikiLinks,
       mkdn: 'nested [[a[[b]]]] link\n',
       // outer brackets + surrounding prose survive; exact inner wrapping not asserted.
       passthrough: ['nested', 'link'],
-    },
+    }));
+
     // 4
-    {
-      descr: 'wikilink; absurdly long target; no crash; completes',
+    it('wikilink; absurdly long target; no crash; completes', testMalformed({
       plugin: remarkWikiLinks,
       // mild ReDoS smoke -- must complete within mocha's default timeout.
       mkdn: '[[' + 'a'.repeat(10000) + ']]\n',
-    },
+      passthrough: [],
+    }));
+
     // 5
-    {
-      descr: 'wikiattr; type no value; no crash',
+    it('wikiattr; type no value; no crash', testMalformed({
       plugin: remarkWikiAttrs as unknown as Plugin,
       mkdn: ':attrtype::\n',
       passthrough: [':attrtype::'],
-    },
+    }));
+
     // 6
-    {
-      descr: 'wikiattr; unclosed list; no crash',
+    it('wikiattr; unclosed list; no crash', testMalformed({
       plugin: remarkWikiAttrs as unknown as Plugin,
       mkdn: ':attrtype::[[\n',
       passthrough: [':attrtype::[['],
-    },
+    }));
+
     // 7
-    {
-      descr: 'target; html-significant chars; no crash',
+    it('target; html-significant chars; no crash', testMalformed({
       plugin: remarkWikiLinks,
       // escaping deliberately NOT asserted -- only that the render path survives.
       mkdn: '[[<script>alert(1)</script>]]\n',
-    },
+      passthrough: [],
+    }));
+
     // 8
-    {
-      descr: 'label; html-significant chars; no crash',
+    it('label; html-significant chars; no crash', testMalformed({
       plugin: remarkWikiLinks,
       mkdn: '[[fname|"quoted"<label>]]\n',
-    },
+      passthrough: [],
+    }));
+
     // 9
-    {
-      descr: 'mixed; interrupted syntax mid-document; no crash',
+    it('mixed; interrupted syntax mid-document; no crash', testMalformed({
       plugin: remarkWikiLinks,
       mkdn: 'valid [[fname-a]] here\n'
           + 'left open [[\n'
@@ -147,7 +137,8 @@ describe('remark-wikirefs: malformed', () => {
           + 'trailing prose\n',
       // valid link resolves; the malformed remainder passes through untouched.
       passthrough: ['title a', 'left open [[', ':bad::', 'trailing prose'],
-    },
-  ]);
+    }));
+
+  });
 
 });
