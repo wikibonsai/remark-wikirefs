@@ -49,10 +49,14 @@ export function render(opts: Partial<wikirefsExtension.WikiRefsOptions>): (mkdn:
           cycleStack = [];
           return { type: 'text', value: 'cycle detected' };
         }
-        const fakeFile: TestFileData | undefined = fileDataMap.find((f: TestFileData) => f.filename === filename);
+        const fakeFile: TestFileData | undefined = fileDataMap.find(
+          (f: TestFileData) => f.filename === filename,
+        );
         const content: string | undefined = fakeFile ? fakeFile.content : undefined;
         const toUse: string | undefined = (hText != null && hText !== '')
-                                        ? (content !== undefined ? twine.getHeaderSection(hText, content) : undefined)
+                                        ? (content !== undefined
+                                          ? twine.getHeaderSection(hText, content)
+                                          : undefined)
                                         : content;
         cycleStack.push(filename);
         let mdastContent: any;

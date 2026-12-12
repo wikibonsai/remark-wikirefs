@@ -111,7 +111,9 @@ export function fromMarkdownWikiLinks(
     if (htmlHref.length === 0) {
       htmlText = '';
       if (wikiLink.data.item.linktype) {
-        htmlText += (wikirefs.CONST.MARKER.PREFIX + wikiLink.data.item.linktype + wikirefs.CONST.MARKER.TYPE);
+        htmlText += (wikirefs.CONST.MARKER.PREFIX
+                   + wikiLink.data.item.linktype
+                   + wikirefs.CONST.MARKER.TYPE);
       }
       htmlText += (wikirefs.CONST.MARKER.OPEN + wikiLink.data.item.filename);
       if (wikiLink.data.item.label) {
@@ -127,7 +129,9 @@ export function fromMarkdownWikiLinks(
         }
       }
     }
-    const doctype: string = (fullOpts.resolveDocType) ? (fullOpts.resolveDocType(filename) ?? '') : '';
+    const doctype: string = (fullOpts.resolveDocType)
+                          ? (fullOpts.resolveDocType(filename) ?? '')
+                          : '';
     // finish populating data
     wikiLink.data.item.htmlHref = htmlHref;
     wikiLink.data.item.htmlText = htmlText;
@@ -185,7 +189,8 @@ export function fromMarkdownWikiLinks(
       value: htmlText,
     }];
     if (invalidHeader) {
-      const parent: { children: unknown[] } = top(this.stack as unknown as { children: unknown[] }[]);
+      const parent: { children: unknown[] } =
+        top(this.stack as unknown as { children: unknown[] }[]);
       parent.children.push({
         type: 'wikiHeaderInvalid',
         data: {

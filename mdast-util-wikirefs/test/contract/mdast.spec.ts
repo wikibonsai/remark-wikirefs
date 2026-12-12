@@ -173,7 +173,12 @@ describe('contract: markdown parses to mdast and writes back to markdown', () =>
 
     it('a note embed becomes a wikiembed article with resolved content', testFromMarkdown({
       mkdn: '![[fname-a]]',
-      opts: { resolveEmbedContent: (): unknown => ({ type: 'paragraph', children: [{ type: 'text', value: 'body' }] }) },
+      opts: {
+        resolveEmbedContent: (): unknown => ({
+          type: 'paragraph',
+          children: [{ type: 'text', value: 'body' }],
+        }),
+      },
       tree: {
         type: 'root',
         children: [{
@@ -210,7 +215,11 @@ describe('contract: markdown parses to mdast and writes back to markdown', () =>
                 hProperties: { className: ['embed-image'], src: '/img.png', alt: 'img.png' },
               },
             },
-            { type: 'embed-media-caption', data: { hName: 'figcaption' }, children: [{ type: 'text', value: 'cap' }] },
+            {
+              type: 'embed-media-caption',
+              data: { hName: 'figcaption' },
+              children: [{ type: 'text', value: 'cap' }],
+            },
           ],
           data: {
             item: {
@@ -471,15 +480,19 @@ describe('contract: markdown parses to mdast and writes back to markdown', () =>
       expected: '\\[\\[fname-a]]\n',
     }));
 
-    // bug: input 'linktype::[[x]]\n\n[[a]]\n', expected ':linktype::[[x]]\n\n[[a]]\n', actual ':linktype::[[x]]\n\n\n[[a]]\n'
-    it.skip('a wikiattr followed by a block writes back with one blank line between them', testRoundTrip({
-      mkdn: 'linktype::[[x]]\n'
-          + '\n'
-          + '[[a]]\n',
-      expected: ':linktype::[[x]]\n'
-              + '\n'
-              + '[[a]]\n',
-    }));
+    // bug: input 'linktype::[[x]]\n\n[[a]]\n', expected ':linktype::[[x]]\n\n[[a]]\n',
+    // actual ':linktype::[[x]]\n\n\n[[a]]\n'
+    it.skip(
+      'a wikiattr followed by a block writes back with one blank line between them',
+      testRoundTrip({
+        mkdn: 'linktype::[[x]]\n'
+            + '\n'
+            + '[[a]]\n',
+        expected: ':linktype::[[x]]\n'
+                + '\n'
+                + '[[a]]\n',
+      }),
+    );
 
     it('a media embed caption is not written back', testRoundTrip({
       mkdn: '![[img.png|cap]]',

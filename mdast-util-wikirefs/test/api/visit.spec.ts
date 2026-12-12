@@ -23,7 +23,10 @@ describe('visitNodeType', () => {
       type: 'root',
       children: [
         { type: 'text', value: 'a' },
-        { type: 'paragraph', children: [{ type: 'text', value: 'b' }, { type: 'code', value: 'c' }] },
+        {
+          type: 'paragraph',
+          children: [{ type: 'text', value: 'b' }, { type: 'code', value: 'c' }],
+        },
       ],
     } as Uni.Node,
     type: 'text',

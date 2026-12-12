@@ -39,7 +39,8 @@ function runFromMarkdown(contextMsg: string, tests: TestCaseMdast[]): void {
       it(desc, () => {
         // test vars
         const mkdn: string = test.mkdn;
-        const expdNode: Partial<AttrBoxDataNode | WikiLinkNode | WikiEmbedNode> = test.node as (AttrBoxDataNode | WikiLinkNode | WikiEmbedNode);
+        const expdNode: Partial<AttrBoxDataNode | WikiLinkNode | WikiEmbedNode> =
+          test.node as (AttrBoxDataNode | WikiLinkNode | WikiEmbedNode);
         let cycleStack: string[] = [];
         // setup / go
         // note: wrap fromMarkdown context for markdown wikiembeds to work
@@ -63,10 +64,14 @@ function runFromMarkdown(contextMsg: string, tests: TestCaseMdast[]): void {
                   return 'cycle detected';
                 }
               }
-              const fakeFile: TestFileData | undefined = fileDataMap.find((fileData: TestFileData) => fileData.filename === fname);
+              const fakeFile: TestFileData | undefined = fileDataMap.find(
+                (fileData: TestFileData) => fileData.filename === fname,
+              );
               const content: string | undefined = fakeFile ? fakeFile.content : undefined;
               const toUse: string | undefined = (hText != null && hText !== '')
-                                              ? (content !== undefined ? twine.getHeaderSection(hText, content) : undefined)
+                                              ? (content !== undefined
+                                                ? twine.getHeaderSection(hText, content)
+                                                : undefined)
                                               : content;
               // markdown-only
               if (!wikirefs.isMedia(fname)) {
@@ -116,8 +121,10 @@ function runToMarkdown(contextMsg: string, tests: TestCaseMdast[]): void {
       it(desc, () => {
         // test vars
         // merge suite options with case options
-        const opts: wikirefsExtension.WikiRefsOptions = defu(test.opts, mockOpts) as wikirefsExtension.WikiRefsOptions;
-        const node: AttrBoxDataNode | WikiLinkNode | WikiEmbedNode = test.node as (AttrBoxDataNode | WikiLinkNode | WikiEmbedNode);
+        const opts: wikirefsExtension.WikiRefsOptions =
+          defu(test.opts, mockOpts) as wikirefsExtension.WikiRefsOptions;
+        const node: AttrBoxDataNode | WikiLinkNode | WikiEmbedNode =
+          test.node as (AttrBoxDataNode | WikiLinkNode | WikiEmbedNode);
         const expdMkdn: string = test.mkdn;
         // setup
         // build ast: ast nodes will normally appear in paragraph
@@ -165,7 +172,8 @@ function runInitWikiAttrBox(contextMsg: string, tests: TestCaseMdastBuilder[]): 
       it(desc, () => {
         // test vars
         // merge suite options with case options
-        const opts: wikirefsExtension.WikiRefsOptions = defu(test.opts, mockOpts) as wikirefsExtension.WikiRefsOptions;
+        const opts: wikirefsExtension.WikiRefsOptions =
+          defu(test.opts, mockOpts) as wikirefsExtension.WikiRefsOptions;
         const inNodes: AttrBoxDataNode[] = test.inNodes as AttrBoxDataNode[];
         const expdOutNode: AttrBoxNode = test.outNode as AttrBoxNode;
         // setup

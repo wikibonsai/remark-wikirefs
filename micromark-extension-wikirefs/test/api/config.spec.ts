@@ -46,13 +46,15 @@ describe('configs', () => {
         descr: 'wikilink; typed',
         opts: mockOpts,
         mkdn: ':linktype::[[fname-a]].',
-        html: '<p><a class="wiki link type reftype__linktype doctype__doctype" href="/fname-a" data-href="/fname-a">fname a</a>.</p>',
+        html:
+          '<p><a class="wiki link type reftype__linktype doctype__doctype" href="/fname-a" data-href="/fname-a">fname a</a>.</p>',
       },
       {
         descr: 'wikilink; untyped',
         opts: mockOpts,
         mkdn: '[[fname-a]].',
-        html: '<p><a class="wiki link doctype__doctype" href="/fname-a" data-href="/fname-a">fname a</a>.</p>',
+        html:
+          '<p><a class="wiki link doctype__doctype" href="/fname-a" data-href="/fname-a">fname a</a>.</p>',
       },
       // note: these `![[x]].` cases have a trailing `.` on the same line, so the embed is
       // NOT the whole line — it is a MID-TEXT embed, claimed by the inline construct. the
@@ -98,7 +100,8 @@ describe('configs', () => {
         descr: 'wikiembed; no doctype for media; img',
         opts: mockOpts,
         mkdn: '![[img.png]].',
-        html: '<p><figure class="embed-media" src="img.png" alt="img.png"><img class="embed-image" src="/img.png" alt="img.png"></figure>.</p>',
+        html:
+          '<p><figure class="embed-media" src="img.png" alt="img.png"><img class="embed-image" src="/img.png" alt="img.png"></figure>.</p>',
       },
       {
         descr: 'wikiembed; no doctype for media; video',

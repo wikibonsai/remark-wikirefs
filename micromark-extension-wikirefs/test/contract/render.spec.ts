@@ -57,17 +57,21 @@ describe('contract: markdown renders to html through the micromark extensions', 
 
     it('a typed wikilink in text carries the type and reftype classes', testRender({
       mkdn: 'see :linktype::[[fname-a]]',
-      html: '<p>see <a class="wiki link type reftype__linktype" href="/fname-a" data-href="/fname-a">fname a</a></p>',
+      html:
+        '<p>see <a class="wiki link type reftype__linktype" href="/fname-a" data-href="/fname-a">fname a</a></p>',
     }));
 
     it('a header slugs into the href fragment and a label becomes the text', testRender({
       mkdn: '[[fname-a#Some Header|a label]]',
-      html: '<p><a class="wiki link" href="/fname-a#some-header" data-href="/fname-a#some-header">a label</a></p>',
+      html:
+        '<p><a class="wiki link" href="/fname-a#some-header" data-href="/fname-a#some-header">a label</a></p>',
     }));
 
     it('a note embed renders an article around the resolved content', testRender({
       mkdn: '![[fname-a]]',
-      opts: { resolveEmbedContent: (_env: unknown, fname: string): string => `<p>${fname} body</p>` },
+      opts: {
+        resolveEmbedContent: (_env: unknown, fname: string): string => `<p>${fname} body</p>`,
+      },
       html: '<article class="embed-wrapper">'
           +   '<div class="embed-title">'
           +     '<a class="wiki embed" href="/fname-a" data-href="/fname-a">'
@@ -129,7 +133,8 @@ describe('contract: markdown renders to html through the micromark extensions', 
 
     it('an image embed renders an img element', testRender({
       mkdn: '![[img.png]]',
-      html: '<figure class="embed-media" src="img.png" alt="img.png"><img class="embed-image" src="/img.png" alt="img.png"></figure>',
+      html:
+        '<figure class="embed-media" src="img.png" alt="img.png"><img class="embed-image" src="/img.png" alt="img.png"></figure>',
     }));
 
     it('a video embed renders a video element', testRender({
@@ -176,7 +181,8 @@ describe('contract: markdown renders to html through the micromark extensions', 
     it('baseUrl prefixes the href', testRender({
       mkdn: '[[fname-a]]',
       opts: { baseUrl: '/base' },
-      html: '<p><a class="wiki link" href="/base/fname-a" data-href="/base/fname-a">fname a</a></p>',
+      html:
+        '<p><a class="wiki link" href="/base/fname-a" data-href="/base/fname-a">fname a</a></p>',
     }));
 
     it('cssNames replace the link classes', testRender({
@@ -215,7 +221,8 @@ describe('contract: markdown renders to html through the micromark extensions', 
     it('resolveDocType adds a slugified doctype class to a link', testRender({
       mkdn: '[[fname-a]]',
       opts: { resolveDocType: (): string => 'Doc Type' },
-      html: '<p><a class="wiki link doctype__doc-type" href="/fname-a" data-href="/fname-a">fname a</a></p>',
+      html:
+        '<p><a class="wiki link doctype__doc-type" href="/fname-a" data-href="/fname-a">fname a</a></p>',
     }));
 
     it('resolveDocType adds a slugified doctype class to a note embed', testRender({
@@ -253,7 +260,8 @@ describe('contract: markdown renders to html through the micromark extensions', 
       syntax: syntaxWikiLinks,
       html: htmlWikiLinks,
       mkdn: '![[fname-a]] and [[fname-b]]',
-      expected: '<p>![[fname-a]] and <a class="wiki link" href="/fname-b" data-href="/fname-b">fname b</a></p>',
+      expected:
+        '<p>![[fname-a]] and <a class="wiki link" href="/fname-b" data-href="/fname-b">fname b</a></p>',
     }));
 
     it('the wikiembed extensions leave a wikilink as text', testConstruct({
@@ -394,7 +402,8 @@ describe('contract: markdown renders to html through the micromark extensions', 
     it('a media embed without an href drops its src', testRender({
       mkdn: '![[img.png]]',
       opts: { resolveHtmlHref: noHref },
-      html: '<figure class="embed-media" src="img.png" alt="img.png"><img class="embed-image" alt="img.png"></figure>',
+      html:
+        '<figure class="embed-media" src="img.png" alt="img.png"><img class="embed-image" alt="img.png"></figure>',
     }));
 
     it('a resolveHtmlText that returns nothing falls back to the filename', testRender({
@@ -457,14 +466,21 @@ describe('contract: markdown renders to html through the micromark extensions', 
 
     it('embeds.enable off leaves an embed as text', testRender({
       mkdn: '![[fname-a]]',
-      opts: { embeds: { enable: false, title: 'Embed Content', errorContent: 'Error: Content not found for ' } },
+      opts: {
+        embeds: {
+          enable: false,
+          title: 'Embed Content',
+          errorContent: 'Error: Content not found for ',
+        },
+      },
       html: '<p>![[fname-a]]</p>',
     }));
 
     it('attrs.enable off renders a wikiattr line as text and a link', testRender({
       mkdn: 'linktype::[[fname-a]]\n',
       opts: { attrs: { enable: false } },
-      html: '<p>linktype::<a class="wiki link" href="/fname-a" data-href="/fname-a">fname a</a></p>\n',
+      html:
+        '<p>linktype::<a class="wiki link" href="/fname-a" data-href="/fname-a">fname a</a></p>\n',
     }));
 
     it('an empty wikilink stays text', testRender({

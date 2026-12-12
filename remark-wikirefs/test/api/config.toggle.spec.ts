@@ -75,14 +75,16 @@ describe('config; construct toggling', () => {
       reason: 'attrs disabled, so the attr line is re-read as a typed link',
       opts: linksOnly,
       mkdn: ':attrtype::[[fname-a]]\n',
-      html: '<p><a class="wiki link type reftype__attrtype" href="/fname-a" data-href="/fname-a">fname a</a></p>',
+      html:
+        '<p><a class="wiki link type reftype__attrtype" href="/fname-a" data-href="/fname-a">fname a</a></p>',
     },
     {
       descr: 'wikilink; typed',
       reason: 'renders a typed link',
       opts: linksOnly,
       mkdn: ':linktype::[[fname-a]].',
-      html: '<p><a class="wiki link type reftype__linktype" href="/fname-a" data-href="/fname-a">fname a</a>.</p>',
+      html:
+        '<p><a class="wiki link type reftype__linktype" href="/fname-a" data-href="/fname-a">fname a</a>.</p>',
     },
     {
       descr: 'wikilink; untyped',

@@ -85,10 +85,14 @@ function runMkdnToMdast(contextMsg: string, tests: TestCaseMdast[]): void {
               }
               cycleStack.push(filename);
               // get content
-              const fakeFile: TestFileData | undefined = fileDataMap.find((fileData: TestFileData) => fileData.filename === filename);
+              const fakeFile: TestFileData | undefined = fileDataMap.find(
+                (fileData: TestFileData) => fileData.filename === filename,
+              );
               const content: string | undefined = fakeFile ? fakeFile.content : undefined;
               const toUse: string | undefined = (hText != null && hText !== '')
-                                              ? (content !== undefined ? twine.getHeaderSection(hText, content) : undefined)
+                                              ? (content !== undefined
+                                                ? twine.getHeaderSection(hText, content)
+                                                : undefined)
                                               : content;
               let mdastContent: any;
               if (toUse === undefined) {
@@ -156,10 +160,14 @@ function runMkdnToHtml(contextMsg: string, tests: WikiRefTestCase[]): void {
               }
               cycleStack.push(filename);
               // get content
-              const fakeFile: TestFileData | undefined = fileDataMap.find((fileData: TestFileData) => fileData.filename === filename);
+              const fakeFile: TestFileData | undefined = fileDataMap.find(
+                (fileData: TestFileData) => fileData.filename === filename,
+              );
               const content: string | undefined = fakeFile ? fakeFile.content : undefined;
               const toUse: string | undefined = (hText != null && hText !== '')
-                                              ? (content !== undefined ? twine.getHeaderSection(hText, content) : undefined)
+                                              ? (content !== undefined
+                                                ? twine.getHeaderSection(hText, content)
+                                                : undefined)
                                               : content;
               let mdastContent: any;
               if (toUse === undefined) {
@@ -203,8 +211,10 @@ function runMdastToMkdn(contextMsg: string, tests: TestCaseMdast[]): void {
       it(desc, () => {
         // test vars
         // merge suite options with case options
-        const opts: wikirefsExtension.WikiRefsOptions = defu(test.opts, mockOpts) as wikirefsExtension.WikiRefsOptions;
-        const node: wikirefsUtil.AttrBoxNode | wikirefsUtil.WikiLinkNode = test.node as (wikirefsUtil.AttrBoxNode | wikirefsUtil.WikiLinkNode);
+        const opts: wikirefsExtension.WikiRefsOptions =
+          defu(test.opts, mockOpts) as wikirefsExtension.WikiRefsOptions;
+        const node: wikirefsUtil.AttrBoxNode | wikirefsUtil.WikiLinkNode =
+          test.node as (wikirefsUtil.AttrBoxNode | wikirefsUtil.WikiLinkNode);
         const expdMkdn: string = test.mkdn;
         // setup
         // build ast: ast nodes will normally appear in paragraph
@@ -309,10 +319,14 @@ function runMkdnToHtmlVFile(contextMsg: string, tests: WikiRefTestCase[]): void 
               }
               cycleStack.push(filename);
               // get content
-              const fakeFile: TestFileData | undefined = fileDataMap.find((fileData: TestFileData) => fileData.filename === filename);
+              const fakeFile: TestFileData | undefined = fileDataMap.find(
+                (fileData: TestFileData) => fileData.filename === filename,
+              );
               const content: string | undefined = fakeFile ? fakeFile.content : undefined;
               const toUse: string | undefined = (hText != null && hText !== '')
-                                              ? (content !== undefined ? twine.getHeaderSection(hText, content) : undefined)
+                                              ? (content !== undefined
+                                                ? twine.getHeaderSection(hText, content)
+                                                : undefined)
                                               : content;
               let mdastContent: any;
               if (toUse === undefined) {
@@ -421,7 +435,10 @@ describe('remark-wikirefs', () => {
                         + '</section>\n';
         }
         // wikiattrs not allowed inside
-        if (testcase.descr === 'mixed; fall-through; wikiattr -> wikilink; prefixed; w/ other mkdn constructs; nested; gfm; footnote') {
+        if (
+          testcase.descr ===
+          'mixed; fall-through; wikiattr -> wikilink; prefixed; w/ other mkdn constructs; nested; gfm; footnote'
+        ) {
           testcase.html = '<p>'
                         +   '<sup>'
                         +     '<a href="#user-content-fn-fn" id="user-content-fnref-fn" data-footnote-ref aria-describedby="footnote-label">'
@@ -445,7 +462,10 @@ describe('remark-wikirefs', () => {
                         +   '</ol>\n'
                         + '</section>\n';
         }
-        if (testcase.descr === 'mixed; fall-through; wikiattr -> wikilink; unprefixed; w/ other mkdn constructs; nested; gfm; footnote') {
+        if (
+          testcase.descr ===
+          'mixed; fall-through; wikiattr -> wikilink; unprefixed; w/ other mkdn constructs; nested; gfm; footnote'
+        ) {
           testcase.html = '<p>'
                         +   '<sup>'
                         +     '<a href="#user-content-fn-fn" id="user-content-fnref-fn" data-footnote-ref aria-describedby="footnote-label">'
@@ -549,7 +569,10 @@ describe('remark-wikirefs', () => {
                       +   '</div>'
                       + '</article>';
       }
-      if (testcase.descr === 'wikiembed; mkdn; w/ other mkdn constructs; header; gfm; section w/ footnote') {
+      if (
+        testcase.descr ===
+        'wikiembed; mkdn; w/ other mkdn constructs; header; gfm; section w/ footnote'
+      ) {
         testcase.html = '<article class="embed-wrapper">'
                       +   '<div class="embed-title">'
                       +     '<a class="wiki embed"'

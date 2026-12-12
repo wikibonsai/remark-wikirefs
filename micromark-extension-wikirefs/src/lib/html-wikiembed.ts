@@ -193,7 +193,11 @@ export function htmlWikiEmbeds(opts: Partial<WikiRefsOptions>): HtmlExtension {
       // open : embed content
       this.tag(`<div class="${fullOpts.cssNames.embedContent}">`);
       // inner : embed content (already-rendered html string, or an error placeholder)
-      const htmlContent: string | undefined = fullOpts.resolveEmbedContent?.(undefined, filename, hText);
+      const htmlContent: string | undefined = fullOpts.resolveEmbedContent?.(
+        undefined,
+        filename,
+        hText,
+      );
       if (!htmlContent) {
         // errorContent is consumer config (intentional); the note-derived filename is escaped
         this.raw(fullOpts.embeds.errorContent + '\'' + twine.escapeHTML(filename) + '\'');

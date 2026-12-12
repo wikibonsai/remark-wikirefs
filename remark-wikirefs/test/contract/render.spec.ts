@@ -40,7 +40,10 @@ const noHref = (): undefined => undefined;
 const throwingContent = (): never => { throw new Error('content store offline'); };
 
 const bodyContent: Opts = {
-  resolveEmbedContent: (): unknown => ({ type: 'paragraph', children: [{ type: 'text', value: 'body' }] }),
+  resolveEmbedContent: (): unknown => ({
+    type: 'paragraph',
+    children: [{ type: 'text', value: 'body' }],
+  }),
 };
 
 /**
@@ -222,14 +225,20 @@ describe('contract: markdown renders to html through the remark plugin', () => {
       const warn: typeof console.warn = console.warn;
       const calls: unknown[][] = [];
       console.warn = (...args: unknown[]): void => { calls.push(args); };
-      const oldRemark: any = { Parser: { prototype: { blockTokenizers: {} } }, data: (): object => ({}) };
+      const oldRemark: any = {
+        Parser: { prototype: { blockTokenizers: {} } },
+        data: (): object => ({}),
+      };
       try {
         remarkWikiLinks.call(oldRemark);
         remarkWikiEmbeds.call(oldRemark);
       } finally {
         console.warn = warn;
       }
-      assert.deepStrictEqual(calls, [['[remark-wikirefs] Warning: please upgrade to remark 13 to use this plugin']]);
+      assert.deepStrictEqual(
+        calls,
+        [['[remark-wikirefs] Warning: please upgrade to remark 13 to use this plugin']],
+      );
     });
 
   });
@@ -278,8 +287,9 @@ describe('contract: markdown renders to html through the remark plugin', () => {
 
     it('punctuation after an embed keeps its own paragraph', testRender({
       mkdn: '![[img.png]].',
-      html: '<figure class="embed-media" src="img.png" alt="img.png"><img class="embed-image" src="/img.png" alt="img.png"></figure>\n'
-          + '<p>.</p>',
+      html:
+          '<figure class="embed-media" src="img.png" alt="img.png"><img class="embed-image" src="/img.png" alt="img.png"></figure>\n'
+        + '<p>.</p>',
     }));
 
     it('a mid-text embed writes back to markdown as its own paragraph', testMkdn({
@@ -337,25 +347,37 @@ describe('contract: markdown renders to html through the remark plugin', () => {
       html: '<div></div>',
     }));
 
-    it('a plugin that owns the attrbox gets its wiki values resolved and no second attrbox', testRender({
-      mkdn: 'linktype::[[fname-b]]',
-      opts: { baseUrl: '/b', resolveHtmlHref: (fname: string): string => '/' + fname, resolveHtmlText: (): string => 'T' },
-      before: [attrBoxOwner],
-      html: '<aside><a class="attr wiki" href="/b/fname-a" data-href="/b/fname-a">T</a><span class="attr string">plain</span></aside>\n'
+    it(
+      'a plugin that owns the attrbox gets its wiki values resolved and no second attrbox',
+      testRender({
+        mkdn: 'linktype::[[fname-b]]',
+        opts: {
+          baseUrl: '/b',
+          resolveHtmlHref: (fname: string): string => '/' + fname,
+          resolveHtmlText: (): string => 'T',
+        },
+        before: [attrBoxOwner],
+        html:
+            '<aside><a class="attr wiki" href="/b/fname-a" data-href="/b/fname-a">T</a><span class="attr string">plain</span></aside>\n'
           + '<p>linktype::<a class="wiki link" href="/b/fname-b" data-href="/b/fname-b">T</a></p>',
-    }));
+      }),
+    );
 
     it('a wiki value the resolver cannot place renders invalid with its brackets', testRender({
       mkdn: 'x',
       opts: { resolveHtmlHref: noHref },
       before: [attrBoxOwner],
-      html: '<aside><a class="attr wiki invalid">[[fname-a]]</a><span class="attr string">plain</span></aside>\n'
-          + '<p>x</p>',
+      html:
+          '<aside><a class="attr wiki invalid">[[fname-a]]</a><span class="attr string">plain</span></aside>\n'
+        + '<p>x</p>',
     }));
 
     it('a resolved wiki value carries the doctype class', testRender({
       mkdn: 'x',
-      opts: { resolveHtmlHref: (fname: string): string => '/' + fname, resolveDocType: (): string => 'Doc Type' },
+      opts: {
+        resolveHtmlHref: (fname: string): string => '/' + fname,
+        resolveDocType: (): string => 'Doc Type',
+      },
       before: [attrBoxOwner],
       html: '<aside>'
           +   '<a class="attr wiki doctype__doc-type" href="/fname-a" data-href="/fname-a">'
@@ -369,13 +391,15 @@ describe('contract: markdown renders to html through the remark plugin', () => {
     }));
 
     // bug: input a claimed-attrbox wiki value '[[fname-a]]' with no resolveHtmlHref option,
-    // expected '<a class="attr wiki" href="/fname-a" data-href="/fname-a">fname a</a>' (the default resolvers, as wikilinks get),
+    // expected '<a class="attr wiki" href="/fname-a" data-href="/fname-a">fname a</a>'
+    // (the default resolvers, as wikilinks get),
     // actual '<a class="attr wiki invalid">[[fname-a]]</a>'
     it.skip('a wiki value resolves through the default resolvers', testRender({
       mkdn: 'x',
       before: [attrBoxOwner],
-      html: '<aside><a class="attr wiki" href="/fname-a" data-href="/fname-a">fname a</a><span class="attr string">plain</span></aside>\n'
-          + '<p>x</p>',
+      html:
+          '<aside><a class="attr wiki" href="/fname-a" data-href="/fname-a">fname a</a><span class="attr string">plain</span></aside>\n'
+        + '<p>x</p>',
     }));
 
   });

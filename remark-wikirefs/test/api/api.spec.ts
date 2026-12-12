@@ -67,10 +67,14 @@ function runMkdnToHtml(contextMsg: string, tests: APITest[]): void {
                 }
               }
               // get content
-              const fakeFile: TestFileData | undefined = fileDataMap.find((fileData: TestFileData) => fileData.filename === filename);
+              const fakeFile: TestFileData | undefined = fileDataMap.find(
+                (fileData: TestFileData) => fileData.filename === filename,
+              );
               const content: string | undefined = fakeFile ? fakeFile.content : undefined;
               const toUse: string | undefined = (hText != null && hText !== '')
-                                              ? (content !== undefined ? twine.getHeaderSection(hText, content) : undefined)
+                                              ? (content !== undefined
+                                                ? twine.getHeaderSection(hText, content)
+                                                : undefined)
                                               : content;
               let mdastContent: any;
               cycleStack.push(filename);
@@ -151,28 +155,32 @@ describe('wiki construct plugin api', () => {
       plugin: remarkWikiLinks,
       opts: mockOpts,
       mkdn: ':attrtype::[[fname-a]]\n',
-      html: '<p><a class="wiki link type reftype__attrtype" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a></p>',
+      html:
+        '<p><a class="wiki link type reftype__attrtype" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a></p>',
     },
     {
       descr: 'wikilink; typed',
       plugin: remarkWikiLinks,
       opts: mockOpts,
       mkdn: ':linktype::[[fname-a]].',
-      html: '<p><a class="wiki link type reftype__linktype" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>.</p>',
+      html:
+        '<p><a class="wiki link type reftype__linktype" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>.</p>',
     },
     {
       descr: 'wikilink; untyped',
       plugin: remarkWikiLinks,
       opts: mockOpts,
       mkdn: '[[fname-a]].',
-      html: '<p><a class="wiki link" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>.</p>',
+      html:
+        '<p><a class="wiki link" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>.</p>',
     },
     {
       descr: 'wikiembed; mkdn',
       plugin: remarkWikiLinks,
       opts: defu({ links: { overrideEmbeds: true } }, mockOpts),
       mkdn: '![[fname-a]].',
-      html: '<p><a class="wiki link" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>.</p>',
+      html:
+        '<p><a class="wiki link" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>.</p>',
       // todo:
       // html: '<p>!<a class="wiki link" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>.</p>',
     },

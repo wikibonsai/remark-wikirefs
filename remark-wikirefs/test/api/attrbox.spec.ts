@@ -35,12 +35,24 @@ describe('remark-wikirefs: attrbox-data nodes', () => {
     assert.ok(String(processor.processSync(mkdn)).includes(':attrtype::[[fname-a]]'));
   };
 
-  it('remarkWikiRefs; render on; the attrbox replaces the in-place data nodes', testRenderOn(remarkWikiRefs));
+  it(
+    'remarkWikiRefs; render on; the attrbox replaces the in-place data nodes',
+    testRenderOn(remarkWikiRefs),
+  );
 
-  it('remarkWikiRefs; render off; data nodes stay in place for the markdown round trip', testRenderOff(remarkWikiRefs));
+  it(
+    'remarkWikiRefs; render off; data nodes stay in place for the markdown round trip',
+    testRenderOff(remarkWikiRefs),
+  );
 
-  it('remarkWikiAttrs; render on; the attrbox replaces the in-place data nodes', testRenderOn(remarkWikiAttrs));
+  it(
+    'remarkWikiAttrs; render on; the attrbox replaces the in-place data nodes',
+    testRenderOn(remarkWikiAttrs),
+  );
 
-  it('remarkWikiAttrs; render off; data nodes stay in place for the markdown round trip', testRenderOff(remarkWikiAttrs));
+  it(
+    'remarkWikiAttrs; render off; data nodes stay in place for the markdown round trip',
+    testRenderOff(remarkWikiAttrs),
+  );
 
 });

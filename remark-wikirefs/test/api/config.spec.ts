@@ -54,10 +54,14 @@ function runMkdnToHtml(contextMsg: string, tests: WikiRefTestCase[]): void {
                 }
               }
               // get content
-              const fakeFile: TestFileData | undefined = fileDataMap.find((fileData: TestFileData) => fileData.filename === filename);
+              const fakeFile: TestFileData | undefined = fileDataMap.find(
+                (fileData: TestFileData) => fileData.filename === filename,
+              );
               const content: string | undefined = fakeFile ? fakeFile.content : undefined;
               const toUse: string | undefined = (hText != null && hText !== '')
-                                              ? (content !== undefined ? twine.getHeaderSection(hText, content) : undefined)
+                                              ? (content !== undefined
+                                                ? twine.getHeaderSection(hText, content)
+                                                : undefined)
                                               : content;
               let mdastContent: any;
               cycleStack.push(filename);
@@ -129,13 +133,15 @@ describe('configs', () => {
         descr: 'wikilink; typed',
         opts: mockOpts,
         mkdn: ':linktype::[[fname-a]].',
-        html: '<p><a class="wiki link type reftype__linktype doctype__doctype" href="/fname-a" data-href="/fname-a">fname a</a>.</p>',
+        html:
+          '<p><a class="wiki link type reftype__linktype doctype__doctype" href="/fname-a" data-href="/fname-a">fname a</a>.</p>',
       },
       {
         descr: 'wikilink; untyped',
         opts: mockOpts,
         mkdn: '[[fname-a]].',
-        html: '<p><a class="wiki link doctype__doctype" href="/fname-a" data-href="/fname-a">fname a</a>.</p>',
+        html:
+          '<p><a class="wiki link doctype__doctype" href="/fname-a" data-href="/fname-a">fname a</a>.</p>',
       },
       // `![[x]].` = a mid-text embed (trailing `.`); the remark tree-transformer hoists
       // the block <article>/<figure> out of the paragraph, leaving the trailing `.` in a
@@ -180,7 +186,8 @@ describe('configs', () => {
         descr: 'wikiembed; no doctype for media; img',
         opts: mockOpts,
         mkdn: '![[img.png]].',
-        html: '<figure class="embed-media" src="img.png" alt="img.png"><img class="embed-image" src="/img.png" alt="img.png"></figure><p>.</p>',
+        html:
+          '<figure class="embed-media" src="img.png" alt="img.png"><img class="embed-image" src="/img.png" alt="img.png"></figure><p>.</p>',
       },
       {
         descr: 'wikiembed; no doctype for media; video',

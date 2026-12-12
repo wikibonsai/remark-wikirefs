@@ -28,9 +28,19 @@ interface BuildCase {
   expected: unknown;
 }
 
-const CSS: WikiAttrCssNames = { attr: 'attr', wiki: 'wiki', invalid: 'invalid', doctype: 'doctype__' };
+const CSS: WikiAttrCssNames = {
+  attr: 'attr',
+  wiki: 'wiki',
+  invalid: 'invalid',
+  doctype: 'doctype__',
+};
 
-const item = (filename: string, htmlHref: string, htmlText: string, doctype: string = ''): wikirefsExtension.WikiAttrData => ({
+const item = (
+  filename: string,
+  htmlHref: string,
+  htmlText: string,
+  doctype: string = '',
+): wikirefsExtension.WikiAttrData => ({
   type: 'wiki',
   doctype,
   filename,
@@ -93,7 +103,10 @@ describe('attrbox builders', () => {
                 children: [{
                   type: 'wikiattr',
                   children: [{ type: 'text', value: 'x' }],
-                  data: { hName: 'a', hProperties: { className: ['attr', 'wiki'], href: '/x', dataHref: '/x' } },
+                  data: {
+                    hName: 'a',
+                    hProperties: { className: ['attr', 'wiki'], href: '/x', dataHref: '/x' },
+                  },
                 }],
                 data: { hName: 'dd' },
               },
@@ -102,7 +115,10 @@ describe('attrbox builders', () => {
                 children: [{
                   type: 'wikiattr',
                   children: [{ type: 'text', value: 'y' }],
-                  data: { hName: 'a', hProperties: { className: ['attr', 'wiki'], href: '/y', dataHref: '/y' } },
+                  data: {
+                    hName: 'a',
+                    hProperties: { className: ['attr', 'wiki'], href: '/y', dataHref: '/y' },
+                  },
                 }],
                 data: { hName: 'dd' },
               },
@@ -204,7 +220,10 @@ describe('attrbox builders', () => {
       expected: {
         type: 'wikiattr',
         children: [{ type: 'text', value: 'title a' }],
-        data: { hName: 'a', hProperties: { className: ['attr', 'wiki'], href: '/fname-a', dataHref: '/fname-a' } },
+        data: {
+          hName: 'a',
+          hProperties: { className: ['attr', 'wiki'], href: '/fname-a', dataHref: '/fname-a' },
+        },
       },
     }));
 
@@ -215,7 +234,11 @@ describe('attrbox builders', () => {
         children: [{ type: 'text', value: 'title a' }],
         data: {
           hName: 'a',
-          hProperties: { className: ['attr', 'wiki', 'doctype__doc-type'], href: '/fname-a', dataHref: '/fname-a' },
+          hProperties: {
+            className: ['attr', 'wiki', 'doctype__doc-type'],
+            href: '/fname-a',
+            dataHref: '/fname-a',
+          },
         },
       },
     }));
@@ -225,7 +248,10 @@ describe('attrbox builders', () => {
       expected: {
         type: 'wikiattr',
         children: [{ type: 'text', value: 'fname-a' }],
-        data: { hName: 'a', hProperties: { className: ['attr', 'wiki'], href: '/fname-a', dataHref: '/fname-a' } },
+        data: {
+          hName: 'a',
+          hProperties: { className: ['attr', 'wiki'], href: '/fname-a', dataHref: '/fname-a' },
+        },
       },
     }));
 
@@ -243,11 +269,18 @@ describe('attrbox builders', () => {
   describe('addWikiAttrVal', () => {
 
     it('appends a dd wrapping the item anchor', (): void => {
-      const group: AttrGroupNode = { type: 'attr-group', children: [], data: { hName: 'div' } } as unknown as AttrGroupNode;
+      const group: AttrGroupNode = {
+        type: 'attr-group',
+        children: [],
+        data: { hName: 'div' },
+      } as unknown as AttrGroupNode;
       const fullOpts: any = {
         ...wikirefsExtension.defaultsWikiRefs(),
         ...wikirefsExtension.defaultsWikiAttrs(),
-        cssNames: { ...wikirefsExtension.defaultsWikiRefs().cssNames, ...wikirefsExtension.defaultsWikiAttrs().cssNames },
+        cssNames: {
+          ...wikirefsExtension.defaultsWikiRefs().cssNames,
+          ...wikirefsExtension.defaultsWikiAttrs().cssNames,
+        },
       };
       addWikiAttrVal(group, 'a', item('x', '/x', 'x'), fullOpts);
       assert.deepStrictEqual(group, {
@@ -257,7 +290,10 @@ describe('attrbox builders', () => {
           children: [{
             type: 'wikiattr',
             children: [{ type: 'text', value: 'x' }],
-            data: { hName: 'a', hProperties: { className: ['attr', 'wiki'], href: '/x', dataHref: '/x' } },
+            data: {
+              hName: 'a',
+              hProperties: { className: ['attr', 'wiki'], href: '/x', dataHref: '/x' },
+            },
           }],
           data: { hName: 'dd' },
         }],

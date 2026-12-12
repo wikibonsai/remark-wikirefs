@@ -60,7 +60,9 @@ function run(contextMsg: string, tests: WikiRefTestCase[]): void {
                 }
                 cycleStack.push(filename);
                 // get content
-                const fakeFile: TestFileData | undefined = fileDataMap.find((fileData: TestFileData) => fileData.filename === filename);
+                const fakeFile: TestFileData | undefined = fileDataMap.find(
+                  (fileData: TestFileData) => fileData.filename === filename,
+                );
                 const content: string | undefined = fakeFile ? fakeFile.content : undefined;
                 let renderedContent: string | undefined;
                 if (content === undefined) {
@@ -286,7 +288,10 @@ describe('micromark-wikirefs', () => {
                       +   '</div>'
                       + '</article>';
       }
-      if (testcase.descr === 'wikiembed; mkdn; w/ other mkdn constructs; header; gfm; section w/ footnote') {
+      if (
+        testcase.descr ===
+        'wikiembed; mkdn; w/ other mkdn constructs; header; gfm; section w/ footnote'
+      ) {
         testcase.html = '<article class="embed-wrapper">'
                       +   '<div class="embed-title">'
                       +     '<a class="wiki embed"'

@@ -85,7 +85,8 @@ describe('config; css class names', () => {
       reason: 'only appears on a typed link',
       opts: { cssNames: { type: 'custom-type' } },
       mkdn: ':linktype1::[[fname-a]].',
-      html: '<p><a class="wiki link custom-type reftype__linktype1" href="/fname-a" data-href="/fname-a">fname a</a>.</p>',
+      html:
+        '<p><a class="wiki link custom-type reftype__linktype1" href="/fname-a" data-href="/fname-a">fname a</a>.</p>',
     },
     {
       descr: 'embed',
@@ -329,7 +330,8 @@ describe('config; css class names', () => {
       reason: 'on the media <figure> (image input)',
       opts: { cssNames: { embedMedia: 'custom-embed-media' } },
       mkdn: '![[image.png]]\n',
-      html: '<figure class="custom-embed-media" src="image.png" alt="image.png"><img class="embed-image" src="/image.png" alt="image.png"></figure>',
+      html:
+        '<figure class="custom-embed-media" src="image.png" alt="image.png"><img class="embed-image" src="/image.png" alt="image.png"></figure>',
     },
     {
       descr: 'embedAudio',
@@ -346,7 +348,8 @@ describe('config; css class names', () => {
       reason: 'on the <img> element',
       opts: { cssNames: { embedImage: 'custom-embed-image' } },
       mkdn: '![[image.png]]\n',
-      html: '<figure class="embed-media" src="image.png" alt="image.png"><img class="custom-embed-image" src="/image.png" alt="image.png"></figure>',
+      html:
+        '<figure class="embed-media" src="image.png" alt="image.png"><img class="custom-embed-image" src="/image.png" alt="image.png"></figure>',
     },
     {
       descr: 'embedPDF',

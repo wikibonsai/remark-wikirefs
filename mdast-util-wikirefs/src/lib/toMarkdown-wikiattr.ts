@@ -86,7 +86,8 @@ export function toMarkdownWikiAttrs(
     let value: string = '';
 
     for (const [attrtype, wikiattr] of Object.entries(wikiattrs)) {
-      const wikiAttrPayLoad: wikirefsExtension.WikiAttrData[] = wikiattr as wikirefsExtension.WikiAttrData[];
+      const wikiAttrPayLoad: wikirefsExtension.WikiAttrData[] =
+        wikiattr as wikirefsExtension.WikiAttrData[];
       // attrtype / key
       const nodeAttrType: string = safe(
         context, // todo: 'context' -> 'state' (see: https://github.com/syntax-tree/mdast-util-to-markdown/commit/e812c7954f8b8ea5dd68476c856cbfd7cc4c442b)
@@ -121,7 +122,11 @@ export function toMarkdownWikiAttrs(
         }
         // multiple items, list mkdn-separated
         if ((wikiAttrPayLoad.length > 1) && listKind === 'mkdn') {
-          value += ('\n' + '- ' + wikirefs.CONST.MARKER.OPEN + nodeFileName + wikirefs.CONST.MARKER.CLOSE);
+          value += ('\n'
+                  + '- '
+                  + wikirefs.CONST.MARKER.OPEN
+                  + nodeFileName
+                  + wikirefs.CONST.MARKER.CLOSE);
         }
         // add last newline after last item
         if (isLastItem) {

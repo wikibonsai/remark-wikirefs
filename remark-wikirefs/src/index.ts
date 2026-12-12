@@ -37,14 +37,20 @@ function resolveWikiAttrMarkers(tree: Uni.Parent, opts?: WikiRefsOpts): void {
     if (!m) { return; }
     const target: string = m[1];
     node.data.hName = 'a';
-    const href: string | undefined = (opts as any)?.resolveHtmlHref ? (opts as any).resolveHtmlHref(target) : undefined;
+    const href: string | undefined = (opts as any)?.resolveHtmlHref
+                                   ? (opts as any).resolveHtmlHref(target)
+                                   : undefined;
     if (href === undefined) {
       // zombie -> invalid, keep the [[brackets]] children
       hp.className = [ attr, wiki, (cssNames.invalid || 'invalid') ];
       return;
     }
-    const text: string = ((opts as any)?.resolveHtmlText && (opts as any).resolveHtmlText(target)) || target;
-    const doctype: string = (opts as any)?.resolveDocType ? ((opts as any).resolveDocType(target) || '') : '';
+    const text: string = ((opts as any)?.resolveHtmlText
+                       && (opts as any).resolveHtmlText(target))
+                      || target;
+    const doctype: string = (opts as any)?.resolveDocType
+                          ? ((opts as any).resolveDocType(target) || '')
+                          : '';
     const className: string[] = [ attr, wiki ];
     if (doctype) { className.push((cssNames.doctype || 'doctype__') + twine.slugify(doctype)); }
     hp.className = className;
@@ -82,7 +88,9 @@ function unravelWikiEmbeds(tree: Uni.Parent): void {
     }
     if (!node || node.type !== 'paragraph' || !Array.isArray(node.children)) { continue; }
     const kids: any[] = node.children;
-    const hasMidText: boolean = kids.some((c: any) => c && c.type === WIKI.EMBED && c.data && c.data.midText);
+    const hasMidText: boolean = kids.some(
+      (c: any) => c && c.type === WIKI.EMBED && c.data && c.data.midText,
+    );
     if (!hasMidText) { continue; }
     // split the paragraph's inline children at each embed
     const replacement: any[] = [];
@@ -173,7 +181,8 @@ export function remarkWikiRefs(this: Processor, opts?: WikiRefsOpts): WikiRefsTr
     resolveWikiAttrMarkers(tree, opts);
     // build our own attrbox only if caml hasn't claimed/placed one (stand-down)
     if (doRenderAttrBox && !hasAttrBox(tree)) {
-      const attrbox: wikirefsUtil.AttrBoxNode | undefined = wikirefsUtil.initWikiAttrBox(tree, opts);
+      const attrbox: wikirefsUtil.AttrBoxNode | undefined =
+        wikirefsUtil.initWikiAttrBox(tree, opts);
       if (attrbox !== undefined) {
         // the attrbox now holds every attr: drop the in-place data nodes
         // (html renders them as empty divs)
@@ -207,7 +216,8 @@ export function remarkWikiAttrs(this: Processor, opts?: WikiRefsOpts): WikiRefsT
   return function (tree: Uni.Parent): void {
     unravelWikiEmbeds(tree);
     if (doRenderAttrBox) {
-      const attrbox: wikirefsUtil.AttrBoxNode | undefined = wikirefsUtil.initWikiAttrBox(tree, opts);
+      const attrbox: wikirefsUtil.AttrBoxNode | undefined =
+        wikirefsUtil.initWikiAttrBox(tree, opts);
       if (attrbox !== undefined) {
         // the attrbox now holds every attr: drop the in-place data nodes
         // (html renders them as empty divs)
