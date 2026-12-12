@@ -5,8 +5,6 @@ import { Processor, unified } from 'unified';
 import remarkParse from 'remark-parse';
 import remarkStringify from 'remark-stringify';
 import remarkRehype from 'remark-rehype';
-// import rehypeParse from 'rehype-parse';
-// import rehypeRemark from 'rehype-remark';
 import rehypeStringify from 'rehype-stringify';
 import remarkGfm from 'remark-gfm';
 import { VFile } from 'vfile';
@@ -247,34 +245,6 @@ function runMdastToMkdn(contextMsg: string, tests: TestCaseMdast[]): void {
 
   });
 }
-
-// function runHtmlToMkdn(contextMsg: string, tests: TestCaseHtml[]): void {
-//   context(contextMsg, () => {
-//     let i = 0;
-//     for(let test of tests) {
-//       let desc = `[${('00' + (++i)).slice(-3)}] ` + (test.descr || '');
-//       it(desc, () => {
-//         // test vars
-//         // merge suite options with case options
-//         const opts: Partial<WikiRefsOptions> = defu(test.opts, mockOpts);
-//         const html: string = test.html;
-//         const expdMkdn: string = test.mkdn;
-//         // setup
-//         // init -- processor build from: https://github.com/rehypejs/rehype/tree/main/packages/rehype-parse#use
-//         const processor: Processor = unified().use(rehypeParse)
-//                                               .use(rehypeRemark)
-//                                               // .use(rehypeParse as any)
-//                                               // .use(rehypeRemark as any)
-//                                               .use(remarkStringify)
-//                                               .use(wikiRefsPlugin, opts);
-//         // go
-//         var actlMkdn: string = String(processor.processSync(html));
-//         // assert
-//         assert.strictEqual(actlMkdn, expdMkdn);
-//       });
-//     }
-//   });
-// }
 
 // vfile
 
