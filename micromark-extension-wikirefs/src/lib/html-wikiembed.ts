@@ -14,7 +14,7 @@ import { MEDIA } from '../util/const';
 
 
 /** the micromark html extension for wikiembeds (shapes in the README under WikiEmbeds) */
-export function htmlWikiEmbeds(opts: Partial<WikiRefsOptions>): HtmlExtension {
+export function htmlWikiEmbeds(opts?: Partial<WikiRefsOptions>): HtmlExtension {
   const fullOpts: DefaultsWikiRefs & DefaultsWikiEmbeds = defu(
     opts, defaultsWikiEmbeds(), defaultsWikiRefs(),
   ) as DefaultsWikiRefs & DefaultsWikiEmbeds;
