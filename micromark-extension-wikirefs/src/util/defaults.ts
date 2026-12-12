@@ -10,27 +10,6 @@ import * as twine from '@wikibonsai/twine-utils';
 import * as wikirefs from '@wikibonsai/wikirefs';
 
 
-// default resolvers
-
-/** default display text for a target: its filename with hyphens as spaces */
-export function resolveHtmlText(fname: string): string {
-  return fname.replace(/-/g, ' ');
-}
-
-/** default href for a target: `/` plus the slugified filename, keeping a media extension */
-export function resolveHtmlHref(fname: string): string {
-  const extname: string = wikirefs.isMedia(fname) ? path.extname(fname) : '';
-  fname = fname.replace(extname, '');
-  return '/' + twine.slugify(fname) + extname;
-}
-
-/** default embed content: a placeholder string naming the embedded file */
-export function resolveEmbedContent(_env?: unknown, fname?: string): string {
-  return (fname ?? '') + ' embed content';
-}
-
-// default option types and objects
-
 /** the shape `defaultsWikiRefs()` returns */
 export interface DefaultsWikiRefs {
   resolveHtmlText: (fname: string) => string;
@@ -58,33 +37,6 @@ export interface DefaultsWikiRefs {
   },
 }
 
-/** defaults shared by every construct: resolvers, `baseUrl`, css names, and the kind toggles */
-export function defaultsWikiRefs(): DefaultsWikiRefs {
-  return {
-    resolveHtmlHref: resolveHtmlHref,
-    resolveHtmlText: resolveHtmlText,
-    baseUrl: '',
-    cssNames: {
-      // wiki
-      wiki: 'wiki',
-      invalid: 'invalid',
-      header: 'header',
-      // types
-      doctype: 'doctype__',
-    },
-    attrs: {
-      enable: true,
-      render: true,
-    },
-    links: {
-      enable: true,
-    },
-    embeds: {
-      enable: true,
-    },
-  };
-}
-
 /** the shape `defaultsWikiAttrs()` returns */
 export interface DefaultsWikiAttrs {
   cssNames: {
@@ -108,31 +60,6 @@ export interface DefaultsWikiAttrs {
   },
 }
 
-/** wikiattr defaults: attrbox css names and the `attrs` options */
-export function defaultsWikiAttrs(): DefaultsWikiAttrs {
-  return {
-    cssNames: {
-      // kinds
-      attr: 'attr',
-      // types
-      reftype: 'reftype__',
-      // attr
-      attrbox: 'attrbox',
-      attrItem: 'attr-item',
-    },
-    attrs: {
-      enable: true,
-      render: true,
-      title: 'Attributes',
-      toMarkdown: {
-        format: 'none',
-        listKind: 'mkdn',
-        prefixed: true,
-      },
-    },
-  };
-}
-
 /** the shape `defaultsWikiLinks()` returns */
 export interface DefaultsWikiLinks {
   cssNames: {
@@ -147,25 +74,6 @@ export interface DefaultsWikiLinks {
   links: {
     enable: boolean;
     overrideEmbeds: boolean;
-  };
-}
-
-/** wikilink defaults: link css names and the `links` options */
-export function defaultsWikiLinks(): DefaultsWikiLinks {
-  return {
-    cssNames: {
-      // kinds
-      link: 'link',
-      // types
-      type: 'type',
-      reftype: 'reftype__',
-      // attr
-      attrbox: 'attrbox',
-    },
-    links: {
-      enable: true,
-      overrideEmbeds: false,
-    },
   };
 }
 
@@ -197,6 +105,98 @@ export interface DefaultsWikiEmbeds {
     title: string;
     errorContent: string;
   },
+}
+
+// default resolvers
+
+/** default display text for a target: its filename with hyphens as spaces */
+export function resolveHtmlText(fname: string): string {
+  return fname.replace(/-/g, ' ');
+}
+
+/** default href for a target: `/` plus the slugified filename, keeping a media extension */
+export function resolveHtmlHref(fname: string): string {
+  const extname: string = wikirefs.isMedia(fname) ? path.extname(fname) : '';
+  fname = fname.replace(extname, '');
+  return '/' + twine.slugify(fname) + extname;
+}
+
+/** default embed content: a placeholder string naming the embedded file */
+export function resolveEmbedContent(_env?: unknown, fname?: string): string {
+  return (fname ?? '') + ' embed content';
+}
+
+// default option types and objects
+
+/** defaults shared by every construct: resolvers, `baseUrl`, css names, and the kind toggles */
+export function defaultsWikiRefs(): DefaultsWikiRefs {
+  return {
+    resolveHtmlHref: resolveHtmlHref,
+    resolveHtmlText: resolveHtmlText,
+    baseUrl: '',
+    cssNames: {
+      // wiki
+      wiki: 'wiki',
+      invalid: 'invalid',
+      header: 'header',
+      // types
+      doctype: 'doctype__',
+    },
+    attrs: {
+      enable: true,
+      render: true,
+    },
+    links: {
+      enable: true,
+    },
+    embeds: {
+      enable: true,
+    },
+  };
+}
+
+/** wikiattr defaults: attrbox css names and the `attrs` options */
+export function defaultsWikiAttrs(): DefaultsWikiAttrs {
+  return {
+    cssNames: {
+      // kinds
+      attr: 'attr',
+      // types
+      reftype: 'reftype__',
+      // attr
+      attrbox: 'attrbox',
+      attrItem: 'attr-item',
+    },
+    attrs: {
+      enable: true,
+      render: true,
+      title: 'Attributes',
+      toMarkdown: {
+        format: 'none',
+        listKind: 'mkdn',
+        prefixed: true,
+      },
+    },
+  };
+}
+
+/** wikilink defaults: link css names and the `links` options */
+export function defaultsWikiLinks(): DefaultsWikiLinks {
+  return {
+    cssNames: {
+      // kinds
+      link: 'link',
+      // types
+      type: 'type',
+      reftype: 'reftype__',
+      // attr
+      attrbox: 'attrbox',
+    },
+    links: {
+      enable: true,
+      overrideEmbeds: false,
+    },
+  };
 }
 
 /** wikiembed defaults: the embed content resolver, embed css names, and the `embeds` options */
