@@ -7,7 +7,6 @@ import type * as wikirefsExtension from '@wikibonsai/micromark-extension-wikiref
 
 // Add custom data tracked to turn markdown into a tree.
 declare module 'mdast-util-from-markdown' {
-  // eslint-disable-next-line @typescript-eslint/consistent-type-definitions
   interface CompileData {
     /**
      * track the current attribute key
