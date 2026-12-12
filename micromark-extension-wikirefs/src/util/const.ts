@@ -1,4 +1,4 @@
-// local vocab consts (no runtime dep on kernel-contract); test/kernel-conform.spec.ts pins them
+/** local vocab consts (no runtime dep on kernel-contract); test/kernel-conform.spec.ts pins them */
 import type { Code } from 'micromark-util-types';
 
 import { codes } from 'micromark-util-symbol/codes';

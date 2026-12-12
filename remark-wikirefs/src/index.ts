@@ -1,3 +1,4 @@
+/** remark plugins for wikirefs: one per construct and one that combines all three */
 import type * as Uni from 'unist';
 import type { Processor, Transformer } from 'unified';
 import { visit } from 'unist-util-visit';

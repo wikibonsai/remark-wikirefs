@@ -1,5 +1,7 @@
-// local vocab consts (no runtime dep on kernel-contract); test/kernel-conform.spec.ts pins them.
-// WIKI values are mdast node types: toMarkdown and downstream handlers dispatch on them.
+/**
+ * local vocab consts (no runtime dep on kernel-contract); test/kernel-conform.spec.ts pins them.
+ * WIKI values are mdast node types: toMarkdown and downstream handlers dispatch on them
+ */
 
 export const WIKI: {
   readonly ATTR: 'wikiattr';

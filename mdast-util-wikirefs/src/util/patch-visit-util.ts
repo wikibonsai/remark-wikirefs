@@ -1,3 +1,4 @@
+/** a local tree walk with continue, skip and exit actions, for visitNodeType */
 // patch visit-related dependencies in order to add 'visitNodeType'.
 //
 // from: https://github.com/benrbray/remark-cite/blob/master/mdast-util-cite/test/test.ts#L17-L87

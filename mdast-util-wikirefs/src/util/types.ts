@@ -1,3 +1,4 @@
+/** the mdast node types for wikiattrs, wikilinks and wikiembeds */
 // from: https://github.com/syntax-tree/mdast-util-to-hast#types
 import * as Uni from 'unist';
 

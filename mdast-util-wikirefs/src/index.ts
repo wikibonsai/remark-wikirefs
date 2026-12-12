@@ -1,3 +1,4 @@
+/** mdast utilities for wikirefs: fromMarkdown, toMarkdown, attrbox builders and a node visitor */
 // some useful references:
 // mdast-util-to-hast: https://github.com/syntax-tree/mdast-util-to-hast
 // mdast             : https://github.com/syntax-tree/mdast

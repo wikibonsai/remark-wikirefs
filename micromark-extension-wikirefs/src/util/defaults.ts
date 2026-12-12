@@ -1,3 +1,4 @@
+/** the default resolvers and one defaults object per construct */
 /*
  * these are option defaults for the remark-wikirefs plugins.
  * they apply to html plugins and mdast plugins.

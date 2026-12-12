@@ -1,3 +1,4 @@
+/** the option types and the construct data the html extensions collect */
 // options
 
 /** the css class names the html output uses */

@@ -1,3 +1,4 @@
+/** micromark syntax and html extensions for wikirefs, their option defaults, and their types */
 // syntax
 
 export { syntaxWikiAttrs } from './lib/syntax-wikiattr';

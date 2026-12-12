@@ -1,3 +1,4 @@
+/** attrbox builders: the attrbox node, its keys and values, and the hProperties that render it */
 import { defu } from 'defu';
 import * as Uni from 'unist';
 import { selectAll } from 'unist-util-select';
