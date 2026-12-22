@@ -12,7 +12,7 @@ import {
 import * as wikirefs from '@wikibonsai/wikirefs';
 
 import type { OptLinkOverrides, WikiRefsOptionOverrides } from '../util/types';
-import { WIKI, WikiRefToken } from '../util/const';
+import { disableHtml, WIKI, WikiRefToken } from '../util/const';
 
 
 /** the micromark syntax extension for wikilinks; `links.overrideEmbeds` also claims `![[x]]` */
@@ -39,6 +39,7 @@ export function syntaxWikiLinks(opts?: WikiRefsOptionOverrides): Extension {
           tokenize: tokenizeWikiLinks as Tokenizer,
         },
       } as ConstructRecord,
+      disable: disableHtml(), // raw html is text
     };
   // render [[wikilinks]] where ![[wikiembed]] syntax is used
   } else {
@@ -59,6 +60,7 @@ export function syntaxWikiLinks(opts?: WikiRefsOptionOverrides): Extension {
           tokenize: tokenizeWikiLinks as Tokenizer,
         },
       } as ConstructRecord,
+      disable: disableHtml(), // raw html is text
     };
   }
 

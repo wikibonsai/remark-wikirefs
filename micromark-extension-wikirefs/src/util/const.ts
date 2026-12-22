@@ -26,6 +26,13 @@ export const MEDIA: {
   VIDEO : 'video',
 };
 
+// raw html is text: `disable.null` names constructs micromark skips, so a tag opens no
+// html block (htmlFlow) or inline html (htmlText) and the wikiref beside or inside it parses
+/** the `disable` hook that turns off micromark's own html constructs */
+export function disableHtml(): { null: string[] } {
+  return { null: ['htmlFlow', 'htmlText'] };
+}
+
 
 // modelled from: https://github.com/micromark/micromark/blob/main/packages/micromark-util-symbol/codes.js
 export const refTypeUsableCharCodes: Record<string, Code> = {

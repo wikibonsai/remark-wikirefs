@@ -15,7 +15,7 @@ import {
 import * as wikirefs from '@wikibonsai/wikirefs';
 
 import type { WikiRefsOptionOverrides } from '../util/types';
-import { WIKI, WikiRefToken } from '../util/const';
+import { disableHtml, WIKI, WikiRefToken } from '../util/const';
 
 
 // two constructs share the inner data tokens: a standalone `![[x]]` line is a `document`
@@ -47,6 +47,7 @@ export function syntaxWikiEmbeds(
         tokenize: makeTokenizer(WikiRefToken.wikiEmbedText, /* exitOuter */ true) as Tokenizer,
       },
     } as ConstructRecord,
+    disable: disableHtml(), // raw html is text
   };
 
   // container exit: close the `wikiEmbed` token opened in the standalone tokenizer.

@@ -20,6 +20,7 @@ import * as wikirefs from '@wikibonsai/wikirefs';
 
 import type { WikiRefsOptionOverrides } from '../util/types';
 import {
+  disableHtml,
   markdownBullet,
   refTypeUsableCharCodes,
   WIKI,
@@ -64,7 +65,7 @@ export function syntaxWikiAttrs(
     }
   }
 
-  return { document };
+  return { document, disable: disableHtml() }; // raw html is text
 
   // construct functions
 

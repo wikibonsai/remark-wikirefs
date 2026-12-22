@@ -408,7 +408,7 @@ For syntax specifications, see the [wikirefs-spec](https://github.com/wikibonsai
 
 ## System
 
-Each plugin registers the matching [micromark-extension-wikirefs](https://github.com/wikibonsai/remark-wikirefs/tree/main/micromark-extension-wikirefs) syntax extension and [mdast-util-wikirefs](https://github.com/wikibonsai/remark-wikirefs/tree/main/mdast-util-wikirefs) fromMarkdown and toMarkdown extensions on the unified processor. Where the construct needs it, the plugin also returns a transform over the finished tree: it hoists mid-text embeds out of their paragraphs, resolves the wiki values of an attrbox another plugin placed, and folds the attr blocks into one attrbox at the top of the tree. Slugs come from [twine-utils](https://github.com/wikibonsai/twine-utils).
+Each plugin registers the matching [micromark-extension-wikirefs](https://github.com/wikibonsai/remark-wikirefs/tree/main/micromark-extension-wikirefs) syntax extension and [mdast-util-wikirefs](https://github.com/wikibonsai/remark-wikirefs/tree/main/mdast-util-wikirefs) fromMarkdown and toMarkdown extensions on the unified processor. Where the construct needs it, the plugin also returns a transform over the finished tree: it hoists mid-text embeds out of their paragraphs, resolves the wiki values of an attrbox another plugin placed, and folds the attr blocks into one attrbox at the top of the tree. The syntax extension reads raw html as text: it disables micromark's `htmlFlow` and `htmlText` constructs, so a tag renders as escaped text and a wikiref beside or inside it still parses. Slugs come from [twine-utils](https://github.com/wikibonsai/twine-utils).
 
 ```mermaid
 %% wb:diagram system

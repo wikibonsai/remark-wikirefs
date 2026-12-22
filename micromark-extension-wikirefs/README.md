@@ -165,7 +165,7 @@ For syntax specifications, see the [wikirefs-spec](https://github.com/wikibonsai
 
 ## System
 
-Each construct is a pair of micromark extensions: a syntax extension that tokenizes the markdown and an html extension that compiles those tokens to html. The combined `syntaxWikiRefs()` and `htmlWikiRefs()` include each construct whose `enable` option is on. Wikiref markers and the media check come from [wikirefs](https://github.com/wikibonsai/wikirefs), slugs from [twine-utils](https://github.com/wikibonsai/twine-utils).
+Each construct is a pair of micromark extensions: a syntax extension that tokenizes the markdown and an html extension that compiles those tokens to html. The combined `syntaxWikiRefs()` and `htmlWikiRefs()` include each construct whose `enable` option is on. Each syntax extension also disables micromark's own `htmlFlow` and `htmlText` constructs, so raw html reads as text and a wikiref beside or inside a tag still parses. Wikiref markers and the media check come from [wikirefs](https://github.com/wikibonsai/wikirefs), slugs from [twine-utils](https://github.com/wikibonsai/twine-utils).
 
 ```mermaid
 %% wb:diagram system
