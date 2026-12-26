@@ -5,9 +5,9 @@
 
 Following [convention](https://github.com/micromark/micromark/discussions/56), this repository contains **three separate `npm` packages** related to support [wikirefs](https://github.com/wikibonsai/wikirefs) (including [[wikilinks]]) for the `remark` Markdown parser.
 
-* [`micromark-extension-wikirefs`](https://www.npmjs.com/package/micromark-extension-wikirefs) defines a new [syntax extension](https://github.com/micromark/micromark#syntaxextension) for `micromark`, which is responsible for converting markdown syntax to a token stream.
-* [`mdast-util-wikirefs`](https://www.npmjs.com/package/mdast-util-wikirefs) describes how to convert tokens output by `micromark-extension-wikirefs` into either an HTML string or `mdast` syntax tree.
-* [`remark-wikirefs`](https://www.npmjs.com/package/remark-wikirefs) encapsulates the above functionality into a `remark` plugin.
+* [`micromark-extension-wikirefs`](https://www.npmjs.com/package/@wikibonsai/micromark-extension-wikirefs) defines a new [syntax extension](https://github.com/micromark/micromark#syntaxextension) for `micromark`, which is responsible for converting markdown syntax to a token stream.
+* [`mdast-util-wikirefs`](https://www.npmjs.com/package/@wikibonsai/mdast-util-wikirefs) describes how to convert tokens output by `micromark-extension-wikirefs` into either an HTML string or `mdast` syntax tree.
+* [`remark-wikirefs`](https://www.npmjs.com/package/@wikibonsai/remark-wikirefs) encapsulates the above functionality into a `remark` plugin.
 
 For more information, see the individual folders for each package.
 

@@ -2,7 +2,7 @@
 
 [![A WikiBonsai Project](https://img.shields.io/badge/%F0%9F%8E%8B-A%20WikiBonsai%20Project-brightgreen)](https://github.com/wikibonsai/wikibonsai)
 [![underhood: no magic](https://underhood-badge.netlify.app/badges/code-only.svg)](https://underhood-badge.netlify.app)
-[![NPM package](https://img.shields.io/npm/v/micromark-extension-wikirefs)](https://npmjs.org/package/micromark-extension-wikirefs)
+[![NPM package](https://img.shields.io/npm/v/@wikibonsai/micromark-extension-wikirefs)](https://npmjs.org/package/@wikibonsai/micromark-extension-wikirefs)
 
 A **[`micromark`](https://github.com/micromark/micromark)** syntax extension for [wikirefs](https://github.com/wikibonsai/wikirefs) (including `[[wikilinks]]`), providing the low-level modules for integrating with the micromark tokenizer and the micromark HTML compiler.
 
@@ -14,7 +14,7 @@ Note that this plugin only parses the input -- it is up to you to assign appropr
 
 ## Install
 
-This package is [ESM only](https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c). Install [`micromark-extension-wikirefs`](https://www.npmjs.com/package/micromark-extension-wikirefs) on `npm`.
+This package is [ESM only](https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c). Install [`micromark-extension-wikirefs`](https://www.npmjs.com/package/@wikibonsai/micromark-extension-wikirefs) on `npm`.
 
 ```bash
 $ npm install @wikibonsai/micromark-extension-wikirefs
