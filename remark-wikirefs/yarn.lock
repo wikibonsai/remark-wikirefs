@@ -1346,9 +1346,9 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@wikibonsai/mdast-util-wikirefs@portal:../mdast-util-wikirefs::locator=%40wikibonsai%2Fremark-wikirefs%40workspace%3A."
   dependencies:
-    "@wikibonsai/micromark-extension-wikirefs": "npm:^0.0.10-mm"
-    "@wikibonsai/twine-utils": "npm:^0.0.0"
-    "@wikibonsai/wikirefs": "npm:^0.0.14"
+    "@wikibonsai/micromark-extension-wikirefs": "npm:^0.1.0"
+    "@wikibonsai/twine-utils": "npm:^0.1.0"
+    "@wikibonsai/wikirefs": "npm:^0.1.0"
     defu: "npm:^6.1.7"
     mdast-util-from-markdown: "npm:^1.3.0"
     mdast-util-to-markdown: "npm:^1.5.0"
@@ -1361,8 +1361,8 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@wikibonsai/micromark-extension-wikirefs@portal:../micromark-extension-wikirefs::locator=%40wikibonsai%2Fremark-wikirefs%40workspace%3A."
   dependencies:
-    "@wikibonsai/twine-utils": "npm:^0.0.0"
-    "@wikibonsai/wikirefs": "npm:^0.0.14"
+    "@wikibonsai/twine-utils": "npm:^0.1.0"
+    "@wikibonsai/wikirefs": "npm:^0.1.0"
     defu: "npm:^6.1.7"
     micromark-factory-space: "npm:^1.0.0"
     micromark-util-character: "npm:^1.1.0"
@@ -1382,11 +1382,11 @@ __metadata:
     "@babel/preset-typescript": "npm:^7.26.0"
     "@types/unist": "npm:2.0.3"
     "@wikibonsai/kernel-contract": "portal:../../../base/kernel-contract"
-    "@wikibonsai/mdast-util-wikirefs": "npm:^0.0.11-md"
-    "@wikibonsai/micromark-extension-wikirefs": "npm:^0.0.10-mm"
+    "@wikibonsai/mdast-util-wikirefs": "npm:^0.1.0"
+    "@wikibonsai/micromark-extension-wikirefs": "npm:^0.1.0"
     "@wikibonsai/soil-kit": "portal:../../../base/soil-kit/ts"
-    "@wikibonsai/twine-utils": "npm:^0.0.0"
-    "@wikibonsai/wikirefs": "npm:^0.0.14"
+    "@wikibonsai/twine-utils": "npm:^0.1.0"
+    "@wikibonsai/wikirefs": "npm:^0.1.0"
     "@wikibonsai/wikirefs-spec": "portal:../../../base/wikirefs/spec"
     babel-plugin-istanbul: "npm:^6.1.1"
     defu: "npm:^6.1.7"
@@ -1433,6 +1433,7 @@ __metadata:
     doc: ./scripts/custom/doc.mjs
     eslint: ./scripts/bin/eslint.mjs
     feat: ./scripts/custom/feat.mjs
+    manifest-order: ./scripts/custom/manifest-order.mjs
     mocha: ./scripts/bin/mocha.mjs
     nyc: ./scripts/bin/nyc.mjs
     readme: ./scripts/custom/readme.mjs
@@ -1457,7 +1458,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@wikibonsai/wikirefs-spec@portal:../../../base/wikirefs/spec::locator=%40wikibonsai%2Fremark-wikirefs%40workspace%3A."
   dependencies:
-    "@wikibonsai/twine-utils": "npm:^0.0.0"
+    "@wikibonsai/twine-utils": "npm:^0.1.0"
   languageName: node
   linkType: soft
 
@@ -1465,8 +1466,8 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@wikibonsai/wikirefs@portal:../../../base/wikirefs::locator=%40wikibonsai%2Fremark-wikirefs%40workspace%3A."
   dependencies:
-    "@wikibonsai/kernel-contract": "npm:^0.0.1"
-    "@wikibonsai/twine-utils": "npm:^0.0.0"
+    "@wikibonsai/kernel-contract": "npm:^0.1.0"
+    "@wikibonsai/twine-utils": "npm:^0.1.0"
   languageName: node
   linkType: soft
 
